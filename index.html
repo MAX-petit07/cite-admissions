@@ -7,7 +7,7 @@
   <script>document.documentElement.classList.add("js");</script>
   <script>
     /* Old links such as index.html#who-can-apply now live on the timeline page */
-    (function(){var h=location.hash;if(/^#(welcome|who-can-apply|how-it-works|key-facts|guide|plan-b|planb|faq)$/.test(h))location.replace("timeline.html"+h);})();
+    (function(){var h=location.hash;if(/^#(welcome|who-can-apply|how-it-works|key-facts|guide|plan-b|planb|faq)$/.test(h))location.replace(h==="#who-can-apply"?"eligibility.html":"plans.html");})();
   </script>
   <title>Jourdan · Applying to CIUP in clear English</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -18,23 +18,9 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
 </head>
-<body>
+<body data-page="home">
   <a class="skip" href="#why">Skip to content</a>
-  <header class="topbar topbar--hero" id="topbar">
-    <div class="container topbar__inner">
-      <a href="index.html" class="logo" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a>
-      <div class="topbar__right">
-        <nav class="topnav" id="topnav" aria-label="Main">
-          <a href="maisons.html" class="topnav__link">Houses</a>
-          <a href="eligibility.html" class="topnav__link">Eligibility</a>
-          <a href="timeline.html" class="topnav__link">Timeline</a>
-          <a href="account.html?logout=1" class="topnav__link topnav__out" data-auth-out hidden>Log out</a>
-        </nav>
-        <a href="account.html" class="btn btn--mint btn--sm topbar__start" data-auth-link>Sign up / Log in</a>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="topnav">☰</button>
-      </div>
-    </div>
-  </header>
+  <div id="siteHeader" data-hero></div>
 
   <!-- ============ HERO ============ -->
   <section class="herophoto" id="top" aria-labelledby="hero-title">
@@ -92,19 +78,7 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footbrand"><a href="index.html" class="logo logo--sm" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a><p>Your way into the Cité.<br>Independent student project.</p></div>
-      <div class="official">
-        <a class="official__logo" href="https://www.ciup.fr" target="_blank" rel="noopener" aria-label="Cité internationale universitaire de Paris, official website">
-          <img src="images/ciup-logo.png" alt="Cité internationale universitaire de Paris" onerror="this.replaceWith(document.createTextNode('ciup.fr'))" />
-        </a>
-        
-      </div>
-      <p class="footer__disclaimer">Independent student project, not affiliated with the Cité internationale universitaire de Paris. Always check <a href="https://www.ciup.fr" target="_blank" rel="noopener">ciup.fr</a>.</p>
-    </div>
-  </footer>
+  <div id="siteFooter"></div>
 
-  <script src="script.js"></script>
-</body>
+  <script src="site.js"></script></body>
 </html>
