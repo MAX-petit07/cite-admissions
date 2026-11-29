@@ -1,0 +1,392 @@
+1 Principal
+2 Maisons
+3 Éligibilité
+4 Calendrier
+5 Mes plans
+6 Se déconnecter
+7 S'inscrire / Se connecter
+8 Ouvrir le menu
+9 Fermer le menu
+10 Langue
+11 Choisissez votre langue
+12 Vous pouvez la changer à tout moment depuis le menu.
+13 Rechercher une langue
+14 Aucune langue trouvée.
+15 Fermer
+16 Continuer
+17 Chargement…
+18 Aller au contenu
+19 Votre chemin vers la Cité.
+20 Projet étudiant indépendant.
+21 Projet étudiant indépendant, non affilié à la Cité internationale universitaire de Paris. Vérifiez toujours sur
+22 Cité internationale universitaire de Paris, site officiel
+23 Traduit automatiquement · la version de référence est l'anglais.
+24 Lire en anglais
+25 Jourdan · Candidater à la CIUP en langage clair
+26 Qui peut candidater à la Cité internationale universitaire de Paris, quelle maison vous convient et chaque étape jusqu'à votre réponse. Projet étudiant indépendant, non affilié à la CIUP.
+27 Source : ciup.fr ↗
+28 Réessayer
+29 Jourdan · Maisons
+30 Les 48 maisons de la Cité internationale universitaire de Paris : chambres, prix, nationalités. Projet étudiant indépendant, non affilié à la CIUP.
+31 Maisons
+32 {count} maisons dans la liste officielle de la CIUP.
+33 Impossible de charger les maisons.
+34 Ouvrir la liste officielle ↗
+35 Aucune maison ne correspond à ces filtres.
+36 Rechercher une maison
+37 Votre nationalité
+38 Toutes les nationalités
+39 Plus de filtres
+40 Moins de filtres
+41 Réinitialiser les filtres
+42 Nombre de chambres
+43 Prix à partir de (€)
+44 Min
+45 Max
+46 Équipements des chambres
+47 Autre
+48 A sa propre procédure de candidature
+49 A une date limite de candidature
+50 Afficher {count} maison
+51 Afficher {count} maisons
+52 {count} maison
+53 {count} maisons
+54 {count} de plus sans information
+55 {count} de plus sans information
+56 Information non disponible
+57 Cette maison ne publie pas l'information pour vos filtres : nous ne pouvons pas dire si elle correspond.
+58 Ces maisons ne publient pas l'information pour vos filtres : nous ne pouvons pas dire si elles correspondent.
+59 Maison nationale · {country}
+60 Maison d'école
+61 Fondation
+62 Maison
+63 Maison de vacances
+64 Maison de services
+65 Programme virtuel
+66 Voir les détails
+67 Page officielle
+68 {count} chambre
+69 {count} chambres
+70 {count} nationalité
+71 {count} nationalités
+72 Candidater avant le {date}
+73 À partir de {price}
+74 À partir de {price}/mois
+75 À partir de {price}/nuit
+76 À partir de {price}/semaine
+77 À partir de {price}/jour
+78 À partir de {price}/an
+79 {range} m²
+80 Studio
+81 Studio double
+82 Chambre individuelle
+83 Chambre double
+84 Chambre
+85 Appartement
+86 Salle de bain privée
+87 Cuisine
+88 Wifi
+89 Réfrigérateur
+90 Bureau
+91 Balcon
+92 Accessible
+93 Non publié.
+94 Voir la page officielle
+95 Voir le calendrier
+96 En un coup d'œil
+97 Chambres
+98 Nationalités
+99 Date limite de candidature
+100 Procédure de candidature propre
+101 Décrite sur la page de la maison
+102 E-mail de contact
+103 Chambres et prix
+104 Certains prix ne sont pas publiés.
+105 Texte original de ciup.fr
+106 Vérifié le {date}
+107 Jourdan · Calendrier
+108 Les six étapes pour demander un logement à la Cité internationale universitaire de Paris. Projet étudiant indépendant, non affilié à la CIUP.
+109 Six étapes vers votre chambre
+110 Les mêmes pour tous les candidats.
+111 Un plan pour votre propre situation ?
+112 Aller à mes plans
+113 Vérifier l'éligibilité
+114 Niveau master ou supérieur
+115 Choisir votre voie
+116 École, nationale ou centrale
+117 Préparer les documents
+118 Copie d'identité et photo
+119 Candidater en ligne
+120 Formulaire officiel de la CIUP
+121 Examen par les commissions
+122 Elles se réunissent plusieurs fois par an
+123 Recevoir votre réponse
+124 Par e-mail
+125 Jourdan · Éligibilité
+126 Qui peut demander un logement à la Cité internationale universitaire de Paris. Projet étudiant indépendant, non affilié à la CIUP.
+127 Qui peut candidater ?
+128 Quatre types de personnes peuvent candidater.
+129 Les quatre profils
+130 Étudiants et sportifs de haut niveau
+131 En master ou doctorat (Bac+4 ou équivalent) en France.
+132 Étudiants en arts : après 3 ans d'études supérieures.
+133 Chercheurs
+134 Un doctorat et un projet post-doctoral, ou enseignant-chercheur.
+135 Rattaché à un établissement d'Île-de-France.
+136 Artistes
+137 Études terminées, avec un projet artistique en Île-de-France.
+138 Les professionnels de la culture peuvent aussi candidater.
+139 Hôtes de passage
+140 À titre exceptionnel, avec un lien universitaire ou culturel avec une maison.
+141 Séjour maximum : 1 mois.
+142 Quelle maison est liée à votre nationalité ?
+143 Commencez à saisir votre nationalité
+144 Impossible de charger les données des maisons.
+145 Votre maison nationale
+146 Vos maisons nationales
+147 Voir la maison
+148 Les maisons mélangent volontairement les nationalités : vous pouvez être placé dans une autre maison.
+149 Pas de maison nationale pour cette nationalité. Candidatez via le service central des admissions.
+150 Ouvrir le formulaire de candidature ↗
+151 Trois façons de candidater
+152 Maison d'école
+153 Candidatez via la maison de votre école.
+154 Maison nationale
+155 Candidatez via la maison de votre pays.
+156 Admissions centrales
+157 Formulaire en ligne, pour tous les autres.
+158 Voir mes plans
+159 Jourdan · Vos plans
+160 Maisons suggérées d'après vos réponses au quiz. À titre indicatif : la CIUP décide de l'admission.
+161 Vos plans
+162 D'après vos réponses
+163 Refaire le quiz
+164 Voir toutes les maisons
+165 Plan {letter}
+166 Meilleure correspondance, prix le plus bas
+167 Dans votre budget
+168 Toutes vos préférences
+169 Pourquoi cette maison
+170 Salle de bain privée
+171 Cuisine
+172 Votre maison nationale
+173 Dans votre budget
+174 Une autre option
+175 Pas de salle de bain privée mentionnée
+176 Pas de cuisine mentionnée
+177 Pas votre maison nationale
+178 Au-dessus de votre budget
+179 Voir le calendrier
+180 Aucune maison de nos données ne correspond à ce plan.
+181 Candidature centrale CIUP
+182 Connectez-vous pour voir vos plans
+183 Créer un compte
+184 Se connecter
+185 Faire d'abord le quiz
+186 Faites le quiz pour obtenir vos maisons recommandées.
+187 Faire le quiz
+188 Impossible de charger vos plans. Vérifiez votre connexion et rechargez.
+189 Impossible d'enregistrer vos réponses dans votre compte. Vérifiez votre connexion et rechargez.
+190 Votre maison nationale : {house}, votre point de contact.
+191 Connectez-vous pour voir ce calendrier
+192 Nous ne connaissons pas cette maison.
+193 Impossible de charger les données de la maison.
+194 Retour à mes plans
+195 Conditions
+196 Niveau master ou supérieur en France
+197 Documents
+198 Copie d'identité et photo
+199 Candidater
+200 Formulaire en ligne, puis envoi
+201 Examen
+202 Les commissions se réunissent plusieurs fois par an
+203 Réponse
+204 Envoyée par e-mail
+205 Candidater avant le {date}
+206 15 jours avant l'arrivée
+207 Non publié pour cette maison.
+208 Inscrit en master ou doctorat (Bac+4 ou équivalent).
+209 Dans un établissement d'enseignement supérieur français, de préférence en Île-de-France.
+210 Chercheurs, artistes et hôtes : autres conditions.
+211 Cette maison a des conditions supplémentaires : voir le texte original ci-dessous.
+212 Voir les quatre profils
+213 Une copie de votre passeport ou carte d'identité.
+214 Une photo d'identité.
+215 La page de la CIUP ne liste aucun autre document.
+216 Ouvrir ma liste de contrôle
+217 En ligne uniquement : remplissez le formulaire de votre profil.
+218 Créez un identifiant et un mot de passe, puis cliquez sur envoyer.
+219 Vous devriez recevoir un e-mail d'accusé de réception. Sinon, renvoyez le formulaire.
+220 C'est une maison nationale : votre point de contact, si vous venez de ce pays.
+221 C'est une maison d'école : pour les étudiants de cette école.
+222 Sa voie n'est pas vérifiée : demandez à la maison ou à la CIUP.
+223 Contact :
+224 Ouvrir le formulaire officiel
+225 Les commissions se réunissent plusieurs fois par an.
+226 Aucun délai de traitement n'est publié.
+227 Pas de date limite : les résidents sont acceptés toute l'année.
+228 Pour septembre, la page française dit de candidater à partir d'avril, la page anglaise dit de terminer en avril. Vérifiez auprès de la CIUP.
+229 Vous recevez le résultat par e-mail, quelle que soit la décision.
+230 Sans proposition 15 jours avant votre date d'arrivée souhaitée, la demande n'est pas acceptée.
+231 Retour au calendrier
+232 Étape précédente
+233 Étape suivante
+234 Étape {n} sur {total}
+235 Source : ciup.fr ↗
+236 Commencer ma candidature
+237 Jourdan · Documents
+238 Votre liste de documents pour une candidature à une maison de la CIUP.
+239 Vos documents
+240 {done} sur {total} prêts
+241 Identité
+242 Copie de votre passeport ou carte d'identité
+243 Photo d'identité
+244 Comment les envoyer
+245 Les candidatures se font uniquement en ligne. Remplissez le formulaire officiel de votre profil.
+246 Cette maison peut demander d'autres documents.
+247 Ouvrir le formulaire officiel
+248 Enregistré sur cet appareil uniquement. Impossible d'atteindre votre compte.
+249 Jourdan · Calendrier de la maison
+250 Vos étapes pour candidater à cette maison de la Cité internationale universitaire de Paris.
+251 Jourdan · Inscription ou connexion
+252 Créez votre compte Jourdan gratuit ou connectez-vous.
+253 Jourdan · Quiz
+254 Répondez à quelques questions pour obtenir vos trois plans de maisons.
+255 Quel est votre budget mensuel pour le logement ?
+256 Moins de 500 €
+257 De 500 € à 700 €
+258 700 € ou plus
+259 Pas encore sûr
+260 Qui paie vos études et votre logement ?
+261 Une bourse
+262 Un mélange
+263 Qu'allez-vous étudier à Paris ?
+264 Master
+265 Doctorat / PhD
+266 Autre
+267 Quelle est votre nationalité ?
+268 Rechercher votre pays
+269 Quand voulez-vous arriver ?
+270 Mois
+271 Année
+272 Pour une arrivée en septembre, la CIUP indique de candidater en avril.
+273 Qu'est-ce qui compte le plus pour vous ?
+274 Choisissez-en autant que vous voulez.
+275 Prix le plus bas
+276 Salle de bain privée
+277 Cuisine partagée
+278 Endroit calme pour étudier
+279 Communauté animée
+280 Des gens de mon pays
+281 Faites le quiz pour obtenir vos maisons recommandées.
+282 ← Retour
+283 Suivant →
+284 Vos résultats sont indicatifs, pas une décision d'admission : la CIUP décide.
+285 ← Modifier mes réponses
+286 ↺ Recommencer le quiz
+287 Se connecter
+288 Vos réponses sont prêtes. Vos plans A, B et C ne s'affichent que si vous êtes connecté. C'est gratuit, et vos réponses sont conservées pendant l'inscription ou la connexion.
+289 Moi
+290 Je suis indépendant
+291 Ma famille
+292 Je suis à charge
+293 Études d'art
+294 3 ans ou plus terminés
+295 Bourses :
+296 Voir la page officielle des bourses de la CIUP ↗
+297 La CIUP accueille surtout des étudiants en master et doctorat (Bac+4 ou équivalent), ainsi que des chercheurs, artistes et hôtes de passage. Vous pouvez continuer et voir des idées de logement.
+298 Voir les conditions exactes sur ciup.fr ↗
+299 Créez un compte ou connectez-vous pour voir vos résultats
+300 Environ 2 minutes
+301 Progression du quiz
+302 Choisir un mois
+303 ex. Allemagne
+304 Fermer le quiz
+305 Question {n} sur {total}
+306 Voir mon résultat →
+307 Choisissez une réponse pour continuer.
+308 Choisissez votre pays pour continuer.
+309 Choisissez un mois et une année pour continuer.
+310 Aucun pays trouvé.
+311 {count} pays
+312 {count} pays
+313 Autre / apatride
+314 Votre compte
+315 Inscrivez-vous pour garder vos réponses, vos plans et votre calendrier.
+316 Chargement de votre compte…
+317 Vos réponses au quiz sont conservées. Créez un compte ou connectez-vous pour voir vos résultats.
+318 Se connecter
+319 Créer un compte
+320 Bon retour
+321 E-mail
+322 Mot de passe
+323 Afficher
+324 Nom affiché
+325 Le nom avec lequel nous vous accueillons. 2 à 40 caractères.
+326 Au moins 8 caractères.
+327 Créez votre compte
+328 Compte
+329 Se déconnecter
+330 Nouveau ici ?
+331 Vous avez déjà un compte ?
+332 Bonjour,
+333 Impossible de charger votre profil.
+334 Veuillez saisir un nom affiché.
+335 Votre nom affiché doit contenir au moins 2 caractères.
+336 Votre nom affiché peut contenir 40 caractères au maximum.
+337 Ce nom n'est pas autorisé car il pourrait être confondu avec l'équipe Jourdan ou la CIUP. Choisissez-en un autre.
+338 Veuillez saisir votre adresse e-mail.
+339 Cet e-mail semble incorrect. Exemple : nom@exemple.com
+340 Veuillez choisir un mot de passe.
+341 Votre mot de passe doit contenir au moins 8 caractères.
+342 Veuillez saisir votre mot de passe.
+343 Création du compte…
+344 Connexion…
+345 Déconnexion…
+346 Presque terminé ! Vérifiez votre boîte mail : un lien de confirmation vous attend. Puis connectez-vous.
+347 Votre compte a été créé. Bienvenue !
+348 Impossible de vous déconnecter. Réessayez.
+349 Inconnu
+350 vous
+351 Masquer
+352 Impossible de joindre le serveur. Vérifiez votre connexion internet et réessayez.
+353 Cela prend plus de temps que prévu. Vérifiez votre connexion et réessayez.
+354 Cet e-mail et ce mot de passe ne correspondent pas. Vérifiez-les et réessayez.
+355 Votre adresse e-mail n'est pas encore confirmée. Vérifiez votre boîte mail pour le lien de confirmation.
+356 Cette adresse e-mail a déjà un compte. Essayez de vous connecter.
+357 Ce mot de passe est trop faible. Utilisez au moins 8 caractères, avec lettres et chiffres.
+358 Cette adresse e-mail n'est pas acceptée. Vérifiez-la.
+359 Trop de tentatives. Patientez quelques minutes et réessayez.
+360 Les inscriptions sont fermées pour le moment.
+361 Un problème est survenu de notre côté. Réessayez dans un instant.
+362 Une erreur est survenue. Réessayez.
+363 Étudiant
+364 Équipe Jourdan
+365 Vous avez un compte étudiant.
+366 Vous êtes membre de l'équipe Jourdan.
+367 Le système de compte n'est pas encore configuré.
+368 Une clé secrète a été trouvée dans la configuration et ignorée pour votre sécurité.
+369 Impossible de charger le service de connexion. Vérifiez votre connexion internet et rechargez la page.
+370 Candidater à la CIUP
+371 en langage clair
+372 Qui peut candidater, quelle maison vous convient et chaque étape jusqu'à votre réponse.
+373 Trouver ma maison
+374 Voir le calendrier
+375 Pourquoi Jourdan ?
+376 Beaucoup de candidats, moins de places.
+377 C'est pourquoi connaître votre voie, vos documents et vos dates fait une vraie différence.
+378 résidents par an à la Cité
+379 Environ 7 000–7 200 logements · 150 nationalités · Source : ciup.fr, vérifié le 10 nov. 2026
+380 2 minutes
+381 Quelle maison est la meilleure pour vous ?
+382 Répondez à quelques questions sur votre budget, vos études, votre nationalité et vos dates. Nous vous suggérerons vos plans A, B et C.
+383 Faire notre quiz
+384 Gratuit · 2 minutes · compte gratuit pour voir vos plans
+385 Vos trois plans
+386 Plan A
+387 Plan B
+388 Plan C
+389 Meilleure correspondance, prix le plus bas
+390 Dans votre budget
+391 Toutes vos préférences
+392 Deux étudiants traversant une arche en pierre vers la Maison internationale de la Cité internationale universitaire de Paris
