@@ -63,17 +63,6 @@
     </div>
   </header>
 
-  <!-- Phone and tablet: a compact bar that opens the list of steps (hidden on desktop) -->
-  <div class="mobilebar" id="mobilebar" hidden>
-    <button type="button" class="mobilebar__btn" id="sheetBtn" aria-expanded="false" aria-controls="sidebar">
-      <span class="mobilebar__text" id="mobileLabel">Your application</span>
-      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chev"/></svg>
-    </button>
-    <div class="bar bar--thin" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="mobileBar"><span class="bar__fill"></span></div>
-  </div>
-
-  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-
   <section class="gstepper" id="general-steps" aria-labelledby="gsT">
     <div class="container">
       <p class="label-s">The same for everyone</p>
@@ -104,6 +93,17 @@
       <p class="gstepper__cta"><a class="btn btn--mint btn--lg" href="account.html" data-auth-cta>Sign up / Log in to get your personal plans <span aria-hidden="true">→</span></a> <a class="btn btn--light btn--lg" href="#content">Follow my own progress ↓</a></p>
     </div>
   </section>
+
+  <!-- Phone and tablet: a compact bar that opens the list of steps (hidden on desktop) -->
+  <div class="mobilebar" id="mobilebar" hidden>
+    <button type="button" class="mobilebar__btn" id="sheetBtn" aria-expanded="false" aria-controls="sidebar">
+      <span class="mobilebar__text" id="mobileLabel">Your application</span>
+      <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <div class="bar bar--thin" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="mobileBar"><span class="bar__fill"></span></div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
 
   <div class="app container">
 
