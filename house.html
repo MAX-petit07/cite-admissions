@@ -1,72 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Houses and backups suggested from your quiz answers. Guidance only: CIUP decides admission." />
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Your steps to apply to this house of the Cité internationale universitaire de Paris." />
   <title>Jourdan · House timeline</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="ui.css" />
 </head>
 <body data-page="house">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
   <div id="siteHeader"></div>
-  <main id="main">
-    <section class="hero hero--small">
-      <div class="container hero__content">
-        <a class="back-link" href="plans.html">← Back to my plans</a>
-        <h1 id="hName">Your house timeline</h1>
-        <div class="hero__tags" id="hTags"></div>
-      </div>
-    </section>
 
-    <div class="container house-page" id="houseRoot">
-      <p class="empty" id="houseLoading" role="status">Checking your login…</p>
-      <div class="empty" id="houseLocked" hidden>
-        <h2>Log in to see this timeline</h2>
-        <p>House timelines are shown to signed-in people.</p>
-        <p class="qgate__btns"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register">Create an account</a> <a class="btn btn--light btn--lg" href="account.html?next=plans.html">Log in</a></p>
+  <main class="wrap housepage" id="main" tabindex="-1">
+    <div id="houseRoot">
+      <div class="state" id="houseLoading" role="status"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">Loading…</span></div>
+      <div class="state" id="houseLocked" hidden>
+        <h2 data-i18n="house.lockTitle">Log in to see this timeline</h2>
+        <div class="btnrow"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register" data-i18n="plans.create">Create an account</a><a class="btn btn--light btn--lg" href="account.html?next=plans.html" data-i18n="plans.login">Log in</a></div>
       </div>
-      <div class="empty" id="houseMissing" hidden>
-        <h2>We don't know this house</h2>
-        <p>The link may be wrong. <a href="maisons.html">Browse the 48 houses →</a></p>
-      </div>
+      <div class="state" id="houseMissing" hidden><h2 data-i18n="house.unknown">We don't know this house.</h2><a class="btn btn--light" href="maisons.html" data-i18n="plans.all">See all houses</a></div>
+      <div class="state state--error" id="houseError" role="alert" hidden><h2 data-i18n="house.error">The house data could not be loaded.</h2><button type="button" class="btn btn--light" id="houseRetry" data-i18n="common.retry">Try again</button></div>
 
       <div id="houseBody" hidden>
-        <div class="hstart">
-          <div>
-            <h2>Ready to apply?</h2>
-            <p>Start with your document checklist, then fill in the official form.</p>
+        <header class="hhead">
+          <div class="hhead__pic" id="hPic"></div>
+          <div class="hhead__txt">
+            <h1 id="hName"></h1>
+            <div id="hBadge"></div>
           </div>
-          <div class="hstart__btns">
-            <button type="button" class="btn btn--mint btn--lg" id="startBtn">Start my application <span aria-hidden="true">→</span></button>
-            <a class="btn btn--light btn--lg" id="officialForm" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener">Official form ↗</a>
+          <div class="hhead__links">
+            <a class="hhead__back" href="plans.html" id="hBack"></a>
+            <a class="hhead__off" id="hOfficial" target="_blank" rel="noopener"></a>
           </div>
-        </div>
-
-        <nav class="hsteps-nav" aria-label="Steps of this timeline">
-          <ol id="hStepsNav"></ol>
-        </nav>
-
-        <div id="hSteps"></div>
-
-        <section class="hsec" id="checklist" aria-labelledby="clT" tabindex="-1">
-          <h2 id="clT">My document checklist</h2>
-          <p class="hsec__sub" id="clSub"></p>
-          <ul class="checklist" id="clList"></ul>
-          <p class="checklist__count" id="clCount" aria-live="polite"></p>
-          <div id="clHouse"></div>
-        </section>
-
-        <section class="hsec" id="links" aria-labelledby="lkT">
-          <h2 id="lkT">Official links for this house</h2>
-          <ul class="linklist" id="lkList"></ul>
-        </section>
+        </header>
+        <ol class="vt" id="vt"></ol>
+        <div class="vtend" id="vtEnd"><a class="btn btn--mint btn--lg btn--block" id="startBtn"></a></div>
       </div>
     </div>
   </main>
@@ -78,6 +52,7 @@
   <script src="auth.js"></script>
   <script src="journey-data.js"></script>
   <script src="house-model.js"></script>
+  <script src="housecard.js"></script>
   <script src="house.js"></script>
 </body>
 </html>

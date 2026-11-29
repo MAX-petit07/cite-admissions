@@ -1,203 +1,147 @@
-// Jourdan: house.js. House-specific timeline for house.html?id=SLUG (signed-in people only).
-// General CIUP steps (Official, ciup-verified-info.md) + this house's route (journey-data.js) + any real house-specific
-// deadline / committee / document found by scripts/extract-houses.js, each with its source. Nothing is invented.
-// All text is set with textContent (never as HTML). Checklist ticks are saved in localStorage, per house.
+// Jourdan: house.js. Vertical timeline for house.html?id=SLUG (signed-in people only).
+// Steps: Requirements, Documents, Apply, Review, Answer. General CIUP steps (official, ciup-verified-info.md) plus what is
+// really known for THIS house (route, deadline, contact). Missing = "Not published for this house". Nothing is invented.
+// Every visible word comes from the language files; house names, emails and the original-text block stay as published.
 (function () {
   "use strict";
+  const J = window.Jourdan, UI = window.HouseUI, t = (k, v) => J.t(k, v);
   const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  const link = (text, href, cls) => { const a = el("a", cls || "", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const niceDate = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] + " " + m[1] : ""; };
-  const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  const el = UI.el, link = UI.link;
   const APPLY_EN = "https://www.ciup.fr/en/apply-for-accommodation/";
   const FORM = "https://bienvenue.ciup.fr/questionnaire/";
+  let house = null, openIdx = -1, sheet = null, opener = null;
 
-  const official = (txt) => el("span", "label label--official", txt || "Official");
-  const unverified = () => el("span", "tag tag--unknown", "Not verified yet");
-  function srcLine(label, href, text) { const p = el("p", "src"); if (label) p.appendChild(label); p.append(" "); p.appendChild(link(text, href)); return p; }
-  function quote(q) {
-    const w = el("div", "hquote");
-    w.appendChild(el("blockquote", "quote", "“" + cut(q.sentence, 320) + "”"));
-    const f = el("p", "hquote__src");
-    f.appendChild(unverified()); f.append(" ");
-    f.appendChild(link(q.official === "ciup" ? "From the official ciup.fr page ↗" : "From the house's official site ↗", q.sourceUrl));
-    w.appendChild(f);
-    return w;
-  }
-
-  function section(n, title, id) {
-    const s = el("section", "hsec"); s.id = id || "step-" + n; s.tabIndex = -1;
-    s.setAttribute("aria-labelledby", s.id + "-t");
-    const h = el("h2", "", (n ? "Step " + n + " · " : "") + title); h.id = s.id + "-t";
-    s.appendChild(h);
-    return s;
-  }
-
-  function build(m) {
-    document.title = "Jourdan · " + m.name + " timeline";
-    $("hName").textContent = m.name;
-    const tags = $("hTags"); tags.textContent = "";
-    if (m.route.type === "national" && m.route.countries.length) tags.appendChild(el("span", "tag tag--national", "National house · " + m.route.countries.join(", ")));
-    else if (m.route.type === "school") tags.appendChild(el("span", "tag", "School house"));
-    else tags.appendChild(el("span", "tag tag--unknown", "Route: not verified yet"));
-    const steps = [];
-    const box = $("hSteps"); box.textContent = "";
-
-    // 1. eligibility
-    let s = section(1, "Check you can apply");
-    let p = el("p", ""); p.appendChild(official()); p.append(" Students need to be enrolled in a Master's or doctorate (Bac+4 or equivalent) at a French public or private higher-education institution, preferably in Île-de-France. Researchers, artists and passing guests have their own conditions.");
-    s.appendChild(p);
-    s.appendChild(srcLine(null, "eligibility.html", "See all four profiles →"));
-    if (m.extraConditions.length) {
-      s.appendChild(el("h3", "", "Extra conditions for this house"));
-      const ul = el("ul", "hlist");
-      m.extraConditions.forEach((c) => { const li = el("li", "", c.text + " "); li.appendChild(official()); li.append(" "); li.appendChild(link("Source ↗", c.source)); if (c.checked) li.append(" (checked " + niceDate(c.checked) + ")"); ul.appendChild(li); });
-      s.appendChild(ul);
-    } else s.appendChild(el("p", "muted", "Some houses have additional conditions on their own pages. We found none written for this house: check its official page."));
-    box.appendChild(s); steps.push([1, "Check you can apply"]);
-
-    // 2. route
-    s = section(2, "Your route");
-    p = el("p", ""); p.appendChild(official()); p.append(" ");
-    if (m.route.type === "national") p.append("This is the national house for " + m.route.countries.join(", ") + ". If you are from there, it is your point of contact. Admission then covers the whole Cité, and you can be placed in another house (CIUP calls this “brassage”).");
-    else if (m.route.type === "school") p.append("This is a school house: its point of contact is that house only, for students of that school.");
-    else p.append("The official country list does not link this house to a country, so we can't tell you its route yet (not verified). Ask the house, or use the central admissions service, which is open to everyone else.");
-    s.appendChild(p);
-    if (m.route.type !== "unknown") s.appendChild(srcLine(null, m.routeSources[0] || "https://www.ciup.fr/maisons-liste/", "Source: ciup.fr official list" + (m.route.checked ? " (checked " + niceDate(m.route.checked) + ")" : "") + " ↗"));
-    else s.appendChild(el("p", "", "Route: not verified yet"));
-    box.appendChild(s); steps.push([2, "Your route"]);
-
-    // 3. documents
-    s = section(3, "Prepare your documents");
-    p = el("p", ""); p.appendChild(official()); p.append(" CIUP's application page lists two documents: a copy of your passport or ID card, and an ID photo. No other document is listed there.");
-    s.appendChild(p);
-    p = el("p", ""); p.append("Your tick-list is below. ");
-    const toCl = el("button", "linkbtn", "Go to my checklist ↓"); toCl.type = "button"; toCl.addEventListener("click", () => goTo("checklist"));
-    p.appendChild(toCl); s.appendChild(p);
-    box.appendChild(s); steps.push([3, "Prepare your documents"]);
-
-    // 4. apply
-    s = section(4, "Apply online");
-    p = el("p", ""); p.appendChild(official()); p.append(" Applications are online only. Fill in the form for your profile, create a username and password, then click “send”. You should get an automatic acknowledgement email; if you don't, submit again.");
-    s.appendChild(p);
-    s.appendChild(srcLine(null, FORM, "Open the official form ↗"));
-    if (m.applicationNotes.length) m.applicationNotes.forEach((n) => { const q = el("p", ""); q.appendChild(official()); q.append(" " + n.text + " "); q.appendChild(link("Source ↗", n.source)); s.appendChild(q); });
-    if (m.applyAll.length) {
-      s.appendChild(el("h3", "", "What this house says about applying"));
-      s.appendChild(el("p", "muted", "Quotes copied from the page, in the original language. They are not rules or steps: read the page."));
-      m.applyAll.forEach((q) => s.appendChild(quote(q)));
-    } else s.appendChild(el("p", "muted", "This house has no application details of its own on the pages we read."));
-    box.appendChild(s); steps.push([4, "Apply online"]);
-
-    // 5. committee
-    s = section(5, "Committees review your request");
-    p = el("p", ""); p.appendChild(official()); p.append(" Admissions committees meet several times a year. No processing time is published. There is no deadline: new residents are accepted throughout the academic year. For a September arrival, the French page says to apply from April and the English page says requests must be completed in April: the two differ, so check with CIUP.");
-    s.appendChild(p);
-    s.appendChild(srcLine(null, APPLY_EN, "Source: ciup.fr, Apply for accommodation ↗"));
-    if (m.deadlines.length) {
-      s.appendChild(el("h3", "", "Deadlines or committee dates found for this house"));
-      m.deadlines.forEach((q) => s.appendChild(quote(q)));
-    } else s.appendChild(el("p", "muted", "We found no house-specific deadline or committee date written on this house's pages."));
-    box.appendChild(s); steps.push([5, "Committees review"]);
-
-    // 6. answer
-    s = section(6, "You get your answer");
-    p = el("p", ""); p.appendChild(official()); p.append(" The result is sent by email to the address in your application, whatever the outcome. If you have no accommodation offer 15 days before your desired arrival date, your application has not been accepted.");
-    s.appendChild(p);
-    s.appendChild(srcLine(null, APPLY_EN, "Source: ciup.fr ↗"));
-    box.appendChild(s); steps.push([6, "Your answer"]);
-
-    // steps navigation
-    const nav = $("hStepsNav"); nav.textContent = "";
-    steps.forEach(([n, t]) => {
-      const li = el("li", ""); const b = el("button", "hstep-btn"); b.type = "button";
-      b.appendChild(el("span", "hstep-btn__n", String(n))); b.appendChild(el("span", "", t));
-      b.addEventListener("click", () => goTo("step-" + n));
-      li.appendChild(b); nav.appendChild(li);
-    });
-
-    buildChecklist(m);
-    buildLinks(m);
-  }
-
-  function goTo(id) {
-    const t = $(id); if (!t) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    t.focus({ preventScroll: true });
-  }
-
-  // ---------- checklist (ticks saved per house in localStorage) ----------
-  function buildChecklist(m) {
-    const KEY = "jourdanChecklist:" + m.id;
-    let ticked = [];
-    try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) ticked = v; } catch (e) { /* none saved */ }
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticked)); } catch (e) { /* storage blocked */ } };
-    const items = [
-      { key: "id-copy", text: "A copy of your passport or an official ID card", label: "Official" },
-      { key: "id-photo", text: "An ID photo", label: "Official" }
+  // ---------- the five steps (data only; words come from t())
+  function steps(m) {
+    const s = m.s || {};
+    const apply = { key: "apply", timing: s.deadline ? t("hs.time.deadline", { date: J.fmtDayMonth(s.deadline.day, s.deadline.month, s.deadline.year) }) : null };
+    return [
+      { key: "req", timing: null },
+      { key: "docs", timing: null },
+      apply,
+      { key: "review", timing: null },
+      { key: "answer", timing: t("hs.time.answer") }
     ];
-    m.documents.forEach((d, i) => items.push({ key: "doc-" + i, text: cut(d.sentence, 240), quote: d }));
-    $("clSub").textContent = "Official: the ID copy and the ID photo are the only documents listed on CIUP's application page. Individual houses may ask for more.";
-    const list = $("clList"); list.textContent = "";
-    const count = $("clCount");
-    const update = () => { count.textContent = ticked.length + " of " + items.length + " ticked"; };
-    items.forEach((it, i) => {
-      const li = el("li", "checklist__item");
-      const lab = el("label", "check");
-      const inp = el("input", ""); inp.type = "checkbox"; inp.id = "cl-" + i; inp.checked = ticked.includes(it.key);
-      inp.addEventListener("change", () => { ticked = ticked.filter((k) => k !== it.key); if (inp.checked) ticked.push(it.key); save(); update(); });
-      lab.appendChild(inp);
-      const t = el("span", "");
-      t.append(it.text + " ");
-      if (it.label) t.appendChild(official(it.label));
-      lab.appendChild(t);
-      li.appendChild(lab);
-      if (it.quote) {
-        const f = el("p", "hquote__src");
-        f.append("From the house's site: "); f.appendChild(unverified()); f.append(" ");
-        f.appendChild(link(it.quote.official === "ciup" ? "ciup.fr ↗" : "Source ↗", it.quote.sourceUrl));
-        li.appendChild(f);
-      }
-      list.appendChild(li);
-    });
-    update();
-    const hh = $("clHouse"); hh.textContent = "";
-    if (!m.documents.length) {
-      const b = el("div", "notice");
-      b.appendChild(el("strong", "", "This house doesn't publish its document list online → contact it. "));
-      if (m.email) { b.append("Email: "); b.appendChild(link(m.email.value, "mailto:" + m.email.value)); b.append("."); }
-      else { b.append("No contact email is published on the pages we read: use the official page "); b.appendChild(link(m.ciupUrl.replace("https://www.", "") + " ↗", m.ciupUrl)); b.append("."); }
-      hh.appendChild(b);
+  }
+  const na = (m) => { const p = el("p", "dl__na"); p.append(t("hs.na") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); return p; };
+
+  // ---------- detail of one step: short bullets, max ~120 words
+  function detail(m, st) {
+    const box = el("div", "sd");
+    const ul = el("ul", "sd__list");
+    const li = (txt) => { const x = el("li", "", txt); ul.appendChild(x); return x; };
+    const extra = el("div", "sd__extra");
+    if (st.key === "req") {
+      li(t("hs.req.1")); li(t("hs.req.2")); li(t("hs.req.3"));
+      if (m.extraConditions.length) li(t("hs.req.extra"));
+      box.appendChild(ul);
+      extra.appendChild(link(t("hs.req.profiles") + " →", "eligibility.html", "sd__link", false));
+    } else if (st.key === "docs") {
+      li(t("hs.docs.1")); li(t("hs.docs.2")); li(t("hs.docs.3"));
+      box.appendChild(ul);
+      if (!m.documents.length) extra.appendChild(na(m));
+      extra.appendChild(link(t("hs.docs.open"), "documents.html?id=" + encodeURIComponent(m.id), "btn btn--light btn--sm", false));
+    } else if (st.key === "apply") {
+      li(t("hs.apply.1")); li(t("hs.apply.2")); li(t("hs.apply.3"));
+      const route = m.route.type === "national" ? t("hs.apply.national") : m.route.type === "school" ? t("hs.apply.school") : t("hs.apply.unknown");
+      li(route);
+      if (m.email) { const x = li(t("hs.apply.contact") + " "); x.appendChild(link(m.email.value, "mailto:" + m.email.value, "", false)); }
+      box.appendChild(ul);
+      if (m.s && m.s.deadline) extra.appendChild(el("p", "sd__timing", t("hs.time.deadline", { date: J.fmtDayMonth(m.s.deadline.day, m.s.deadline.month, m.s.deadline.year) })));
+      else extra.appendChild(na(m));
+      extra.appendChild(link(t("hs.apply.form") + " ↗", FORM, "btn btn--light btn--sm"));
+    } else if (st.key === "review") {
+      li(t("hs.review.1")); li(t("hs.review.2")); li(t("hs.review.3")); li(t("hs.review.4"));
+      box.appendChild(ul);
     } else {
-      hh.appendChild(el("p", "muted", "The extra items above are quotes from the house's pages. They are not verified and may be out of date: confirm them with the house."));
+      li(t("hs.answer.1")); li(t("hs.answer.2"));
+      box.appendChild(ul);
     }
-    $("startBtn").onclick = () => goTo("checklist");
+    if (extra.children.length) box.appendChild(extra);
+    // original text: only here, only collapsed
+    const orig = [];
+    if (st.key === "req") m.extraConditions.forEach((c) => orig.push(c.text));
+    if (st.key === "docs") m.documents.forEach((d) => orig.push(d.sentence));
+    if (st.key === "apply" && m.s && m.s.deadline) orig.push(m.s.deadline.sentence);
+    if (orig.length) {
+      const d = el("details", "orig"); d.appendChild(el("summary", "", t("detail.orig")));
+      const b = el("div", "orig__body", null, { lang: st.key === "req" ? "en" : "fr" });
+      orig.forEach((x) => b.appendChild(el("p", "", x)));
+      b.appendChild(el("p", "orig__date", t("detail.checked", { date: J.fmtDate(m.checked) })));
+      d.appendChild(b); box.appendChild(d);
+    }
+    box.appendChild(el("p", "srcline sd__src")).appendChild(link(t("hs.source"), st.key === "req" || st.key === "docs" || st.key === "apply" || st.key === "review" || st.key === "answer" ? APPLY_EN : m.ciupUrl));
+    return box;
   }
 
-  // ---------- links (always shown, even when the house's own website could not be read) ----------
-  function buildLinks(m) {
-    const ul = $("lkList"); ul.textContent = "";
-    const add = (node) => { const li = el("li", ""); li.appendChild(node); ul.appendChild(li); return li; };
-    add(link("This house's official page on ciup.fr ↗", m.ciupUrl));
-    if (m.site) add(link("The house's own website ↗ (" + m.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + ")", m.site));
-    add(link("Central CIUP application form ↗", FORM));
-    if (m.email) { const li = add(el("span", "", "Contact email: ")); li.appendChild(link(m.email.value, "mailto:" + m.email.value)); }
-    else add(el("span", "muted", "Contact email: not published on the pages we read."));
-    if (m.contact && (m.contact.phone || m.contact.address)) {
-      const parts = [m.contact.address, m.contact.phone].filter(Boolean).join(" · ");
-      const li = add(el("span", "", "Address and phone: " + parts + " ")); li.appendChild(official()); if (m.contact.source) { li.append(" "); li.appendChild(link("Source ↗", m.contact.source)); }
-    }
-    if (m.siteProblem) {
-      const why = m.siteProblem.kind === "no-admissions-link"
-        ? "We opened this house's own website but found no admissions page there, so none of its text is used here. Please check it by hand."
-        : "We could not read this house's own website automatically (" + (m.siteProblem.status ? "HTTP " + m.siteProblem.status : (m.siteProblem.error || "no answer")) + "). Please check it by hand.";
-      add(el("span", "muted", why));
-    } else if (!m.site) add(el("span", "muted", "The ciup.fr page of this house links to no website of its own."));
+  function openStep(i, from) {
+    const list = steps(house); if (i < 0 || i >= list.length) return;
+    closeSheet(true);
+    openIdx = i; opener = from || opener;
+    const st = list[i];
+    const back = el("div", "sheetback");
+    const sh = el("div", "sheet sheet--step", null, { role: "dialog", "aria-modal": "true", "aria-labelledby": "stepTitle" });
+    const bar = el("div", "sheet__bar");
+    const bk = el("button", "btn btn--light btn--sm sheet__back", null, { type: "button" });
+    bk.appendChild(J.icon("back", "icon icon--dir")); bk.appendChild(el("span", "", t("hs.back")));
+    bk.addEventListener("click", () => closeSheet());
+    bar.appendChild(bk);
+    const nav = el("div", "sheet__nav");
+    const pv = el("button", "iconbtn", null, { type: "button", "aria-label": t("hs.prev") }); pv.appendChild(J.icon("back", "icon icon--dir")); pv.disabled = i === 0; pv.addEventListener("click", () => openStep(i - 1));
+    const nx = el("button", "iconbtn", null, { type: "button", "aria-label": t("hs.next") }); nx.appendChild(J.icon("arrow", "icon icon--dir")); nx.disabled = i === list.length - 1; nx.addEventListener("click", () => openStep(i + 1));
+    nav.appendChild(pv); nav.appendChild(nx); bar.appendChild(nav);
+    sh.appendChild(bar);
+    const body = el("div", "sheet__content");
+    body.appendChild(el("p", "sd__step", t("hs.step", { n: J.fmtNum(i + 1), total: J.fmtNum(list.length) })));
+    body.appendChild(el("h2", "sd__title", t("hs." + st.key + ".t"), { id: "stepTitle" }));
+    body.appendChild(detail(house, st));
+    sh.appendChild(body);
+    back.appendChild(sh); document.body.appendChild(back); document.body.classList.add("noscroll");
+    back.addEventListener("mousedown", (e) => { if (e.target === back) closeSheet(); });
+    back.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); closeSheet(); return; }
+      if (e.key === "Tab") {
+        const f = [...sh.querySelectorAll("a[href], button:not([disabled]), summary")].filter((n) => n.offsetParent !== null);
+        if (!f.length) return; const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+    sheet = back; bk.focus();
+  }
+  function closeSheet(silent) {
+    if (!sheet) return;
+    sheet.remove(); sheet = null; document.body.classList.remove("noscroll");
+    if (!silent) { const b = document.querySelector('.vt__btn[data-i="' + openIdx + '"]') || opener; if (b) b.focus(); openIdx = -1; }
   }
 
-  // ---------- load: login first, then the data ----------
+  // ---------- page
+  function draw() {
+    if (!house) return;
+    const m = house;
+    document.title = "Jourdan · " + m.name;
+    $("hPic").textContent = ""; $("hPic").appendChild(UI.pic(m, "pic--sm"));
+    $("hName").textContent = m.name;
+    $("hBadge").textContent = ""; $("hBadge").appendChild(UI.badge(m));
+    const back = $("hBack"); back.textContent = ""; back.appendChild(J.icon("back", "icon icon--dir")); back.appendChild(el("span", "", t("house.back")));
+    const off = $("hOfficial"); off.textContent = t("card.official") + " ↗"; off.href = m.ciupUrl;
+    const list = steps(m), vt = $("vt"); vt.textContent = "";
+    list.forEach((st, i) => {
+      const li = el("li", "vt__item" + (i === 0 ? " is-current" : ""));
+      const b = el("button", "vt__btn", null, { type: "button", "data-i": String(i) });
+      b.appendChild(el("span", "vt__n", J.fmtNum(i + 1), { "aria-hidden": "true" }));
+      const tx = el("span", "vt__txt");
+      tx.appendChild(el("strong", "", t("hs." + st.key + ".t")));
+      tx.appendChild(el("span", "vt__d", t("hs." + st.key + ".d")));
+      if (st.timing) tx.appendChild(el("span", "vt__time", st.timing));
+      b.appendChild(tx);
+      b.appendChild(J.icon("chev", "icon icon--dir vt__chev"));
+      b.addEventListener("click", () => openStep(i, b));
+      li.appendChild(b); vt.appendChild(li);
+    });
+    const s = $("startBtn"); s.textContent = t("hs.start"); s.appendChild(J.icon("arrow", "icon icon--dir")); s.href = "documents.html?id=" + encodeURIComponent(m.id);
+    if (sheet) openStep(openIdx);
+  }
+
   function gate() {
     const loading = $("houseLoading");
     const id = new URLSearchParams(location.search).get("id") || "";
@@ -208,19 +152,19 @@
       if (!s.ready || done) return;
       done = true;
       if (!s.user) { lock(); return; }
-      fetch("data/houses.json", { cache: "no-cache" })
-        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then((D) => {
-          loading.hidden = true;
-          const M = window.HouseModel.build(window.JOURNEY_DATA, D).houses;
-          const m = M.find((h) => h.id === id);
-          if (!m) { $("houseMissing").hidden = false; return; }
-          build(m);
-          $("houseBody").hidden = false;
-        })
-        .catch(() => { loading.textContent = "We couldn't load the house data. Check your connection and reload the page."; });
+      load(id);
     });
+    function load(id) {
+      loading.hidden = false; $("houseError").hidden = true;
+      fetch("data/houses.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((D) => {
+        loading.hidden = true;
+        house = window.HouseModel.build(window.JOURNEY_DATA, D).houses.find((h) => h.id === id);
+        if (!house) { $("houseMissing").hidden = false; return; }
+        $("houseBody").hidden = false; draw();
+      }).catch(() => { loading.hidden = true; $("houseError").hidden = false; });
+    }
+    $("houseRetry").addEventListener("click", () => load(id));
   }
-  window.JourdanHouse = { build };
-  if ($("houseRoot")) gate();
+  J.init(() => { draw(); });
+  if ($("houseRoot")) J.ready.then(gate);
 })();
