@@ -4,17 +4,13 @@
 // Only signed-in people see results. All text is set with textContent (never as HTML).
 (function () {
   "use strict";
+  const J = window.Jourdan, UI = window.HouseUI, t = (k, v) => J.t(k, v);
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const link = (text, href, cls) => { const a = el("a", cls || "", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
 
   const SESSION_KEY = "jourdanQuiz";
-  const BUDGET_LABEL = { u500: "Budget: under €500", "500-700": "Budget: €500 to €700", "700plus": "Budget: €700 or more", unsure: "Budget: not sure yet" };
   const BUDGET_MAX = { u500: 500, "500-700": 700, "700plus": Infinity, unsure: null };
-  const PAYER_LABEL = { independent: "Independent", family: "Family pays", scholarship: "Scholarship", mix: "A mix" };
-  const STUDY_LABEL = { master: "Master's", phd: "Doctorate / PhD", arts: "Arts programme", other: "Other studies" };
-  const PREF_LABEL = { price: "Lowest price", bathroom: "Private bathroom", kitchen: "Kitchen", quiet: "Quiet place to study", lively: "Lively community", mycountry: "People from my country" };
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   // ------------------------------------------------------------ the matching (pure: also used by the tests)
   function testsFor(country) {
@@ -68,100 +64,80 @@
   }
 
   // ------------------------------------------------------------ cards
-  const STOP = /^(maison|fondation|residence|résidence|college|collège|pavillon|des|de|du|la|le|les|l|d|et|the)$/i;
-  function initials(name) {
-    const words = name.replace(/[’']/g, " ").split(/[\s-]+/).filter(Boolean);
-    const sig = words.filter((w) => !STOP.test(w));
-    return (sig.length ? sig : words).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("");
-  }
+  const TAG = { A: "plans.tagA", B: "plans.tagB", C: "plans.tagC" };
 
-  function reasonText(r, plan, ctx) {
-    const parts = [];
-    if (r.m.route.type === "national" && r.m.route.countries.includes(ctx.country)) parts.push("it is the national house for " + ctx.country + " on the official list");
-    r.ok.forEach((p) => {
-      if (p === "bathroom") parts.push("the room type shown mentions a private bathroom");
-      else if (p === "kitchen") parts.push("the room type shown mentions a kitchen or kitchenette");
-    });
-    if (r.price != null) parts.push("the price written for it starts at " + r.price + " €"); else parts.push("it has no published price on its page");
-    let lead;
-    if (plan === "A") lead = ctx.M.length ? "Matches " + (ctx.M.length === 1 ? "your preference" : "all " + ctx.M.length + " of your preferences we can check") : "Nothing in your answers needs a special match";
-    else if (plan === "C") lead = ctx.M.length ? "Also matches all your preferences we can check" : "Another option";
-    else lead = ctx.M.length ? (r.ok.length ? "Matches " + r.ok.length + " of " + ctx.M.length + " preferences we can check" : "Within your budget, but its text does not mention your preference") : "Within your budget";
-    let s = lead + ": " + parts.join("; ") + ".";
-    if (plan === "B" && r.missing.length) s += " Not mentioned in its text: " + r.missing.map((p) => PREF_LABEL[p].toLowerCase()).join(", ") + ".";
-    return s;
+  // the room type the plan is based on: its structured record (same order as m.offers)
+  function roomOf(r) {
+    if (!r.offer || !r.m.s) return null;
+    const i = r.m.offers.indexOf(r.offer);
+    return i >= 0 ? r.m.s.roomTypes[i] || null : null;
   }
-
-  const SUB = { A: "Your preferences, lowest price", B: "Fewer preferences, within budget", C: "All your preferences, may cost more" };
+  // "Why this house": 2-3 short lines, never long sentences
+  function whyItems(r, plan, ctx) {
+    const items = [];
+    r.ok.forEach((p) => { if (p === "bathroom") items.push(["ok", t("plans.why.bathroom")]); else if (p === "kitchen") items.push(["ok", t("plans.why.kitchen")]); else if (p === "mycountry") items.push(["ok", t("plans.why.national")]); });
+    if (!r.ok.includes("mycountry") && r.m.route.type === "national" && r.m.route.countries.includes(ctx.country)) items.push(["ok", t("plans.why.national")]);
+    r.missing.forEach((p) => { if (p === "bathroom") items.push(["no", t("plans.why.noBathroom")]); else if (p === "kitchen") items.push(["no", t("plans.why.noKitchen")]); else if (p === "mycountry") items.push(["no", t("plans.why.noNational")]); });
+    if (r.aboveBudget) items.push(["no", t("plans.why.above")]);
+    else if (ctx.max != null && ctx.max !== Infinity && r.price != null) items.push(["ok", t("plans.why.budget")]);
+    if (!items.length) items.push(["ok", t("plans.why.option")]);
+    return items.slice(0, 3);
+  }
 
   function noHouseCard(plan) {
-    const box = el("div", "plan3__none");
-    const why = { A: "No house in our data matches all your preferences.", B: "No house in our data matches some of your preferences while staying within your budget.", C: "No other house in our data matches all your preferences." }[plan];
-    box.appendChild(el("p", "", why));
-    box.appendChild(el("p", "muted", "That does not mean you can't get a room: the central CIUP application is open to everyone."));
-    const p = el("p", "");
-    p.appendChild(link("Central CIUP application ↗", "https://bienvenue.ciup.fr/questionnaire/", "btn btn--light btn--sm"));
-    box.appendChild(p);
-    if (plan === "C") {
-      box.appendChild(el("p", "muted", "As a backup outside the Cité, you can also look at CROUS student residences or private residences (prices not shown here)."));
-      const q = el("p", ""); q.appendChild(link("CROUS Paris ↗", "https://www.crous-paris.fr/")); box.appendChild(q);
-    }
+    const box = UI.el("div", "plan__none");
+    box.appendChild(UI.el("p", "", t("plans.none")));
+    box.appendChild(UI.link(t("plans.central") + " ↗", "https://bienvenue.ciup.fr/questionnaire/", "btn btn--light btn--sm"));
     return box;
   }
 
   function planCard(plan, r, ctx) {
-    const li = el("li", "plan3__card plan3__card--" + plan.toLowerCase());
-    const head = el("div", "plan3__head");
-    head.appendChild(el("span", "plan3__badge", plan));
-    const t = el("div", "");
-    t.appendChild(el("h2", "", "Plan " + plan));
-    t.appendChild(el("p", "plan3__sub", SUB[plan]));
-    head.appendChild(t);
-    li.appendChild(head);
+    const li = UI.el("li", "plan plan--" + plan.toLowerCase());
+    const head = UI.el("div", "plan__head");
+    head.appendChild(UI.el("span", "plan__letter", plan, { "aria-hidden": "true" }));
+    const tt = UI.el("div", "plan__title");
+    tt.appendChild(UI.el("h2", "", t("plans.plan", { letter: plan })));
+    tt.appendChild(UI.el("p", "", t(TAG[plan])));
+    head.appendChild(tt); li.appendChild(head);
     if (!r) { li.appendChild(noHouseCard(plan)); return li; }
 
-    const who = el("div", "plan3__who");
-    const ini = el("span", "plan3__ini", initials(r.m.name)); ini.setAttribute("aria-hidden", "true");
-    who.appendChild(ini);
-    who.appendChild(el("h3", "", r.m.name));
-    li.appendChild(who);
-    li.appendChild(el("p", "plan3__why", reasonText(r, plan, ctx)));
-
-    const info = el("div", "plan3__info");
-    if (r.offer) {
-      const o = r.offer;
-      const room = el("p", "plan3__room");
-      room.appendChild(el("strong", "", o.type ? o.type.charAt(0) + o.type.slice(1).toLowerCase() : "Room"));
-      if (o.typeEn) room.append(" (" + o.typeEn + ")");
-      info.appendChild(room);
-      info.appendChild(el("p", "plan3__line", o.line));
-      if (r.price != null) info.appendChild(el("p", "plan3__pricenote", "Lowest price written on ciup.fr, period not always stated"));
-      else info.appendChild(el("p", "plan3__pricenote", "No price is written for this room type."));
-    } else {
-      info.appendChild(el("p", "plan3__line", "No price or room description is published on this house's ciup.fr page. Ask the house."));
-    }
-    if (r.aboveBudget) info.appendChild(el("p", "plan3__warn", "This is above the budget you chose (" + BUDGET_LABEL[ctx.A.budget].replace("Budget: ", "") + ")."));
-    li.appendChild(info);
-
-    const foot = el("p", "plan3__foot");
-    foot.appendChild(link("View this plan's timeline →", "house.html?id=" + encodeURIComponent(r.m.id), "btn btn--mint"));
-    li.appendChild(foot);
+    li.appendChild(UI.pic(r.m));
+    const body = UI.el("div", "plan__body");
+    body.appendChild(UI.el("h3", "plan__name", r.m.name, { title: r.m.name }));
+    const bw = UI.el("div"); bw.appendChild(UI.badge(r.m)); body.appendChild(bw);
+    const rt = roomOf(r), f = [];
+    if (r.price != null) f.push(["euro", UI.priceText(r.price, rt ? rt.pricePeriod : null)]);
+    if (rt) { f.push(["bed", UI.roomName(rt.key)]); if (rt.sizeM2) f.push(["ruler", UI.sizeText(rt.sizeM2)]); }
+    if (f.length) body.appendChild(UI.factList(f));
+    const why = UI.el("div", "plan__why");
+    why.appendChild(UI.el("h4", "", t("plans.why")));
+    const ul = UI.el("ul");
+    whyItems(r, plan, ctx).forEach(([kind, text]) => { const w = UI.el("li", "why why--" + kind); w.appendChild(J.icon(kind === "ok" ? "check" : "dash")); w.appendChild(UI.el("span", "", text)); ul.appendChild(w); });
+    why.appendChild(ul); body.appendChild(why);
+    li.appendChild(body);
+    const foot = UI.el("div", "plan__foot");
+    const a = UI.link(t("plans.timeline"), "house.html?id=" + encodeURIComponent(r.m.id), "btn btn--mint btn--block", false);
+    a.appendChild(J.icon("arrow", "icon icon--dir"));
+    foot.appendChild(a); li.appendChild(foot);
     return li;
   }
 
+  let last = null;
   function render(A, models) {
+    last = { A, models };
     const P = buildPlans(A, models);
-    const row = $("answersRow"); row.textContent = "";
-    const chips = [BUDGET_LABEL[A.budget], PAYER_LABEL[A.payer], STUDY_LABEL[A.study], A.nationality, A.arrival ? MONTHS[(A.arrival.month || 1) - 1] + " " + A.arrival.year : null].concat((A.prefs || []).map((p) => PREF_LABEL[p]));
-    row.appendChild(el("span", "answers-row__k", "Your answers:"));
-    chips.filter(Boolean).forEach((c) => row.appendChild(el("span", "chip", c)));
-    const notes = [];
-    if (P.cannot.length) notes.push("We can't match " + P.cannot.map((p) => PREF_LABEL[p].toLowerCase()).join(" or ") + " yet: the official pages don't say.");
-    notes.push("Houses are matched only on what is written on the official pages (read 29 Nov 2026), so a house may offer more than it lists. Prices are copied as written.");
-    $("plansNote").textContent = notes.join(" ");
     const list = $("planCards"); list.textContent = "";
-    const ctx = { A, M: P.M, country: P.country };
+    const ctx = { A, M: P.M, country: P.country, max: P.max };
     ["A", "B", "C"].forEach((k) => list.appendChild(planCard(k, P[k], ctx)));
+    // one small line when the nationality has a national house
+    const mine = models.filter((m) => m.route.type === "national" && m.route.countries.includes(P.country));
+    const nl = $("natLine"); nl.textContent = ""; nl.hidden = !mine.length;
+    if (mine.length) {
+      const parts = t("plans.nationalLine", { house: "\u0000" }).split("\u0000");
+      nl.append(parts[0]);
+      mine.forEach((m, i) => { if (i) nl.append(", "); nl.appendChild(UI.link(m.name, "maisons.html#h-" + m.id, "", false)); });
+      nl.append(parts[1] || "");
+    }
   }
 
   // ------------------------------------------------------------ loading + saving the answers (Supabase, table quiz_answers)
@@ -173,14 +149,15 @@
     if (fresh) {
       // just finished the quiz: save it (this replaces the old answers), then forget the temporary copy
       const res = await client.from("quiz_answers").upsert({ user_id: user.id, answers: fresh, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
-      if (res.error) return { answers: fresh, error: "We couldn't save your answers to your account. Your plans are shown below, but please check your connection and reload." };
+      if (res.error) return { answers: fresh, error: "save" };
       try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* storage blocked */ }
       return { answers: fresh };
     }
     const res = await client.from("quiz_answers").select("answers").eq("user_id", user.id).maybeSingle();
-    if (res.error) return { error: "We couldn't load your saved answers. Check your connection and reload the page." };
+    if (res.error) return { error: "load" };
     return { answers: res.data && complete(res.data.answers) ? res.data.answers : null };
   }
+  const showError = (key) => { const e = $("plansError"); e.dataset.key = key; e.querySelector("span").textContent = t(key); e.hidden = false; };
 
   async function main(user) {
     const body = $("plansBody");
@@ -189,14 +166,14 @@
         loadAnswers(window.CiteAuth.client, user),
         fetch("data/houses.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       ]);
-      if (out.error && !out.answers) { const e = $("plansError"); e.textContent = out.error; e.hidden = false; body.hidden = false; return; }
+      if (out.error && !out.answers) { showError(out.error === "save" ? "plans.errSave" : "plans.errLoad"); body.hidden = false; return; }
       if (!out.answers) { $("plansEmpty").hidden = false; return; }
       const models = window.HouseModel.build(window.JOURNEY_DATA, D).houses;
       body.hidden = false;
-      if (out.error) { const e = $("plansError"); e.textContent = out.error; e.hidden = false; }
+      if (out.error) showError("plans.errSave");
       render(out.answers, models);
     } catch (e) {
-      const eb = $("plansError"); eb.textContent = "Something went wrong while loading your plans. Check your connection and reload the page."; eb.hidden = false; body.hidden = false;
+      showError("plans.errLoad"); body.hidden = false;
     }
   }
 
@@ -213,6 +190,10 @@
     });
   }
 
-  window.JourdanPlans = { buildPlans, lowestOffer, initials };   // for the tests
-  if ($("plansRoot")) gate();
+  window.JourdanPlans = { buildPlans, lowestOffer };   // for the tests
+  J.init(() => {
+    if (last) render(last.A, last.models);
+    const e = $("plansError"); if (e && e.dataset.key) e.querySelector("span").textContent = t(e.dataset.key);
+  });
+  if ($("plansRoot")) J.ready.then(gate);
 })();

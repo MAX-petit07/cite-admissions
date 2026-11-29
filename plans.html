@@ -1,59 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Houses and backups suggested from your quiz answers. Guidance only: CIUP decides admission." />
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Houses suggested from your quiz answers. Guidance only: CIUP decides admission." />
   <title>Jourdan · Your plans</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="ui.css" />
 </head>
-<body data-page="plans" class="plans-body">
-  <a class="skip" href="#main">Skip to content</a>
+<body data-page="plans">
+  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
   <div id="siteHeader"></div>
 
-  <main id="main">
-    <section class="pagehead pagehead--center">
-      <div class="container">
-        <h1>Your <span class="accent">three plans</span></h1>
-        <p>Based on your answers and on what the official pages say. This is guidance to plan your applications, not an admission decision: CIUP decides.</p>
+  <main class="wrap plans" id="main" tabindex="-1">
+    <div id="plansRoot">
+      <div class="state" id="plansLoading" role="status"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">Loading…</span></div>
+      <div class="state" id="plansLocked" hidden>
+        <h2 data-i18n="plans.lockTitle">Log in to see your plans</h2>
+        <div class="btnrow"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register" data-i18n="plans.create">Create an account</a><a class="btn btn--light btn--lg" href="account.html?next=plans.html" data-i18n="plans.login">Log in</a></div>
+        <a href="quiz.html" data-i18n="plans.quizFirst">Take the quiz first</a>
       </div>
-    </section>
-
-    <div class="container plans-page" id="plansRoot">
-      <p class="empty" id="plansLoading" role="status">Checking your login…</p>
-      <div class="empty" id="plansLocked" hidden>
-        <h2>Log in to see your plans</h2>
-        <p>Your results are only shown when you are signed in. Your quiz answers are kept while you sign up or log in.</p>
-        <p class="qgate__btns"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register">Create an account</a> <a class="btn btn--light btn--lg" href="account.html?next=plans.html">Log in</a></p>
-        <p><a href="quiz.html">Take the quiz first →</a></p>
-      </div>
-      <p class="empty" id="plansEmpty" hidden>Take the quiz to get your recommended houses.<br /><a class="btn btn--dark" href="quiz.html">Take the quiz <span aria-hidden="true">→</span></a></p>
+      <div class="state" id="plansEmpty" hidden><h2 data-i18n="plans.empty">Take the quiz to get your recommended houses.</h2><a class="btn btn--mint btn--lg" href="quiz.html" data-i18n="plans.takeQuiz">Take the quiz</a></div>
 
       <div id="plansBody" hidden>
-        <p class="empty" id="plansError" role="alert" hidden></p>
-        <div class="answers-row" id="answersRow"></div>
-        <p class="plans-note" id="plansNote"></p>
-        <ol class="plan3" id="planCards"></ol>
-        <p class="plans-actions"><a class="btn btn--light btn--lg" href="quiz.html?retake=1" id="retakeBtn">↺ Retake the quiz</a></p>
-        <p class="plans-note">Retaking the quiz replaces the answers saved in your account.</p>
+        <header class="plans__head">
+          <h1 data-i18n="plans.title">Your plans</h1>
+          <p><span data-i18n="plans.sub">Based on your answers</span> · <a href="quiz.html?retake=1" id="retakeBtn" data-i18n="plans.retake">Retake the quiz</a></p>
+        </header>
+        <div class="state state--error" id="plansError" role="alert" hidden><span></span></div>
+        <p class="plans__nat" id="natLine" hidden></p>
+        <ol class="plans__grid" id="planCards"></ol>
+        <p class="plans__all"><a href="maisons.html" data-i18n="plans.all">See all houses</a></p>
       </div>
     </div>
   </main>
 
   <div id="siteFooter"></div>
   <script src="site.js"></script>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
   <script src="supabase-config.js"></script>
   <script src="auth.js"></script>
   <script src="journey-data.js"></script>
   <script src="house-model.js"></script>
+  <script src="housecard.js"></script>
   <script src="plans.js"></script>
 </body>
 </html>
