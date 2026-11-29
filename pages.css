@@ -47,7 +47,7 @@ html { scroll-behavior: smooth; }
 .band h2 .accent { font-size: 1.1em; }
 .band .lead { font-size: 1.125rem; color: var(--muted); max-width: 40em; margin: 16px auto 0; }
 
-.numbers { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; align-items: center; max-width: 880px; margin: 48px auto 0; }
+.numbers { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; align-items: center; max-width: 880px; margin: 48px auto 0; }
 .numcard { border-radius: var(--radius-lg); padding: 40px 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-1); text-align: center; transition: transform .15s, box-shadow .15s; }
 .numcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
 .numcard__big { display: block; font-size: clamp(3rem, 2rem + 4vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--heading); }

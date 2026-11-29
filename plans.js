@@ -59,7 +59,7 @@
     const C_ = all.find((r) => r !== A_) || null;
     let B_ = null;
     if (M.length) {
-      B_ = rows.filter((r) => r !== A_ && r !== C_ && r.ok.length >= 1 && r.missing.length >= 1 && within(r)).sort((a, b) => b.ok.length - a.ok.length || byPrice(a, b))[0] || null;
+      B_ = rows.filter((r) => r !== A_ && r !== C_ && r.missing.length >= 1 && within(r)).sort((a, b) => b.ok.length - a.ok.length || byPrice(a, b))[0] || null;
     } else {
       B_ = rows.filter((r) => r !== A_ && r !== C_ && within(r)).sort(byPrice)[0] || null;
     }
@@ -86,13 +86,13 @@
     let lead;
     if (plan === "A") lead = ctx.M.length ? "Matches " + (ctx.M.length === 1 ? "your preference" : "all " + ctx.M.length + " of your preferences we can check") : "Nothing in your answers needs a special match";
     else if (plan === "C") lead = ctx.M.length ? "Also matches all your preferences we can check" : "Another option";
-    else lead = ctx.M.length ? "Matches " + r.ok.length + " of " + ctx.M.length + " preferences we can check" : "Within your budget";
+    else lead = ctx.M.length ? (r.ok.length ? "Matches " + r.ok.length + " of " + ctx.M.length + " preferences we can check" : "Within your budget, but its text does not mention your preference") : "Within your budget";
     let s = lead + ": " + parts.join("; ") + ".";
     if (plan === "B" && r.missing.length) s += " Not mentioned in its text: " + r.missing.map((p) => PREF_LABEL[p].toLowerCase()).join(", ") + ".";
     return s;
   }
 
-  const SUB = { A: "Matches your preferences, lowest price we found", B: "Matches fewer preferences, stays within your budget", C: "Matches all your preferences, may cost more" };
+  const SUB = { A: "Your preferences, lowest price", B: "Fewer preferences, within budget", C: "All your preferences, may cost more" };
 
   function noHouseCard(plan) {
     const box = el("div", "plan3__none");
