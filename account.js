@@ -362,6 +362,18 @@
     selectTab(location.hash === "#register" ? "register" : "signin", false);
   }
 
+  // The header's "Log out" link (account.html?logout=1) signs out here, where the sign-in service is loaded
+  var outLink = document.querySelector("[data-auth-out]");
+  if (outLink) outLink.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "account.html"); if (!views.inn.hidden) signOutBtn.click(); });
+  if (new URLSearchParams(location.search).get("logout") === "1") {
+    history.replaceState(null, "", "account.html");
+    Auth.onChange(function once(s) {
+      if (!s.ready || once.done) return;
+      once.done = true;
+      if (s.user) signOutBtn.click();
+    });
+  }
+
   // A link like account.html#register clicked while already on this page
   window.addEventListener("hashchange", function () {
     if (!views.out.hidden && !busy) initialTab();

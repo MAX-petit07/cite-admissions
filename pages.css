@@ -310,3 +310,46 @@ html { scroll-behavior: smooth; }
 .na-group { margin-top: 56px; padding-top: 32px; border-top: 2px dashed var(--line); }
 .na-group h2 { font-size: 1.4rem; }
 @media (max-width: 800px) { .filters__row { grid-template-columns: 1fr; } .filters { padding: 18px; } }
+
+/* ===== Header: log out link, longer sign-up label ===== */
+.topnav__link[hidden] { display: none; }
+@media (max-width: 480px) {
+  .topbar__start { padding: 8px 12px; font-size: .75rem; letter-spacing: .03em; }
+}
+@media (max-width: 360px) {
+  .topbar__start { padding: 8px 10px; font-size: .6875rem; letter-spacing: 0; }
+  .logo__text strong, .logo__dot { font-size: 1.15rem; }
+  .logo__icon { width: 24px; height: 24px; }
+}
+
+/* ===== Eligibility page ===== */
+.elig { padding-top: 48px; display: grid; gap: 56px; }
+.elig h2 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; margin-bottom: 20px; }
+.elig-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.elig-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ecard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; align-content: start; box-shadow: 0 4px 20px rgba(31, 42, 68, 0.06); }
+.ecard h3 { font-size: 1.15rem; font-weight: 800; color: var(--heading); }
+.ecard ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--body); }
+.ecard .mails { font-size: .95rem; overflow-wrap: anywhere; }
+.ecard a { color: var(--green); text-decoration: underline; }
+.elig__more { margin-top: 16px; }
+.src { margin-top: 16px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.src a { color: var(--green); text-decoration: underline; }
+.elig__lead { max-width: 44em; margin-bottom: 16px; }
+.natbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; }
+.natfield input { width: 100%; max-width: 520px; min-height: 48px; padding: 10px 20px; font: inherit; color: var(--heading); background: var(--card); border: 1px solid var(--muted); border-radius: var(--pill); }
+.natfield input:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+.natout { margin-top: 24px; padding: 20px 24px; border: 2px solid var(--mint); background: var(--mint-tint); border-radius: var(--radius); display: grid; gap: 12px; }
+.natout h3 { font-size: 1.2rem; font-weight: 800; }
+.nathouses { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.nathouse { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.nathouse__links { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 700; }
+.nathouse__links a, .natout .src a { color: var(--green); text-decoration: underline; }
+.natmore summary { cursor: pointer; font-weight: 700; color: var(--green); min-height: 32px; }
+.notice--soft { margin-top: 28px; }
+.notice--soft ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.ctaband { background: var(--midnight); color: var(--on-dark-muted); border-radius: var(--radius-lg); padding: 48px 32px; text-align: center; display: grid; gap: 16px; justify-items: center; }
+.ctaband h2 { color: var(--on-dark); margin: 0; }
+@media (max-width: 800px) { .elig-grid, .elig-grid--3 { grid-template-columns: 1fr; } .natbox { padding: 20px; } .nathouse { flex-direction: column; } .ctaband { padding: 36px 20px; } .ctaband .btn { white-space: normal; text-align: center; } }
+.hcard--flash { border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint); scroll-margin-top: 96px; }
+.hcard { scroll-margin-top: 96px; }

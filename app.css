@@ -303,3 +303,23 @@ html:not(.js) .app { grid-template-columns: minmax(0, 1fr); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }
+
+/* ===== General stepper (top of the timeline page) ===== */
+.gstepper { background: var(--card); border-bottom: 1px solid var(--line); padding: 56px 0 48px; }
+.gstepper .label-s { font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.gstepper h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 12px; color: var(--heading); }
+.gstepper__lead { margin-top: 12px; max-width: 44em; color: var(--body); }
+.gsteps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: gs; }
+.gstep { display: flex; gap: 14px; background: var(--page); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.gstep__num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--midnight); color: var(--on-dark); font-weight: 800; display: grid; place-items: center; }
+.gstep h3 { font-size: 1.05rem; font-weight: 800; color: var(--heading); }
+.gstep p { margin-top: 6px; font-size: .95rem; color: var(--body); }
+.gstep__link { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--green); text-decoration: underline; }
+.gtiming { margin-top: 28px; background: var(--mint-tint); border: 1px solid var(--mint); border-radius: var(--radius); padding: 20px 24px; }
+.gtiming h2 { font-size: 1.15rem; font-weight: 800; }
+.gtiming ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.gstepper .src { margin-top: 14px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gstepper .src a { color: var(--green); text-decoration: underline; }
+.gstepper__cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1000px) { .gsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .gstepper { padding: 36px 0 32px; } .gsteps { grid-template-columns: 1fr; } .gstepper__cta .btn { width: 100%; white-space: normal; text-align: center; } }

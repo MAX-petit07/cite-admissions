@@ -53,10 +53,11 @@
       <div class="topbar__right">
         <nav class="topnav" id="topnav" aria-label="Main">
           <a href="maisons.html" class="topnav__link">Houses</a>
-          <a href="timeline.html#who-can-apply" class="topnav__link">Eligibility</a>
+          <a href="eligibility.html" class="topnav__link">Eligibility</a>
           <a href="timeline.html" class="topnav__link is-active" aria-current="page">Timeline</a>
+          <a href="account.html?logout=1" class="topnav__link topnav__out" data-auth-out hidden>Log out</a>
         </nav>
-        <a href="account.html" class="btn btn--mint btn--sm topbar__start" data-auth-link>Sign up</a>
+        <a href="account.html" class="btn btn--mint btn--sm topbar__start" data-auth-link>Sign up / Log in</a>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="topnav">☰</button>
       </div>
     </div>
@@ -72,6 +73,37 @@
   </div>
 
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+  <section class="gstepper" id="general-steps" aria-labelledby="gsT">
+    <div class="container">
+      <p class="label-s">The same for everyone</p>
+      <h1 id="gsT">From “I apply” to “I get my answer”</h1>
+      <p class="gstepper__lead">Six steps, as written on ciup.fr. Below, you can also follow your own progress.</p>
+      <ol class="gsteps">
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">1</span>
+          <div><h3>Check you can apply</h3><p>Students need a Master's or doctorate (Bac+4 or equivalent). Researchers, artists and passing guests have their own conditions.</p><a class="gstep__link" href="eligibility.html">See who can apply →</a></div></li>
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">2</span>
+          <div><h3>Choose your route</h3><p>School house, national house, or the central admissions service. Your route decides who you contact.</p><a class="gstep__link" href="eligibility.html#routes">See the three routes →</a></div></li>
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">3</span>
+          <div><h3>Prepare two documents</h3><p>A copy of your passport or ID card, and an ID photo. No other document is listed on the application page; some houses may ask for more.</p></div></li>
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">4</span>
+          <div><h3>Apply online</h3><p>Fill in the online form for your profile, create a username and password, then click “send”. You should get an automatic acknowledgement email. If you don't, submit again. Applications are online only.</p><a class="gstep__link" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener">Open the official form ↗</a></div></li>
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">5</span>
+          <div><h3>Committees review your request</h3><p>Admissions committees meet several times a year. No processing time is published.</p></div></li>
+        <li class="gstep"><span class="gstep__num" aria-hidden="true">6</span>
+          <div><h3>You get your answer by email</h3><p>The result is sent to the email in your application, whatever the outcome. If you have no accommodation offer 15 days before your desired arrival date, your application has not been accepted.</p></div></li>
+      </ol>
+      <div class="gtiming" role="note">
+        <h2>When to apply</h2>
+        <ul>
+          <li><strong>There is no deadline:</strong> new residents are accepted throughout the academic year.</li>
+          <li><strong>For a September arrival,</strong> the French page says to apply <em>from April</em> (“à partir d'avril”). The English page says requests must be <em>completed in April</em>. The two versions differ, so check with CIUP before relying on one.</li>
+        </ul>
+        <p class="src"><span class="label label--official">Official</span> <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">ciup.fr, English page ↗</a> · <a href="https://www.ciup.fr/demander-hebergement/" target="_blank" rel="noopener">French page ↗</a> · checked 10 Nov 2026</p>
+      </div>
+      <p class="gstepper__cta"><a class="btn btn--mint btn--lg" href="account.html" data-auth-cta>Sign up / Log in to get your personal plans <span aria-hidden="true">→</span></a> <a class="btn btn--light btn--lg" href="#content">Follow my own progress ↓</a></p>
+    </div>
+  </section>
 
   <div class="app container">
 

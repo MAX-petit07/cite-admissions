@@ -3,11 +3,15 @@
 
 // ===== Top bar (every page): phone menu, and on the homepage it turns solid when you scroll past the photo =====
 (function () {
-  // "Sign up" becomes "My account" when a saved login exists (we only look at the browser's storage here, no request is made)
+  // "Sign up / Log in" becomes "My plans" (+ a "Log out" link) when a saved login exists (we only look at the browser's storage here, no request is made)
   try {
     const signed = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k));
     const link = document.querySelector("[data-auth-link]");
-    if (signed && link) link.textContent = "My account";
+    if (signed && link) { link.textContent = "My plans"; link.setAttribute("href", "plans.html"); }
+    const cta = document.querySelector("[data-auth-cta]");
+    if (signed && cta) { cta.setAttribute("href", "plans.html"); cta.firstChild.textContent = "See my plans "; }
+    const out = document.querySelector("[data-auth-out]");
+    if (signed && out) out.hidden = false;
   } catch (e) { /* storage blocked */ }
   const bar = document.getElementById("topbar");
   const btn = document.getElementById("menuBtn");

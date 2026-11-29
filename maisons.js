@@ -44,6 +44,7 @@
   function card(m) {
     const c = el("article", "hcard");
     c.dataset.id = m.id;
+    if (!m._card) c.id = "h-" + m.id;   // anchor for links such as maisons.html#h-maison-du-japon
     c.appendChild(el("h3", "", m.name));
 
     // route (journey-data.js, official country list)
@@ -176,6 +177,17 @@
     form.addEventListener("submit", (e) => e.preventDefault());
     form.addEventListener("reset", () => setTimeout(apply, 0));
     apply();
+    jumpToHash();
+  }
+
+  function jumpToHash() {
+    const m = /^#h-(.+)$/.exec(location.hash);
+    if (!m) return;
+    const t = document.getElementById("h-" + decodeURIComponent(m[1]));
+    if (!t) return;
+    t.hidden = false;
+    t.scrollIntoView({ block: "start" });
+    t.classList.add("hcard--flash");
   }
 
   fetch("data/houses.json", { cache: "no-cache" })

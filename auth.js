@@ -144,7 +144,9 @@
   function renderHeader() {
     var loggedIn = !!state.user;
     var pill = document.querySelector("[data-auth-link]");
-    if (pill) pill.textContent = loggedIn ? "My account" : "Sign up";
+    if (pill) { pill.textContent = loggedIn ? "My plans" : "Sign up / Log in"; pill.setAttribute("href", loggedIn ? "plans.html" : "account.html"); }
+    var outLink = document.querySelector("[data-auth-out]");
+    if (outLink) outLink.hidden = !loggedIn;
     var slot = document.querySelector("[data-auth-slot]");
     var navItem = document.querySelector("[data-auth-nav]");
 

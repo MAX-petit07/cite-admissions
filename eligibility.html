@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jourdan · Eligibility</title>
+  <meta name="description" content="Who can apply to the Cité internationale universitaire de Paris, the three application routes, and which house is linked to your nationality. Jourdan is an independent student project, not affiliated with CIUP." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="logo" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a>
+      <div class="topbar__right">
+        <nav class="topnav" id="topnav" aria-label="Main">
+          <a href="maisons.html" class="topnav__link">Houses</a>
+          <a href="eligibility.html" class="topnav__link is-active" aria-current="page">Eligibility</a>
+          <a href="timeline.html" class="topnav__link">Timeline</a>
+          <a href="account.html?logout=1" class="topnav__link topnav__out" data-auth-out hidden>Log out</a>
+        </nav>
+        <a href="account.html" class="btn btn--mint btn--sm topbar__start" data-auth-link>Sign up / Log in</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="topnav">☰</button>
+      </div>
+    </div>
+  </header>
+  <section class="hero hero--small">
+    <div class="container hero__content">
+      <h1>Who can apply?</h1>
+      <p>CIUP accepts four kinds of people. Here is what ciup.fr says, in plain English, and which house is linked to your nationality.</p>
+    </div>
+  </section>
+
+  <main class="container elig" id="main">
+    <div class="notice" role="note">
+      <strong>Where this comes from:</strong> everything marked <em>Official</em> is written on
+      <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">ciup.fr</a> (checked 10 November 2026).
+      This page is a summary: your own situation is decided by CIUP, not by Jourdan.
+    </div>
+
+    <section aria-labelledby="profiles">
+      <h2 id="profiles">The four profiles</h2>
+      <ul class="elig-grid">
+        <li class="ecard">
+          <h3>Students and top-level athletes</h3>
+          <p>Enrolled in a <strong>Master's or doctorate (Bac+4 or equivalent)</strong> at a French public or private higher-education institution, preferably in Île-de-France.</p>
+          <ul>
+            <li>Arts students can apply once their programme has reached 3 years of higher education at a recognised institution.</li>
+            <li>Athletes must also be enrolled in higher education.</li>
+          </ul>
+        </li>
+        <li class="ecard">
+          <h3>Researchers</h3>
+          <p>Hold a doctorate and have a post-doctoral project, or be a teacher-researcher.</p>
+          <ul><li>The project is accepted by, or follows an invitation from, a higher-education or research institution (Île-de-France).</li></ul>
+        </li>
+        <li class="ecard">
+          <h3>Artists</h3>
+          <p>Studies finished, with a specific artistic project in Île-de-France (exhibition, performance…).</p>
+          <ul><li>This includes cultural professionals (curators, archivists, librarians, technicians).</li></ul>
+        </li>
+        <li class="ecard">
+          <h3>Passing guests</h3>
+          <p>Exceptionally, people with an academic or cultural link to a house.</p>
+          <ul><li><strong>Maximum stay: 1 month.</strong></li></ul>
+        </li>
+      </ul>
+      <p class="elig__more">Some houses have <strong>additional conditions</strong> listed on their own pages.</p>
+      <p class="src"><span class="label label--official">Official</span> <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">Source: ciup.fr, Apply for accommodation ↗</a></p>
+    </section>
+
+    <section aria-labelledby="routes">
+      <h2 id="routes">Three ways to apply</h2>
+      <ul class="elig-grid elig-grid--3">
+        <li class="ecard"><h3>School house</h3><p>For students of certain schools, for example agronomy (AgroParisTech) or Arts et Métiers.</p><p><strong>Point of contact:</strong> that house only.</p></li>
+        <li class="ecard"><h3>National house</h3><p>For the nationalities that have a house.</p><p><strong>Point of contact:</strong> that house only. Admission then covers the whole Cité.</p></li>
+        <li class="ecard"><h3>Central admissions service</h3><p>For everyone else: online form plus email.</p>
+          <p class="mails">Students and athletes: <a href="mailto:admissions.etudiants@ciup.fr">admissions.etudiants@ciup.fr</a><br>Researchers: <a href="mailto:admissions.chercheurs@ciup.fr">admissions.chercheurs@ciup.fr</a><br>Artists: <a href="mailto:admissions.artistes@ciup.fr">admissions.artistes@ciup.fr</a></p></li>
+      </ul>
+      <p class="src"><span class="label label--official">Official</span> <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">Source: ciup.fr, Apply for accommodation ↗</a></p>
+    </section>
+
+    <section aria-labelledby="nat" class="natbox" id="nationality">
+      <h2 id="nat">Which house is linked to your nationality?</h2>
+      <p class="elig__lead">Type your nationality or pick it from the list. We show the house linked to it on the official country list.</p>
+      <div class="natfield">
+        <label for="natInput" class="search__label">Your nationality</label>
+        <input type="text" id="natInput" list="natList" autocomplete="off" placeholder="Start typing, e.g. Japan" spellcheck="false" />
+        <datalist id="natList"></datalist>
+        <p class="field__hint" id="natHint">The list has 199+ countries. Names follow ciup.fr (for example "Korea").</p>
+      </div>
+      <div id="natResult" aria-live="polite"></div>
+
+      <div class="notice notice--soft" role="note">
+        <p><strong>Please read:</strong></p>
+        <ul>
+          <li>A national house is your <strong>point of contact</strong>. Your application is reviewed by CIUP's admissions committees, which meet several times a year.</li>
+          <li>Houses <strong>mix nationalities on purpose</strong>. CIUP calls this <em>brassage</em>: an admitted candidate can be asked to live in the house of their country or school, <strong>or in another house</strong>, to encourage exchanges between residents of all nationalities. So you are not limited to "your" house.</li>
+        </ul>
+        <p class="src"><span class="label label--official">Official</span> <a href="https://www.ciup.fr/wp-content/uploads/2022/03/annexe-1-REGLEMENT-ADMISSIONS-FR-DEF-2022.pdf" target="_blank" rel="noopener">Source: admission regulation (PDF, French) ↗</a> · <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">ciup.fr ↗</a></p>
+      </div>
+    </section>
+
+    <section class="ctaband" aria-labelledby="ctaT">
+      <h2 id="ctaT">Get your personal plans</h2>
+      <p>Answer a few questions and we suggest a Plan A, B and C from the real house data.</p>
+      <a class="btn btn--lg btn--mint" href="account.html" data-auth-cta>Sign up / Log in to get your personal plans <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (same as homepage) ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footbrand"><a href="index.html" class="logo logo--sm" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a><p>Your way into the Cité.<br>Independent student project.</p></div>
+      <div class="official">
+        <a class="official__logo" href="https://www.ciup.fr" target="_blank" rel="noopener" aria-label="Cité internationale universitaire de Paris, official website">
+          <img src="images/ciup-logo.png" alt="Cité internationale universitaire de Paris" onerror="this.replaceWith(document.createTextNode('ciup.fr'))" />
+        </a>
+        
+      </div>
+      <p class="footer__disclaimer">Independent student project, not affiliated with the Cité internationale universitaire de Paris. Always check <a href="https://www.ciup.fr" target="_blank" rel="noopener">ciup.fr</a>.</p>
+    </div>
+  </footer>
+
+  <!-- script.js: the search box above -->
+  <script src="journey-data.js"></script>
+  <script src="house-model.js"></script>
+  <script src="countries.js"></script>
+  <script src="script.js"></script>
+  <script src="eligibility.js"></script>
+</body>
+</html>
