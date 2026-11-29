@@ -261,6 +261,7 @@
       welcome = "Your account has been created. Welcome!";
       regForm.reset();
       await Auth.refresh(); // loads the profile and switches to the signed-in view
+      if (!NEXT) afterAuth();
     });
   });
 
@@ -290,8 +291,21 @@
       }
       signinForm.reset();
       await Auth.refresh();
+      if (!NEXT) afterAuth();
     });
   });
+
+  // After signing up or in from the header (no ?next=): saved or just-finished answers -> the plans, otherwise -> the quiz
+  async function afterAuth() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem("jourdanQuiz"));
+      if (s && s.done) { location.replace("plans.html"); return; }
+    } catch (e) { /* no temporary answers */ }
+    try {
+      var r = await Auth.client.from("quiz_answers").select("id").maybeSingle();
+      location.replace(r && r.data ? "plans.html" : (r && r.error ? "plans.html" : "quiz.html?need=1"));
+    } catch (e) { location.replace("plans.html"); }
+  }
 
   // ---------- Signed-in view ----------
   var ROLE_NOTES = {

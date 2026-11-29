@@ -30,7 +30,8 @@
       if (/\+\s*$/.test(before)) continue;                    // "+100 € avec conjoint" is a supplement, not the price
       const end = m.index + m[0].length;
       const after = text.slice(end, end + 28);
-      const perPerson = /^\s*(soit|par (étudiant|personne|résident)|per (student|person)|chacun|each)/i.test(after);
+      const lead = text.slice(Math.max(0, m.index - 70), m.index).split("|").pop();
+      const perPerson = /^\s*(soit|par (étudiant|personne|résident)|per (student|person)|chacun|each)/i.test(after) || /(par (étudiant|personne|résident)|per (student|person))/i.test(lead);
       const nightly = /^\s*(par nuit|per night|la nuit|\/ ?nuit|par jour|per day)/i.test(after);
       for (const g of [m[1], m[2]]) { if (g == null) continue; const value = clean(g); if (isFinite(value)) out.push({ value, perPerson, nightly }); }
     }
@@ -41,7 +42,7 @@
   const SHARED = /(commun|collectif|collectifs|partag|à l['’]étage|a l['’]etage|à chaque étage|shared|per floor|on each floor)/i;
   const FEATURES = [
     { key: "kitchen", label: "Own kitchen or kitchenette", test: (t) => /(cuisine|kitchenette|kitchen|coin cuisine)/i.test(t) && !(SHARED.test(t) && !/(kitchenette|coin cuisine|cuisine équipée|cuisine-séjour)/i.test(t)) },
-    { key: "bathroom", label: "Private bathroom (shower / WC)", test: (t) => /(salle de bain|salle d['’]eau|douche|sanitaire|toilettes? privatives?|wc privatifs?|bathroom|shower)/i.test(t) && !/(douches?|wc|toilettes|sanitaires?|salles? de bain)[^.;|]{0,30}(commun|collectif|partag|à l['’]étage|shared)/i.test(t) },
+    { key: "bathroom", label: "Private bathroom (shower / WC)", test: (t) => /(salle de bain|salle d['’]eau|douche|sanitaire|toilettes? privatives?|wc privatifs?|bathroom|shower)/i.test(t) && !/sans (douche|salle|sanitaire|wc)/i.test(t) && !/(douches?|wc|toilettes|sanitaires?|salles? de bain)[^.;|]{0,30}(commun|collectif|partag|à l['’]étage|shared)/i.test(t) },
     { key: "accessible", label: "Accessible (reduced mobility)", test: (t) => /(mobilité réduite|\bPMR\b|accessible|handicap|fauteuil|wheelchair|reduced mobility)/i.test(t) },
     { key: "studio", label: "Studio", test: (t) => /\bstudios?\b/i.test(t) },
     { key: "double", label: "Double room or double bed", test: (t) => /(chambre double|lit double|double room|double bed)/i.test(t) }
@@ -125,6 +126,17 @@
       // application sentences: shown only as quotes, labelled "Not verified yet"
       const ap = (F.applicationProcess && F.applicationProcess.sources) || [];
       m.apply = ap.filter((s) => usableQuote(s.sentence)).slice(0, 3).map((s) => ({ sentence: s.sentence, sourceUrl: s.sourceUrl, official: isCiup(s.sourceUrl) ? "ciup" : "house-site" }));
+
+      // house-specific deadlines / committee dates and documents found in the text (quotes with their source), plus what journey-data.js knows
+      const keep = (list) => ((list && list.sources) || []).filter((x) => x.sentence && x.sentence.length > 15).slice(0, 6).map((x) => ({ sentence: x.sentence, sourceUrl: x.sourceUrl, official: isCiup(x.sourceUrl) ? "ciup" : "house-site" }));
+      m.deadlines = keep(F.deadlines);
+      m.documents = keep(F.requiredDocuments);
+      m.applyAll = ap.filter((s) => usableQuote(s.sentence)).slice(0, 6).map((s) => ({ sentence: s.sentence, sourceUrl: s.sourceUrl, official: isCiup(s.sourceUrl) ? "ciup" : "house-site" }));
+      m.extraConditions = j && j.extraConditions && j.extraConditions.status === "found" ? j.extraConditions.items : [];
+      m.applicationNotes = j && j.applicationNotes && j.applicationNotes.status === "found" ? j.applicationNotes.items : [];
+      m.contact = j && j.contact ? j.contact : null;
+      m.routeBasis = j && j.route ? j.route.basis : null;
+      m.routeSources = j && j.route ? (j.route.sources || []) : [];
 
       // sites that could not be read
       const failedPage = (d.pages || []).find((p) => p.role !== "ciup house page" && p.status !== 200);

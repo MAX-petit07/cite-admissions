@@ -24,11 +24,14 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage blocked */ } };
   try { localStorage.removeItem("maniQuiz"); } catch (e) { /* older versions kept answers in localStorage: removed, results are only for signed-in people */ }
   const signedIn = () => { try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch (e) { return false; } };
-  if (new URLSearchParams(location.search).get("edit") === "1") { data.done = false; data.step = 1; save(); }
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("edit") === "1") { data.done = false; data.step = 1; save(); }
+  if (qs.get("retake") === "1") { Object.keys(data.answers).forEach((k) => delete data.answers[k]); data.step = 1; data.done = false; save(); }   // retaking replaces the saved answers once finished
+  if (qs.get("need") === "1") { const n = document.getElementById("qNeed"); if (n) n.hidden = false; }
 
   const form = $("#quizForm");
   const steps = $$(".qstep");
-  const A = data.answers;
+  let A = data.answers;
 
   // ---------- build the country list, the month and the year pickers ----------
   const list = $("#countryList");
@@ -133,8 +136,8 @@
   $("#qBack").addEventListener("click", () => { collect(); save(); if (data.step > 1) show(data.step - 1); });
   $("#qEdit").addEventListener("click", () => { data.done = false; save(); $("#quizForm").hidden = false; $("#qprogress").hidden = false; $("#qresult").hidden = true; show(1); });
   $("#qRestart").addEventListener("click", () => {
-    data = { answers: {}, step: 1, done: false };
-    Object.keys(A).forEach((k) => delete A[k]);
+    Object.keys(A).forEach((k) => delete A[k]);   // keep the same object, so later answers are still saved
+    data.step = 1; data.done = false;
     save();
     form.reset();
     $$(".countries .answer").forEach((l) => { l.hidden = false; });

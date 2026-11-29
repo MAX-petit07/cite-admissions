@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Houses and backups suggested from your quiz answers. Guidance only: CIUP decides admission." />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Jourdan · House timeline</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="logo" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a>
+      <div class="topbar__right">
+        <nav class="topnav" id="topnav" aria-label="Main">
+          <a href="maisons.html" class="topnav__link">Houses</a>
+          <a href="eligibility.html" class="topnav__link">Eligibility</a>
+          <a href="timeline.html" class="topnav__link">Timeline</a>
+          <a href="account.html?logout=1" class="topnav__link topnav__out" data-auth-out hidden>Log out</a>
+        </nav>
+        <a href="account.html" class="btn btn--mint btn--sm topbar__start" data-auth-link>Sign up / Log in</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="topnav">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero--small">
+      <div class="container hero__content">
+        <a class="back-link" href="plans.html">← Back to my plans</a>
+        <h1 id="hName">Your house timeline</h1>
+        <div class="hero__tags" id="hTags"></div>
+      </div>
+    </section>
+
+    <div class="container house-page" id="houseRoot">
+      <p class="empty" id="houseLoading" role="status">Checking your login…</p>
+      <div class="empty" id="houseLocked" hidden>
+        <h2>Log in to see this timeline</h2>
+        <p>House timelines are shown to signed-in people.</p>
+        <p class="qgate__btns"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register">Create an account</a> <a class="btn btn--light btn--lg" href="account.html?next=plans.html">Log in</a></p>
+      </div>
+      <div class="empty" id="houseMissing" hidden>
+        <h2>We don't know this house</h2>
+        <p>The link may be wrong. <a href="maisons.html">Browse the 48 houses →</a></p>
+      </div>
+
+      <div id="houseBody" hidden>
+        <div class="hstart">
+          <div>
+            <h2>Ready to apply?</h2>
+            <p>Start with your document checklist, then fill in the official form.</p>
+          </div>
+          <div class="hstart__btns">
+            <button type="button" class="btn btn--mint btn--lg" id="startBtn">Start my application <span aria-hidden="true">→</span></button>
+            <a class="btn btn--light btn--lg" id="officialForm" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener">Official form ↗</a>
+          </div>
+        </div>
+
+        <nav class="hsteps-nav" aria-label="Steps of this timeline">
+          <ol id="hStepsNav"></ol>
+        </nav>
+
+        <div id="hSteps"></div>
+
+        <section class="hsec" id="checklist" aria-labelledby="clT" tabindex="-1">
+          <h2 id="clT">My document checklist</h2>
+          <p class="hsec__sub" id="clSub"></p>
+          <ul class="checklist" id="clList"></ul>
+          <p class="checklist__count" id="clCount" aria-live="polite"></p>
+          <div id="clHouse"></div>
+        </section>
+
+        <section class="hsec" id="links" aria-labelledby="lkT">
+          <h2 id="lkT">Official links for this house</h2>
+          <ul class="linklist" id="lkList"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footbrand"><a href="index.html" class="logo logo--sm" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a><p>Your way into the Cité.<br>Independent student project.</p></div>
+      <div class="official">
+        <a class="official__logo" href="https://www.ciup.fr" target="_blank" rel="noopener" aria-label="Cité internationale universitaire de Paris, official website">
+          <img src="images/ciup-logo.png" alt="Cité internationale universitaire de Paris" onerror="this.replaceWith(document.createTextNode('ciup.fr'))" />
+        </a>
+        
+      </div>
+      <p class="footer__disclaimer">Independent student project, not affiliated with the Cité internationale universitaire de Paris. Always check <a href="https://www.ciup.fr" target="_blank" rel="noopener">ciup.fr</a>.</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="journey-data.js"></script>
+  <script src="house-model.js"></script>
+  <script src="script.js"></script>
+  <script src="house.js"></script>
+</body>
+</html>
