@@ -130,7 +130,12 @@
    "requiredDocuments",
    "price",
    "contactEmail"
-  ]
+  ],
+  "structured": {
+   "generated": "2026-11-29",
+   "script": "scripts/structure-houses.js",
+   "note": "structured.* is derived from the raw sentences in fields.*. null = not clearly written. pricePeriod is set only when the text states it."
+  }
  },
  "houses": [
   {
@@ -223,7 +228,50 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 15
+      },
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE INVIDUELLE CONFORT AU STYLE AUTHENTIQUE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 15
+      },
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT AU STYLE CONTEMPORAIN",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 739,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-argentine",
@@ -341,7 +389,53 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 1118,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi"
+      ],
+      "rawName": "Studio",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 508,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "Chambre individuelle ou double",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 508,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-internationale-agroparistech",
@@ -463,7 +557,73 @@
    },
    "problems": [
     "own website failed: HTTP 0 (UND_ERR_CONNECT_TIMEOUT)"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 12
+      },
+      "priceFrom": 618,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 752,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE OU COUPLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 618,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-armeniens",
@@ -585,7 +745,84 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": null,
+      "priceFrom": 696,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT PETITE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT INTERMEDIAIRE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": null,
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT GRANDE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 696,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-eleves-ingenieurs-des-arts-et-metiers",
@@ -683,7 +920,35 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 14,
+       "max": 25
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-de-lasie-du-sud-est",
@@ -799,7 +1064,68 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 14,
+       "max": 17
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 9,
+       "max": 9
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE STANDARD MEZZANINE",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 45,
+       "max": 62
+      },
+      "priceFrom": 1285,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "Appartement 2 à 3 pièces",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 513,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-avicenne",
@@ -897,7 +1223,59 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 28
+      },
+      "priceFrom": 440,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk",
+       "balcony"
+      ],
+      "rawName": "Studio individuel",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 31,
+       "max": 32
+      },
+      "priceFrom": 663,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk",
+       "balcony"
+      ],
+      "rawName": "Studio double",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 440,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk",
+     "balcony"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-biermans-lapotre",
@@ -1083,7 +1461,94 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 17,
+       "max": 17
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE 7E ÉTAGE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 21,
+       "max": 21
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 25,
+       "max": 25
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 25,
+       "max": 25
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO 7E ÉTAGE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk"
+    ],
+    "deadline": {
+     "day": 3,
+     "month": 6,
+     "year": null,
+     "sourceUrl": "https://fbl-paris.org/?page_id=249",
+     "sentence": "Les dossiers de candidature complets doivent impérativement parvenir avant le 3 juin à 23h59, par e-mail à La Fondation Universitaire et à admin@fbl-paris.org – tel : +33.1.40.78.74.62"
+    },
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-bresil",
@@ -1299,7 +1764,109 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "balcony"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "balcony"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 14,
+       "max": 14
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 32,
+       "max": 32
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "balcony"
+      ],
+      "rawName": "APPARTEMENTS DE DEUX PIÈCES",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 24,
+       "max": 24
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENTS DE DEUX PIÈCES",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "balcony"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-cambodge",
@@ -1397,7 +1964,53 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 14,
+       "max": 17
+      },
+      "priceFrom": 696,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 27
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 696,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-canadiens",
@@ -1513,7 +2126,52 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "accessible"
+      ],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "APPARTEMENT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIOS DE MUSIQUE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "accessible"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-chinois",
@@ -1647,7 +2305,105 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 13,
+       "max": 16
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT INTERMÉDIAIRE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INVIDUELLE CONFORT GRANDE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": null,
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "Studio individuel",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 35,
+       "max": 35
+      },
+      "priceFrom": 1285,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "T2 avec chambre séparée",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 35,
+       "max": 35
+      },
+      "priceFrom": 2253,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "T4 avec trois chambres séparées",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 718,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-de-la-coree",
@@ -1792,7 +2548,92 @@
    },
    "problems": [
     "own website read, but no admissions link found"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 14,
+       "max": 14
+      },
+      "priceFrom": 580,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRES INDIVIDUELLES",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 640,
+      "pricePeriod": null,
+      "equipment": [
+       "accessible"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE PMR",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 28,
+       "max": 28
+      },
+      "priceFrom": 780,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "Studio",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 40,
+       "max": 40
+      },
+      "priceFrom": 1080,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "CHAMBRE FAMILIALE A",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 56,
+       "max": 56
+      },
+      "priceFrom": 1280,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "CHAMBRE FAMILIALE B",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 580,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "accessible"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-danoise",
@@ -2003,7 +2844,51 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 558,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE POUR ÉTUDIANT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 21,
+       "max": 21
+      },
+      "priceFrom": 730,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "balcony"
+      ],
+      "rawName": "Studio",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 558,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "balcony"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "residence-julie-victoire-daubie",
@@ -2137,7 +3022,95 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 23,
+       "max": 24
+      },
+      "priceFrom": 702,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO PLS",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 24,
+       "max": 24
+      },
+      "priceFrom": 1226,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO INDIVIDUEL POUR CHERCHEUR SERVICE PARA HOTELIER",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 45,
+       "max": 45
+      },
+      "priceFrom": 1574,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T2 / SERVICE PARA HOTELIER",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 74,
+       "max": 74
+      },
+      "priceFrom": 1978,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T3 / SERVICE PARA HOTELIER",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 87,
+       "max": 87
+      },
+      "priceFrom": 2253,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T4 / SERVICE PARA-HOTELIER",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 702,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-emile-et-louise-deutsch-de-la-meurthe",
@@ -2307,7 +3280,155 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 9,
+       "max": 11
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE STANDARD",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 16
+      },
+      "priceFrom": 696,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 19,
+       "max": 22
+      },
+      "priceFrom": 452,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE TWIN STANDARD",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 10,
+       "max": 14
+      },
+      "priceFrom": 578.5,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE TWIN CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 21
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 21,
+       "max": 23
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO COUPLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 24,
+       "max": 31
+      },
+      "priceFrom": 1213,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "T2",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 45,
+       "max": 75
+      },
+      "priceFrom": 1696,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "T3",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 452,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-degypte",
@@ -2430,7 +3551,104 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 18
+      },
+      "priceFrom": 700,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 18
+      },
+      "priceFrom": 700,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk",
+       "accessible"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT PMR",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 1000,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 32,
+       "max": 32
+      },
+      "priceFrom": 1300,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "desk"
+      ],
+      "rawName": "Studios",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 31,
+       "max": 31
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "Appartement 2 pièces",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 700,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge",
+     "desk",
+     "accessible"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "college-despagne",
@@ -2554,7 +3772,50 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 12
+      },
+      "priceFrom": 593,
+      "pricePeriod": "month",
+      "equipment": [
+       "private_bathroom",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 321,
+      "pricePeriod": "month",
+      "equipment": [
+       "private_bathroom",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 321,
+    "lowestPricePeriod": "month",
+    "featureChips": [
+     "private_bathroom",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-des-etats-unis",
@@ -2766,7 +4027,91 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE CLASSIQUE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk",
+       "accessible"
+      ],
+      "rawName": "CHAMBRE PMR",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO CHERCHEUR",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": null,
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIOS DE MUSIQUE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk",
+     "accessible"
+    ],
+    "deadline": {
+     "day": 4,
+     "month": 5,
+     "year": 2027,
+     "sourceUrl": "https://www.fondationdesetatsunis.org/criteres-et-candidatures-du-5eme-etage/",
+     "sentence": "Date limite de candidature pour la saison 2027-2028 : le 4 mai 2027"
+    },
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "college-franco-britannique",
@@ -2900,7 +4245,77 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRE INDIVIDUELLE SIMPLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 17,
+       "max": 17
+      },
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 19,
+       "max": 19
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 22,
+       "max": 22
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 30,
+       "max": 30
+      },
+      "priceFrom": 1162,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIO DOUBLE GRAND",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 718,
+    "lowestPricePeriod": null,
+    "featureChips": [],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-de-la-francophonie",
@@ -2986,7 +4401,37 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 15,
+       "max": 24
+      },
+      "priceFrom": 580,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi"
+      ],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 580,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "residence-robert-garric",
@@ -3132,7 +4577,105 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 10,
+       "max": 12
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRE STANDARD INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 55,
+       "max": 65
+      },
+      "priceFrom": 1696,
+      "pricePeriod": "month",
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT POUR CHERCHEURS",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 11,
+       "max": 13
+      },
+      "priceFrom": 670,
+      "pricePeriod": "night",
+      "equipment": [
+       "fridge"
+      ],
+      "rawName": "CHAMBRE STANDARD INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 13,
+       "max": 14
+      },
+      "priceFrom": 1026,
+      "pricePeriod": "night",
+      "equipment": [
+       "fridge"
+      ],
+      "rawName": "CHAMBRE STANDARD DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 17
+      },
+      "priceFrom": 816,
+      "pricePeriod": "night",
+      "equipment": [
+       "fridge"
+      ],
+      "rawName": "Chambre confort individuelle",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 13,
+       "max": 15
+      },
+      "priceFrom": 1314,
+      "pricePeriod": "night",
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE CONFORT DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 513,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-haraucourt",
@@ -3202,7 +4745,16 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-heinrich-heine-fondation-de-lallemagne",
@@ -3416,7 +4968,41 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 12
+      },
+      "priceFrom": 495,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 495,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "wifi",
+     "desk"
+    ],
+    "deadline": {
+     "day": 30,
+     "month": 5,
+     "year": null,
+     "sourceUrl": "https://www.maison-heinrich-heine.org/lieu-de-vie/candidater/",
+     "sentence": "Pour un séjour d’une année académique complète ou du 1er semestre : dépôt des candidatures avant le 30 mai ."
+    },
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-hellenique",
@@ -3566,7 +5152,95 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 480,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 680,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 23,
+       "max": 30
+      },
+      "priceFrom": 1100,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 75,
+       "max": 75
+      },
+      "priceFrom": 1750,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "APPARTEMENT",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 480,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "residence-andre-honnorat",
@@ -3664,7 +5338,47 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 13,
+       "max": 16
+      },
+      "priceFrom": 546,
+      "pricePeriod": null,
+      "equipment": [
+       "fridge"
+      ],
+      "rawName": "CHAMBRE STANDARD INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 16
+      },
+      "priceFrom": 786,
+      "pricePeriod": null,
+      "equipment": [
+       "fridge"
+      ],
+      "rawName": "Chambre double standard partagée",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 546,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-de-lile-de-france",
@@ -3750,7 +5464,35 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 17,
+       "max": 17
+      },
+      "priceFrom": 739,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 739,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-inde",
@@ -3870,7 +5612,72 @@
    },
    "problems": [
     "own website failed: HTTP 500"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 11.6,
+       "max": 11.6
+      },
+      "priceFrom": 465,
+      "pricePeriod": null,
+      "equipment": [
+       "fridge",
+       "desk",
+       "balcony"
+      ],
+      "rawName": "Chambre standard",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 610,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk",
+       "balcony"
+      ],
+      "rawName": "CHAMBRE SIMPLE CONFORT (BÂTIMENT ANNEXE)",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 23,
+       "max": 35
+      },
+      "priceFrom": 950,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge",
+       "desk",
+       "balcony"
+      ],
+      "rawName": "CHAMBRE DOUBLE CONFORT (BÂTIMENT ANNEXE)",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 465,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "fridge",
+     "desk",
+     "balcony"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-industries-agricoles-et-alimentaires",
@@ -4004,7 +5811,87 @@
    },
    "problems": [
     "own website failed: HTTP 0 (UND_ERR_CONNECT_TIMEOUT)"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 9,
+       "max": 9
+      },
+      "priceFrom": 515,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 587,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": null,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE COUPLE OU DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 765,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 515,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-internationale",
@@ -4074,7 +5961,16 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-de-litalie",
@@ -4236,7 +6132,61 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 13,
+       "max": 13
+      },
+      "priceFrom": 587,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 687,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "STUDIO INDIVIDUEL MANSARDE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 1030,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 587,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-japon",
@@ -4333,7 +6283,35 @@
    },
    "problems": [
     "own website read, but no admissions link found"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 11,
+       "max": 30
+      },
+      "priceFrom": 490,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 490,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-liban",
@@ -4517,7 +6495,41 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 450,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 450,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "wifi",
+     "desk"
+    ],
+    "deadline": {
+     "day": 31,
+     "month": 5,
+     "year": 2027,
+     "sourceUrl": "https://maisonduliban.fr/admissions/modalites/",
+     "sentence": "https://bienvenue.ciup.fr/questionnaire au plus tard le 31 mai 2027"
+    },
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "residence-lila",
@@ -4615,7 +6627,53 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 24
+      },
+      "priceFrom": 400,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "fridge"
+      ],
+      "rawName": "STUDIO INDIVIDUEL",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 25,
+       "max": 28
+      },
+      "priceFrom": 400,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "fridge"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 400,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-victor-lyon",
@@ -4749,7 +6807,95 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 25,
+       "max": 25
+      },
+      "priceFrom": 1226,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO INDIVIDUEL POUR CHERCHEUR | Para-hôtelier",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 47,
+       "max": 47
+      },
+      "priceFrom": 1574,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T2 | Para-hôtelier",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 65,
+       "max": 65
+      },
+      "priceFrom": 1978,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T3 | Para-hôtelier",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 77,
+       "max": 77
+      },
+      "priceFrom": 2253,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T4 | Para-hôtelier",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 114,
+       "max": 114
+      },
+      "priceFrom": 2500,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT T5 | Para-hôtelier",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 1226,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-maroc",
@@ -4923,7 +7069,67 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 12,
+       "max": 15
+      },
+      "priceFrom": 465,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE",
+      "source": "houses.json"
+     },
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 490,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 22,
+       "max": 22
+      },
+      "priceFrom": 630,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "fridge"
+      ],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 465,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-mexique",
@@ -5091,7 +7297,41 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 13,
+       "max": 13
+      },
+      "priceFrom": 435,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRE INDIVIDUELLE POUR ETUDIANT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 19,
+       "max": 24
+      },
+      "priceFrom": 810,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 435,
+    "lowestPricePeriod": null,
+    "featureChips": [],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-de-monaco",
@@ -5225,7 +7465,105 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "Studio individuel",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 19,
+       "max": 19
+      },
+      "priceFrom": 1162,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "STUDIO DOUBLE MEZZANINE",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 44,
+       "max": 44
+      },
+      "priceFrom": 1285,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge"
+      ],
+      "rawName": "APPARTEMENT 2 PIECES",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 718,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "college-neerlandais",
@@ -5383,7 +7721,135 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 12
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE STANDARD",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 14,
+       "max": 14
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 749,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 30,
+       "max": 30
+      },
+      "priceFrom": 1019,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE DOUBLE CONFORT (Mezzanine)",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 25,
+       "max": 25
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 35,
+       "max": 35
+      },
+      "priceFrom": 1285,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO DOUBLE GRAND",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": {
+       "min": 70,
+       "max": 70
+      },
+      "priceFrom": 1797,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "APPARTEMENT T3 (mezzanine)",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 513,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-de-norvege",
@@ -5481,7 +7947,54 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 12,
+       "max": 12
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE STANDARD",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 35,
+       "max": 35
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 513,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-lucien-paye",
@@ -5592,7 +8105,57 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 9,
+       "max": 15
+      },
+      "priceFrom": 513,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "CHAMBRE INDIVIDUELLE SANS DOUCHE",
+      "source": "houses.json"
+     },
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 9,
+       "max": 15
+      },
+      "priceFrom": 626,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE AVEC DOUCHE",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 9,
+       "max": 15
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [],
+      "rawName": "STUDIO",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 513,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-du-portugal-andre-de-gouveia",
@@ -5690,7 +8253,56 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 11,
+       "max": 13
+      },
+      "priceFrom": 696,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 893,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "fridge",
+       "desk"
+      ],
+      "rawName": "Chambre double confort",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 696,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "wifi",
+     "fridge",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-provinces-de-france",
@@ -5812,7 +8424,76 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 718,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE CONFORT",
+      "source": "houses.json"
+     },
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 18,
+       "max": 18
+      },
+      "priceFrom": 915,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO SIMPLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "double_studio",
+      "sizeM2": {
+       "min": 20,
+       "max": 20
+      },
+      "priceFrom": 1093,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "STUDIO DOUBLE",
+      "source": "houses.json"
+     },
+     {
+      "key": "apartment",
+      "sizeM2": null,
+      "priceFrom": 1213,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen"
+      ],
+      "rawName": "APPARTEMENT 2 PIECES",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 718,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-des-etudiants-suedois",
@@ -6004,7 +8685,33 @@
     },
     "downloaded": false
    },
-   "problems": []
+   "problems": [],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "room",
+      "sizeM2": {
+       "min": 14,
+       "max": 14
+      },
+      "priceFrom": 495,
+      "pricePeriod": null,
+      "equipment": [
+       "desk"
+      ],
+      "rawName": "Chambre",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 495,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": true,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "fondation-suisse",
@@ -6102,7 +8809,35 @@
    },
    "problems": [
     "own website failed: HTTP 0 (UNABLE_TO_VERIFY_LEAF_SIGNATURE)"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 16,
+       "max": 16
+      },
+      "priceFrom": 500,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "fridge"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 500,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "fridge"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-tunisie",
@@ -6199,7 +8934,37 @@
    },
    "problems": [
     "own website failed: HTTP 404"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "studio",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 479,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE ET STUDIO",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 479,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "pavillon-bourguiba",
@@ -6296,7 +9061,39 @@
    },
    "problems": [
     "own website failed: HTTP 404"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [
+     {
+      "key": "single_room",
+      "sizeM2": {
+       "min": 15,
+       "max": 15
+      },
+      "priceFrom": 479,
+      "pricePeriod": null,
+      "equipment": [
+       "private_bathroom",
+       "kitchen",
+       "wifi",
+       "desk"
+      ],
+      "rawName": "CHAMBRE INDIVIDUELLE",
+      "source": "houses.json"
+     }
+    ],
+    "lowestPrice": 479,
+    "lowestPricePeriod": null,
+    "featureChips": [
+     "private_bathroom",
+     "kitchen",
+     "wifi",
+     "desk"
+    ],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   },
   {
    "id": "maison-de-lukraine",
@@ -6366,7 +9163,16 @@
    },
    "problems": [
     "ciup page has no link to the house's own website"
-   ]
+   ],
+   "structured": {
+    "roomTypes": [],
+    "lowestPrice": null,
+    "lowestPricePeriod": null,
+    "featureChips": [],
+    "deadline": null,
+    "hasApplicationProcess": false,
+    "sourceTextField": "fields (raw text stays there, untouched)"
+   }
   }
  ]
 }
