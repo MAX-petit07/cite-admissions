@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,111 +14,106 @@
   <link rel="stylesheet" href="pages.css" />
 </head>
 <body data-page="quiz" class="quiz-page">
-  <header class="qbar">
-    <div class="container qbar__inner">
-      <a href="index.html" class="logo" aria-label="Jourdan, home"><svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span></a>
-      <a href="index.html" class="qclose"><span aria-hidden="true">✕</span> Close the quiz</a>
-    </div>
-  </header>
+  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
+  <div id="siteHeader" data-quiz></div>
 
   <main class="qmain" id="main">
     <div class="qprogress" id="qprogress">
-      <div class="qprogress__row"><span id="qcount">Question 1 of 6</span><span class="muted">About 2 minutes</span></div>
-      <div class="qprogress__track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="qtrack"><span class="qprogress__fill"></span></div>
+      <div class="qprogress__row"><span id="qcount"></span><span class="muted" data-i18n="q.time">About 2 minutes</span></div>
+      <div class="qprogress__track" role="progressbar" data-i18n-attr="aria-label:q.progress" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="qtrack"><span class="qprogress__fill"></span></div>
     </div>
 
     <div class="qcard">
-      <p class="qneed" id="qNeed" hidden>Take the quiz to get your recommended houses.</p>
+      <p class="qneed" id="qNeed" hidden data-i18n="q.need">Take the quiz to get your recommended houses.</p>
       <form id="quizForm" novalidate>
         <section class="qstep" data-q="1" aria-labelledby="q1t">
-          <h2 id="q1t" tabindex="-1">What is your monthly budget for housing?</h2>
+          <h2 id="q1t" tabindex="-1" data-i18n="q1.t">What is your monthly budget for housing?</h2>
           
           <div class="answers" role="radiogroup" aria-labelledby="q1t">
-            <label class="answer"><input type="radio" name="budget" value="u500" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Under €500</span></label>
-            <label class="answer"><input type="radio" name="budget" value="500-700" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>€500 to €700</span></label>
-            <label class="answer"><input type="radio" name="budget" value="700plus" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>€700 or more</span></label>
-            <label class="answer"><input type="radio" name="budget" value="unsure" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Not sure yet</span></label>
+            <label class="answer"><input type="radio" name="budget" value="u500" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q1.a1">Under €500</span></label>
+            <label class="answer"><input type="radio" name="budget" value="500-700" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q1.a2">€500 to €700</span></label>
+            <label class="answer"><input type="radio" name="budget" value="700plus" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q1.a3">€700 or more</span></label>
+            <label class="answer"><input type="radio" name="budget" value="unsure" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q1.a4">Not sure yet</span></label>
           </div>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <section class="qstep" data-q="2" aria-labelledby="q2t">
-          <h2 id="q2t" tabindex="-1">Who pays for your studies and housing?</h2>
+          <h2 id="q2t" tabindex="-1" data-i18n="q2.t">Who pays for your studies and housing?</h2>
           
           <div class="answers" role="radiogroup" aria-labelledby="q2t">
-            <label class="answer"><input type="radio" name="payer" value="independent" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Me <small>I'm independent</small></span></label>
-            <label class="answer"><input type="radio" name="payer" value="family" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>My family <small>I'm dependent</small></span></label>
-            <label class="answer"><input type="radio" name="payer" value="scholarship" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>A scholarship</span></label>
-            <label class="answer"><input type="radio" name="payer" value="mix" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>A mix</span></label>
+            <label class="answer"><input type="radio" name="payer" value="independent" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><span data-i18n="q2.a1">Me</span> <small data-i18n="q2.a1s">I'm independent</small></span></label>
+            <label class="answer"><input type="radio" name="payer" value="family" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><span data-i18n="q2.a2">My family</span> <small data-i18n="q2.a2s">I'm dependent</small></span></label>
+            <label class="answer"><input type="radio" name="payer" value="scholarship" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q2.a3">A scholarship</span></label>
+            <label class="answer"><input type="radio" name="payer" value="mix" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q2.a4">A mix</span></label>
           </div>
-          <p class="qnote" id="payerNote" hidden>Scholarships: see the <a href="https://www.ciup.fr/bourses/" target="_blank" rel="noopener">official CIUP scholarships page ↗</a>.</p>
+          <p class="qnote" id="payerNote" hidden><span data-i18n="q2.note">Scholarships:</span> <a href="https://www.ciup.fr/bourses/" target="_blank" rel="noopener" data-i18n="q2.noteLink">See the official CIUP scholarships page ↗</a></p>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <section class="qstep" data-q="3" aria-labelledby="q3t">
-          <h2 id="q3t" tabindex="-1">What will you study in Paris?</h2>
+          <h2 id="q3t" tabindex="-1" data-i18n="q3.t">What will you study in Paris?</h2>
           
           <div class="answers" role="radiogroup" aria-labelledby="q3t">
-            <label class="answer"><input type="radio" name="study" value="master" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Master's</span></label>
-            <label class="answer"><input type="radio" name="study" value="phd" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Doctorate / PhD</span></label>
-            <label class="answer"><input type="radio" name="study" value="arts" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Arts programme <small>3+ years completed</small></span></label>
-            <label class="answer"><input type="radio" name="study" value="other" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Other</span></label>
+            <label class="answer"><input type="radio" name="study" value="master" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q3.a1">Master's</span></label>
+            <label class="answer"><input type="radio" name="study" value="phd" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q3.a2">Doctorate / PhD</span></label>
+            <label class="answer"><input type="radio" name="study" value="arts" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><span data-i18n="q3.a3">Arts programme</span> <small data-i18n="q3.a3s">3+ years completed</small></span></label>
+            <label class="answer"><input type="radio" name="study" value="other" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q3.a4">Other</span></label>
           </div>
-          <p class="qnote" id="studyNote" hidden>CIUP mainly hosts Master's and doctoral students (Bac+4 or equivalent), plus researchers, artists and passing guests. You can keep going and see housing ideas. For your situation, the official CIUP page has the exact conditions: <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">ciup.fr ↗</a>.</p>
+          <p class="qnote" id="studyNote" hidden><span data-i18n="q3.note">CIUP mainly hosts Master's and doctoral students (Bac+4 or equivalent), plus researchers, artists and passing guests. You can keep going and see housing ideas.</span> <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener" data-i18n="q3.noteLink">See the exact conditions on ciup.fr ↗</a></p>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <section class="qstep" data-q="4" aria-labelledby="q4t">
-          <h2 id="q4t" tabindex="-1">What is your nationality?</h2>
+          <h2 id="q4t" tabindex="-1" data-i18n="q4.t">What is your nationality?</h2>
           
           <div class="qfield">
-            <label for="countrySearch">Search your country</label>
-            <input type="search" id="countrySearch" autocomplete="off" placeholder="e.g. Germany" aria-controls="countryList" />
+            <label for="countrySearch" data-i18n="q4.search">Search your country</label>
+            <input type="search" id="countrySearch" autocomplete="off" data-i18n-attr="placeholder:q4.ph" placeholder="e.g. Germany" aria-controls="countryList" />
             <p class="qcount" id="countryCount" role="status"></p>
           </div>
           <div class="countries" id="countryList" role="radiogroup" aria-labelledby="q4t"></div>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <section class="qstep" data-q="5" aria-labelledby="q5t">
-          <h2 id="q5t" tabindex="-1">When do you want to arrive?</h2>
+          <h2 id="q5t" tabindex="-1" data-i18n="q5.t">When do you want to arrive?</h2>
           
           <div class="qdate">
-            <div class="qfield"><label for="arrMonth">Month</label><select id="arrMonth"><option value="">Choose a month</option></select></div>
-            <div class="qfield"><label for="arrYear">Year</label><select id="arrYear"><option value="">Year</option></select></div>
+            <div class="qfield"><label for="arrMonth" data-i18n="q5.month">Month</label><select id="arrMonth"><option value="" data-i18n="q5.choose">Choose a month</option></select></div>
+            <div class="qfield"><label for="arrYear" data-i18n="q5.year">Year</label><select id="arrYear"><option value="" data-i18n="q5.year">Year</option></select></div>
           </div>
-          <p class="qnote">For a September arrival, CIUP says to apply in April.</p>
+          <p class="qnote" data-i18n="q5.note">For a September arrival, CIUP says to apply in April.</p>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <section class="qstep" data-q="6" aria-labelledby="q6t">
-          <h2 id="q6t" tabindex="-1">What matters most to you?</h2>
-          <p class="qhint">Choose as many as you like.</p>
+          <h2 id="q6t" tabindex="-1" data-i18n="q6.t">What matters most to you?</h2>
+          <p class="qhint" data-i18n="q6.hint">Choose as many as you like.</p>
           <div class="answers" role="group" aria-labelledby="q6t">
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="price" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Lowest price</span></label>
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="bathroom" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Private bathroom</span></label>
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="kitchen" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Shared kitchen</span></label>
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="quiet" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Quiet place to study</span></label>
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="lively" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Lively community</span></label>
-            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="mycountry" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>People from my country</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="price" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a1">Lowest price</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="bathroom" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a2">Private bathroom</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="kitchen" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a3">Shared kitchen</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="quiet" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a4">Quiet place to study</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="lively" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a5">Lively community</span></label>
+            <label class="answer answer--multi"><input type="checkbox" name="prefs" value="mycountry" /><span class="answer__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="q6.a6">People from my country</span></label>
           </div>
           <p class="qerror" role="alert" hidden></p>
         </section>
         <div class="qnav" id="qnav">
-          <button type="button" class="btn btn--light" id="qBack">← Back</button>
-          <button type="submit" class="btn btn--dark" id="qNext">Next →</button>
+          <button type="button" class="btn btn--light" id="qBack" data-i18n="q.back">← Back</button>
+          <button type="submit" class="btn btn--dark" id="qNext" data-i18n="q.next">Next →</button>
         </div>
       </form>
 
       <section class="qresult qgate" id="qresult" aria-labelledby="qrt" hidden>
-        <h1 id="qrt" tabindex="-1">Create an account or <span class="accent">log in</span> to see your results</h1>
-        <p>Your answers are ready. Your Plan A, B and C are shown only when you are signed in. It is free, and your answers are kept while you sign up or log in.</p>
+        <h1 id="qrt" tabindex="-1" data-i18n="q.gateTitle">Create an account or log in to see your results</h1>
+        <p data-i18n="q.gateText">Your answers are ready. Your Plan A, B and C are shown only when you are signed in. It is free, and your answers are kept while you sign up or log in.</p>
         <div class="qgate__btns">
-          <a href="account.html?next=plans.html#register" class="btn btn--mint btn--lg" id="gateSignup">Create an account <span aria-hidden="true">→</span></a>
-          <a href="account.html?next=plans.html" class="btn btn--light btn--lg" id="gateLogin">Log in</a>
+          <a href="account.html?next=plans.html#register" class="btn btn--mint btn--lg" id="gateSignup"><span data-i18n="plans.create">Create an account</span></a>
+          <a href="account.html?next=plans.html" class="btn btn--light btn--lg" id="gateLogin" data-i18n="q.login">Log in</a>
         </div>
-        <p class="qgate__note">Your results are guidance, not an admission decision: CIUP decides.</p>
-        <div><button type="button" class="qrestart" id="qEdit">← Change my answers</button> <button type="button" class="qrestart" id="qRestart">↺ Start the quiz again</button></div>
+        <p class="qgate__note" data-i18n="q.gateNote">Your results are guidance, not an admission decision: CIUP decides.</p>
+        <div><button type="button" class="qrestart" id="qEdit" data-i18n="q.edit">← Change my answers</button> <button type="button" class="qrestart" id="qRestart" data-i18n="q.restart">↺ Start the quiz again</button></div>
       </section>
     </div>
   </main>
   <script src="site.js"></script>
-
   <script src="countries.js"></script>
   <script src="quiz.js"></script>
 </body>

@@ -131,7 +131,38 @@
     }
     renderHeader();
     emit();
+    if (state.user) syncLanguage(state.user); else langChecked = false;
   }
+
+  // ---------- Language: saved in public.user_settings, applied on every device ----------
+  var langChecked = false;
+  function saveLanguage(userId, code) {
+    if (!client) return;
+    client.from("user_settings").upsert({ user_id: userId, language: code, updated_at: new Date().toISOString() }, { onConflict: "user_id" }).then(function () {}, function () {});
+  }
+  async function syncLanguage(user) {
+    var J = window.Jourdan;
+    if (!J || langChecked || !client) return;
+    langChecked = true;
+    try {
+      await J.ready;
+      var r = await client.from("user_settings").select("language").eq("user_id", user.id).maybeSingle();
+      if (r.error) return;                                   // table not reachable: keep the local choice
+      if (r.data && r.data.language) {
+        if (r.data.language !== J.lang()) J.setLang(r.data.language, { remote: false });
+        return;
+      }
+      // first login: ask once. The browser language is pre-selected.
+      J.openLanguagePicker({
+        mode: "first",
+        preselect: J.hasChosen() ? J.lang() : J.browserLang(),
+        done: function (code) { J.setLang(code, { remote: false }); saveLanguage(user.id, code); }
+      });
+    } catch (e) { /* offline: the local language stays */ }
+  }
+  document.addEventListener("jourdan:langchosen", function (e) {
+    if (state.user && e.detail) saveLanguage(state.user.id, e.detail.lang);
+  });
 
   // ---------- 4. Header: "Sign in" button, or the person's name ----------
   function make(tag, className, text) {

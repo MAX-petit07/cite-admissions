@@ -2,15 +2,15 @@
 // All text is set with textContent (never innerHTML).
 (function () {
   "use strict";
+  const J = window.Jourdan, t = (k, v) => J.t(k, v);
+  let started = false;
   const KEY = "jourdanQuiz";   // sessionStorage: answers live only in this tab until you are signed in
   const TOTAL = 6;
 
   // The names of the 31 countries that have a national house on ciup.fr are written exactly as in journey-data.js,
   // so the plans page can compare them (for example "Korea" is how CIUP names it).
+  const OTHER = "Other / stateless";   // stored value, shown translated
   const COUNTRIES = window.JOURDAN_COUNTRIES.slice();
-  COUNTRIES.sort((a, b) => a.localeCompare(b, "en"));
-  COUNTRIES.push("Other / stateless");
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -35,24 +35,40 @@
 
   // ---------- build the country list, the month and the year pickers ----------
   const list = $("#countryList");
-  COUNTRIES.forEach((name) => {
-    const label = document.createElement("label");
-    label.className = "answer";
-    const input = document.createElement("input");
-    input.type = "radio"; input.name = "nationality"; input.value = name;
-    const mark = document.createElement("span");
-    mark.className = "answer__mark"; mark.setAttribute("aria-hidden", "true");
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 24 24");
-    const path = document.createElementNS(svgNS, "path"); path.setAttribute("d", "m5 12.5 4.5 4.5L19 7.5");
-    svg.appendChild(path); mark.appendChild(svg);
-    const text = document.createElement("span"); text.textContent = name;
-    label.append(input, mark, text);
-    list.appendChild(label);
-  });
   const month = $("#arrMonth"), year = $("#arrYear");
-  MONTHS.forEach((m, i) => { const o = document.createElement("option"); o.value = String(i + 1); o.textContent = m; month.appendChild(o); });
-  [2026, 2027, 2028].forEach((y) => { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); year.appendChild(o); });
+  const nameOf = (c) => (c === OTHER ? t("q.other") : J.countryName(c));
+  function buildLists() {
+    const cur = $('input[name="nationality"]:checked');
+    const keep = cur ? cur.value : A.nationality;
+    list.textContent = "";
+    const sorted = COUNTRIES.map((c) => ({ c, n: nameOf(c) })).sort((a, b) => a.n.localeCompare(b.n, J.lang())).concat([{ c: OTHER, n: nameOf(OTHER) }]);
+    sorted.forEach(({ c, n }) => {
+      const label = document.createElement("label");
+      label.className = "answer";
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = "nationality"; input.value = c;
+      if (c === keep) input.checked = true;
+      const mark = document.createElement("span");
+      mark.className = "answer__mark"; mark.setAttribute("aria-hidden", "true");
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS(svgNS, "path"); path.setAttribute("d", "m5 12.5 4.5 4.5L19 7.5");
+      svg.appendChild(path); mark.appendChild(svg);
+      const text = document.createElement("span"); text.textContent = n;
+      label.append(input, mark, text);
+      list.appendChild(label);
+    });
+    const mv = month.value, yv = year.value;
+    while (month.options.length > 1) month.options[1].replaceWith();
+    for (let i = 1; i <= 12; i++) {
+      const o = document.createElement("option"); o.value = String(i);
+      try { o.textContent = new Intl.DateTimeFormat(J.lang() === "zh" ? "zh-Hans" : J.lang(), { month: "long" }).format(new Date(2027, i - 1, 1)); } catch (e) { o.textContent = String(i); }
+      month.appendChild(o);
+    }
+    if (year.options.length < 2) [2026, 2027, 2028].forEach((y) => { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); year.appendChild(o); });
+    month.value = mv; year.value = yv;
+    filterCountries();
+  }
 
   // ---------- put saved answers back ----------
   function restore() {
@@ -85,12 +101,12 @@
   function show(n, focus = true) {
     data.step = n; save();
     steps.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.q) === n));
-    $("#qcount").textContent = "Question " + n + " of " + TOTAL;
+    $("#qcount").textContent = t("q.count", { n: J.fmtNum(n), total: J.fmtNum(TOTAL) });
     const track = $("#qtrack");
     track.setAttribute("aria-valuenow", String(n));
     track.firstElementChild.style.setProperty("--p", String(n / TOTAL));
     $("#qBack").hidden = n === 1;
-    $("#qNext").textContent = n === TOTAL ? "See my result →" : "Next →";
+    $("#qNext").textContent = t(n === TOTAL ? "q.seeResult" : "q.next");
     $$(".qerror").forEach((e) => { e.hidden = true; });
     if (focus) {
       const h = $(`.qstep[data-q="${n}"] h2`);
@@ -112,11 +128,11 @@
   }
 
   function problem(n) {
-    if (n === 1 && !A.budget) return "Choose an answer to continue.";
-    if (n === 2 && !A.payer) return "Choose an answer to continue.";
-    if (n === 3 && !A.study) return "Choose an answer to continue.";
-    if (n === 4 && !A.nationality) return "Choose your country to continue.";
-    if (n === 5 && !(A.arrival && A.arrival.month && A.arrival.year)) return "Choose a month and a year to continue.";
+    if (n === 1 && !A.budget) return t("q.err.choose");
+    if (n === 2 && !A.payer) return t("q.err.choose");
+    if (n === 3 && !A.study) return t("q.err.choose");
+    if (n === 4 && !A.nationality) return t("q.err.country");
+    if (n === 5 && !(A.arrival && A.arrival.month && A.arrival.year)) return t("q.err.date");
     return "";
   }
 
@@ -151,22 +167,27 @@
   });
 
   // searchable country list
-  const norm = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const norm = (x) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   function countCountries() {
     const shown = $$(".countries .answer").filter((l) => !l.hidden).length;
-    $("#countryCount").textContent = shown === 0 ? "No country found." : shown + " countries";
+    $("#countryCount").textContent = shown === 0 ? t("q.noCountry") : t("q.countries", { count: shown });
   }
-  $("#countrySearch").addEventListener("input", (e) => {
-    const q = norm(e.target.value.trim());
+  function filterCountries() {
+    const q = norm($("#countrySearch").value.trim());
     $$(".countries .answer").forEach((l) => { l.hidden = !norm($("span:last-child", l).textContent).includes(q); });
     countCountries();
-  });
+  }
+  $("#countrySearch").addEventListener("input", filterCountries);
   // pressing Enter in the search box must not submit the form
   $("#countrySearch").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
 
   // ---------- start ----------
-  restore();
-  countCountries();
-  if (data.done) { show(data.step || TOTAL, false); showResult(); }
-  else show(Math.min(Math.max(data.step, 1), TOTAL), false);
+  J.init(() => {
+    buildLists(); restore(); countCountries();
+    if (!started) {
+      started = true;
+      if (data.done) { show(data.step || TOTAL, false); showResult(); }
+      else show(Math.min(Math.max(data.step, 1), TOTAL), false);
+    } else show(data.step, false);
+  });
 })();

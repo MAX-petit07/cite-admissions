@@ -11,7 +11,11 @@
   "use strict";
 
   var Auth = window.CiteAuth;
-  if (!Auth) return;
+  var J = window.Jourdan;
+  if (!Auth || !J) return;
+  function T(k, v) { return J.t(k, v); }
+  J.ready.then(function () {
+  J.onLang(function () { J.applyDom(); });
 
   function $(id) { return document.getElementById(id); }
 
@@ -90,25 +94,25 @@
   var checks = {
     name: function (v) {
       v = v.trim();
-      if (!v) return "Please enter a display name.";
-      if (v.length < 2) return "Your display name needs at least 2 characters.";
-      if (v.length > 40) return "Your display name can have 40 characters at most.";
-      if (Auth.isReservedName(v)) return "That name isn't allowed because it could be mistaken for the Jourdan team or CIUP. Please choose another one.";
+      if (!v) return T("acc.e.name1");
+      if (v.length < 2) return T("acc.e.name2");
+      if (v.length > 40) return T("acc.e.name3");
+      if (Auth.isReservedName(v)) return T("acc.e.reserved");
       return "";
     },
     email: function (v) {
       v = v.trim();
-      if (!v) return "Please enter your email address.";
-      if (!EMAIL.test(v)) return "This email doesn't look right. Example: name@example.com";
+      if (!v) return T("acc.e.email1");
+      if (!EMAIL.test(v)) return T("acc.e.email2");
       return "";
     },
     newPassword: function (v) {
-      if (!v) return "Please choose a password.";
-      if (v.length < 8) return "Your password needs at least 8 characters.";
+      if (!v) return T("acc.e.pw1");
+      if (v.length < 8) return T("acc.e.pw2");
       return "";
     },
     password: function (v) {
-      return v ? "" : "Please enter your password.";
+      return v ? "" : T("acc.e.pw3");
     },
   };
 
@@ -139,25 +143,14 @@
       var input = $(btn.getAttribute("aria-controls"));
       var show = input.type === "password";
       input.type = show ? "text" : "password";
-      btn.textContent = show ? "Hide" : "Show";
+      btn.textContent = T(show ? "acc.hide" : "acc.show");
       btn.setAttribute("aria-pressed", String(show));
     });
   });
 
   // ---------- Friendly error messages ----------
-  var MSG = {
-    network: "We couldn't reach the server. Check your internet connection and try again.",
-    timeout: "This is taking longer than expected. Check your connection and try again.",
-    credentials: "That email and password don't match. Check them and try again.",
-    notConfirmed: "Your email address isn't confirmed yet. Check your inbox for the confirmation link.",
-    duplicate: "This email address already has an account. Try signing in instead.",
-    weak: "That password is too weak. Use at least 8 characters, mixing letters and numbers.",
-    badEmail: "That email address isn't accepted. Please check it.",
-    rate: "Too many attempts. Please wait a few minutes and try again.",
-    closed: "New sign-ups are closed right now.",
-    server: "Something went wrong on our side. Please try again in a moment.",
-    other: "Something went wrong. Please try again.",
-  };
+  var MSG = new Proxy({}, { get: function (t, k) { return T("acc.err." + String(k)); } });
+
 
   function friendly(error) {
     var code = String((error && error.code) || "").toLowerCase();
@@ -230,7 +223,7 @@
     // and the database trigger ignores anything else anyway.
     var requestedRole = "student";
 
-    runWithLoading(regForm, $("regSubmit"), "Creating account…", async function () {
+    runWithLoading(regForm, $("regSubmit"), T("acc.creating"), async function () {
       var result;
       try {
         result = await withTimeout(Auth.client.auth.signUp({
@@ -254,11 +247,11 @@
       }
       if (!result.data.session) {
         // Only happens if email confirmation is switched on in Supabase.
-        showMessage(msg, "Almost done! Check your inbox for a confirmation link, then sign in.", "ok");
+        showMessage(msg, T("acc.confirmMail"), "ok");
         regForm.reset();
         return;
       }
-      welcome = "Your account has been created. Welcome!";
+      welcome = T("acc.created");
       regForm.reset();
       await Auth.refresh(); // loads the profile and switches to the signed-in view
       if (!NEXT) afterAuth();
@@ -277,7 +270,7 @@
     var email = $("loginEmail").value.trim();
     var password = $("loginPassword").value;
 
-    runWithLoading(signinForm, $("signinSubmit"), "Signing in…", async function () {
+    runWithLoading(signinForm, $("signinSubmit"), T("acc.signingIn"), async function () {
       var result;
       try {
         result = await withTimeout(Auth.client.auth.signInWithPassword({ email: email, password: password }), 20000);
@@ -308,14 +301,11 @@
   }
 
   // ---------- Signed-in view ----------
-  var ROLE_NOTES = {
-    student: "You have a student account.",
-    team: "You are a member of the Jourdan Team.",
-  };
+  var ROLE_NOTES = new Proxy({}, { get: function (t, k) { return J.has("acc.role." + String(k) + ".note") ? T("acc.role." + String(k) + ".note") : ""; } });
 
   function renderSignedIn(s) {
     var profile = s.profile;
-    $("accName").textContent = profile && profile.display_name ? profile.display_name : "there";
+    $("accName").textContent = profile && profile.display_name ? profile.display_name : T("acc.there");
     $("accEmail").textContent = s.user.email || "";
 
     var badge = $("accRole");
@@ -325,12 +315,12 @@
     if (profile) {
       var info = Auth.roleInfo(profile);
       key = info.key;
-      badge.textContent = info.label;
+      badge.textContent = J.has("acc.role." + info.key) ? T("acc.role." + info.key) : info.label;
       badge.className = "badge badge--" + info.key;
       note.textContent = ROLE_NOTES[key] || "";
       problem.hidden = true;
     } else {
-      badge.textContent = "Unknown";
+      badge.textContent = T("acc.unknown");
       badge.className = "badge badge--student";
       note.textContent = "";
       problem.hidden = false;
@@ -353,7 +343,7 @@
     if (busy) return;
     busy = true;
     signOutBtn.disabled = true;
-    signOutBtn.textContent = "Signing out…";
+    signOutBtn.textContent = T("acc.signingOut");
     var failed = false;
     try {
       var res = await withTimeout(Auth.signOut(), 20000);
@@ -363,9 +353,9 @@
     }
     busy = false;
     signOutBtn.disabled = false;
-    signOutBtn.textContent = "Sign out";
+    signOutBtn.textContent = T("acc.signout");
     if (failed) {
-      showMessage($("accMsg"), "We couldn't sign you out. Please try again.");
+      showMessage($("accMsg"), T("acc.signoutFail"));
     } else {
       selectTab("signin", false);
     }
@@ -400,9 +390,9 @@
   Auth.onChange(function (s) {
     if (!Auth.available) {
       $("unavailableText").textContent =
-        Auth.problem === "config" ? "The account system isn't configured yet: supabase-config.js needs the project URL and the publishable key."
-        : Auth.problem === "secret-key" ? "A secret key was found in supabase-config.js. It has been ignored for your safety. Please use the publishable key only."
-        : "We couldn't load the sign-in service. Check your internet connection and reload the page.";
+        Auth.problem === "config" ? T("acc.cfg1")
+        : Auth.problem === "secret-key" ? T("acc.cfg2")
+        : T("acc.cfg3");
       showView("unavailable");
       return;
     }
@@ -416,5 +406,6 @@
       showView("out");
       if (!wasOut) initialTab();
     }
+  });
   });
 })();

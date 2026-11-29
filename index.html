@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,22 +19,22 @@
   <link rel="stylesheet" href="pages.css" />
 </head>
 <body data-page="home">
-  <a class="skip" href="#why">Skip to content</a>
+  <a class="skip" href="#why" data-i18n="common.skip">Skip to content</a>
   <div id="siteHeader" data-hero></div>
 
   <!-- ============ HERO ============ -->
   <section class="herophoto" id="top" aria-labelledby="hero-title">
     <picture class="herophoto__pic">
       <source type="image/webp" srcset="images/cite-arch-900.webp 900w, images/cite-arch.webp 1600w" sizes="100vw" />
-      <img src="images/cite-arch.jpg" width="1600" height="2133" fetchpriority="high" decoding="async" alt="Two students walking through a stone archway towards the Maison internationale at the Cité internationale universitaire de Paris" />
+      <img src="images/cite-arch.jpg" width="1600" height="2133" fetchpriority="high" decoding="async" data-i18n-attr="alt:home.alt" alt="Two students walking through a stone archway towards the Maison internationale at the Cité internationale universitaire de Paris" />
     </picture>
     <div class="herophoto__shade" aria-hidden="true"></div>
     <div class="container herophoto__inner">
-      <h1 id="hero-title"><span class="herophoto__a">Applying to CIUP</span><span class="herophoto__b">in clear English</span></h1>
-      <p class="herophoto__line">Who can apply, which house fits you, and every step until your answer.</p>
+      <h1 id="hero-title"><span class="herophoto__a" data-i18n="home.h1a">Applying to CIUP</span><span class="herophoto__b" data-i18n="home.h1b">in clear English</span></h1>
+      <p class="herophoto__line" data-i18n="home.line">Who can apply, which house fits you, and every step until your answer.</p>
       <div class="herophoto__buttons">
-        <a href="quiz.html" class="btn btn--lg btn--white">Find my house <span aria-hidden="true">→</span></a>
-        <a href="timeline.html" class="btn btn--lg btn--outline">See the timeline</a>
+        <a href="quiz.html" class="btn btn--lg btn--white"><span data-i18n="home.find">Find my house</span></a>
+        <a href="timeline.html" class="btn btn--lg btn--outline" data-i18n="home.timeline">See the timeline</a>
       </div>
     </div>
   </section>
@@ -43,17 +43,17 @@
     <!-- ============ WHY JOURDAN? ============ -->
     <section class="band band--grey center" aria-labelledby="why-title">
       <div class="container">
-        <p class="label-s">Why Jourdan?</p>
-        <h2 id="why-title">Many applicants, <span class="accent">fewer places.</span></h2>
-        <p class="lead">That's why knowing your route, your documents and your dates makes a real difference.</p>
+        <p class="label-s" data-i18n="home.why">Why Jourdan?</p>
+        <h2 id="why-title"><span data-i18n="home.whyT">Many applicants, fewer places.</span></h2>
+        <p class="lead" data-i18n="home.whyLead">That's why knowing your route, your documents and your dates makes a real difference.</p>
         <div class="numbers">
           <div class="numcard numcard--dark">
             <span class="numcard__big">12,000</span>
-            <span class="numcard__label">residents a year at the Cité</span>
-            <span class="numcard__src">Source: <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener" style="text-decoration:underline">ciup.fr</a></span>
+            <span class="numcard__label" data-i18n="home.res">residents a year at the Cité</span>
+            <span class="numcard__src"><a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener" style="text-decoration:underline" data-i18n="common.sourceCiup">Source: ciup.fr ↗</a></span>
           </div>
         </div>
-        <p class="numbers__foot">About 7,000–7,200 accommodations · 150 nationalities · Source: ciup.fr, checked 10 Nov 2026</p>
+        <p class="numbers__foot" data-i18n="home.foot">About 7,000–7,200 accommodations · 150 nationalities · Source: ciup.fr, checked 10 Nov 2026</p>
       </div>
     </section>
 
@@ -61,18 +61,18 @@
     <section class="band band--white" aria-labelledby="which-title">
       <div class="container which">
         <div>
-          <p class="label-s">2 minutes</p>
-          <h2 id="which-title">Which house is the best <span class="accent">for you?</span></h2>
-          <p>Answer a few questions about your budget, studies, nationality and dates. We'll suggest your Plan A, B and C.</p>
+          <p class="label-s" data-i18n="home.mins">2 minutes</p>
+          <h2 id="which-title"><span data-i18n="home.which">Which house is the best for you?</span></h2>
+          <p data-i18n="home.whichText">Answer a few questions about your budget, studies, nationality and dates. We'll suggest your Plan A, B and C.</p>
           <div class="which__cta">
-            <a href="quiz.html" class="btn btn--lg btn--dark">Take our quiz <span aria-hidden="true">→</span></a>
-            <span class="which__free">Free · 2 minutes · free account to see your plans</span>
+            <a href="quiz.html" class="btn btn--lg btn--dark"><span data-i18n="home.quiz">Take our quiz</span></a>
+            <span class="which__free" data-i18n="home.free">Free · 2 minutes · free account to see your plans</span>
           </div>
         </div>
-        <ol class="stairs" aria-label="Your three plans">
-          <li><span class="stairs__badge" aria-hidden="true">A</span><div><strong>Plan A</strong> <span class="t">Your preferences, lowest price</span></div></li>
-          <li><span class="stairs__badge" aria-hidden="true">B</span><div><strong>Plan B</strong> <span class="t">Fewer preferences, within budget</span></div></li>
-          <li><span class="stairs__badge" aria-hidden="true">C</span><div><strong>Plan C</strong> <span class="t">All your preferences, may cost more</span></div></li>
+        <ol class="stairs" data-i18n-attr="aria-label:home.plansAria" aria-label="Your three plans">
+          <li><span class="stairs__badge" aria-hidden="true">A</span><div><strong data-i18n="plans.planA">Plan A</strong> <span class="t" data-i18n="home.stA">Best match, lowest price</span></div></li>
+          <li><span class="stairs__badge" aria-hidden="true">B</span><div><strong data-i18n="plans.planB">Plan B</strong> <span class="t" data-i18n="home.stB">Within your budget</span></div></li>
+          <li><span class="stairs__badge" aria-hidden="true">C</span><div><strong data-i18n="plans.planC">Plan C</strong> <span class="t" data-i18n="home.stC">All your preferences</span></div></li>
         </ol>
       </div>
     </section>
