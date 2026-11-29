@@ -104,20 +104,16 @@
         </div>
       </form>
 
-      <section class="qresult" id="qresult" aria-labelledby="qrt" hidden>
-        <h1 id="qrt" tabindex="-1">Your plan is <span class="accent">ready.</span></h1>
-        <p>Based on your answers, we suggest a Plan A, a Plan B and a Plan C. This is guidance, not an admission decision.</p>
-        <a href="plans.html" class="btn btn--mint btn--lg">See my Plan A, B and C <span aria-hidden="true">→</span></a>
-        <div><button type="button" class="qrestart" id="qRestart">↺ Start the quiz again</button></div>
+      <section class="qresult qgate" id="qresult" aria-labelledby="qrt" hidden>
+        <h1 id="qrt" tabindex="-1">Create an account or <span class="accent">log in</span> to see your results</h1>
+        <p>Your answers are ready. Your Plan A, B and C are shown only when you are signed in. It is free, and your answers are kept while you sign up or log in.</p>
+        <div class="qgate__btns">
+          <a href="account.html?next=plans.html#register" class="btn btn--mint btn--lg" id="gateSignup">Create an account <span aria-hidden="true">→</span></a>
+          <a href="account.html?next=plans.html" class="btn btn--light btn--lg" id="gateLogin">Log in</a>
+        </div>
+        <p class="qgate__note">Your results are guidance, not an admission decision: CIUP decides.</p>
+        <div><button type="button" class="qrestart" id="qEdit">← Change my answers</button> <button type="button" class="qrestart" id="qRestart">↺ Start the quiz again</button></div>
       </section>
-    </div>
-
-    <div class="signbox" id="qSign" hidden>
-      <div>
-        <h2>Keep your personal experience</h2>
-        <p>Sign up to save your answers, your plans and your timeline.</p>
-      </div>
-      <a href="account.html" class="btn btn--mint btn--lg">Sign up <span aria-hidden="true">→</span></a>
     </div>
   </main>
 

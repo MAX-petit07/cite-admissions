@@ -362,6 +362,10 @@
     selectTab(location.hash === "#register" ? "register" : "signin", false);
   }
 
+  // account.html?next=plans.html: after signing up or in, go back to where the person came from (only these two pages are allowed)
+  var NEXT = (function () { var n = new URLSearchParams(location.search).get("next"); return /^(plans|quiz)\.html$/.test(n || "") ? n : null; })();
+  if (NEXT) $("nextNote").hidden = false;
+
   // The header's "Log out" link (account.html?logout=1) signs out here, where the sign-in service is loaded
   var outLink = document.querySelector("[data-auth-out]");
   if (outLink) outLink.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "account.html"); if (!views.inn.hidden) signOutBtn.click(); });
@@ -390,6 +394,7 @@
     }
     if (!s.ready) return;
     if (s.user) {
+      if (NEXT) { location.replace(NEXT); return; }   // came from the quiz (or the plans page): go on
       renderSignedIn(s);
       showView("inn");
     } else {

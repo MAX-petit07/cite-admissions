@@ -40,19 +40,19 @@
     </section>
 
     <div class="container plans-page" id="plansRoot">
-      <p class="empty" id="plansEmpty" hidden>You haven't taken the quiz yet.<br /><a class="btn btn--dark" href="quiz.html">Take the quiz <span aria-hidden="true">→</span></a></p>
+      <p class="empty" id="plansLoading" role="status">Checking your login…</p>
+      <div class="empty" id="plansLocked" hidden>
+        <h2>Log in to see your plans</h2>
+        <p>Your results are only shown when you are signed in. Your quiz answers are kept while you sign up or log in.</p>
+        <p class="qgate__btns"><a class="btn btn--mint btn--lg" href="account.html?next=plans.html#register">Create an account</a> <a class="btn btn--light btn--lg" href="account.html?next=plans.html">Log in</a></p>
+        <p><a href="quiz.html">Take the quiz first →</a></p>
+      </div>
+      <p class="empty" id="plansEmpty" hidden>Take the quiz to get your recommended houses.<br /><a class="btn btn--dark" href="quiz.html">Take the quiz <span aria-hidden="true">→</span></a></p>
 
       <div id="plansBody" hidden>
         <ul class="planrow" id="planRow"></ul>
         <div class="answers-row" id="answersRow"></div>
         <div id="planDetails"></div>
-        <div class="signbox">
-          <div>
-            <h2>Keep your personal experience</h2>
-            <p>Sign up to save your answers, your plans and your timeline.</p>
-          </div>
-          <a href="account.html" class="btn btn--mint btn--lg">Sign up <span aria-hidden="true">→</span></a>
-        </div>
       </div>
     </div>
   </main>
@@ -70,6 +70,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
   <script src="journey-data.js"></script>
   <script src="script.js"></script>
   <script src="plans.js"></script>

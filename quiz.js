@@ -2,7 +2,7 @@
 // All text is set with textContent (never innerHTML).
 (function () {
   "use strict";
-  const KEY = "maniQuiz";
+  const KEY = "jourdanQuiz";   // sessionStorage: answers live only in this tab until you are signed in
   const TOTAL = 6;
 
   // The names of the 31 countries that have a national house on ciup.fr are written exactly as in journey-data.js,
@@ -18,10 +18,12 @@
 
   let data = { answers: {}, step: 1, done: false };
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
+    const saved = JSON.parse(sessionStorage.getItem(KEY));
     if (saved && typeof saved === "object" && saved.answers) data = { answers: saved.answers, step: Number(saved.step) || 1, done: saved.done === true };
   } catch (e) { /* no saved answers */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage blocked */ } };
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage blocked */ } };
+  try { localStorage.removeItem("maniQuiz"); } catch (e) { /* older versions kept answers in localStorage: removed, results are only for signed-in people */ }
+  const signedIn = () => { try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch (e) { return false; } };
   if (new URLSearchParams(location.search).get("edit") === "1") { data.done = false; data.step = 1; save(); }
 
   const form = $("#quizForm");
@@ -94,11 +96,13 @@
     }
   }
 
+  // The end of the quiz: nobody sees results here. Signed-in people go straight to their plans (plans.html checks the login),
+  // everybody else sees the "create an account or log in" screen. The answers stay in sessionStorage meanwhile.
   function showResult() {
+    if (signedIn()) { location.replace("plans.html"); return; }
     $("#quizForm").hidden = true;
     $("#qprogress").hidden = true;
     $("#qresult").hidden = false;
-    $("#qSign").hidden = false;
     const h = $("#qrt");
     if (h) h.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
@@ -127,6 +131,7 @@
     else { data.done = true; save(); showResult(); }
   });
   $("#qBack").addEventListener("click", () => { collect(); save(); if (data.step > 1) show(data.step - 1); });
+  $("#qEdit").addEventListener("click", () => { data.done = false; save(); $("#quizForm").hidden = false; $("#qprogress").hidden = false; $("#qresult").hidden = true; show(1); });
   $("#qRestart").addEventListener("click", () => {
     data = { answers: {}, step: 1, done: false };
     Object.keys(A).forEach((k) => delete A[k]);
@@ -139,7 +144,6 @@
     $("#quizForm").hidden = false;
     $("#qprogress").hidden = false;
     $("#qresult").hidden = true;
-    $("#qSign").hidden = true;
     show(1);
   });
 

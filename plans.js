@@ -4,6 +4,8 @@
 // All text is set with textContent (never innerHTML).
 (function () {
   "use strict";
+  // Results are only for signed-in people: nothing below runs until the login is confirmed (see the end of this file).
+  function main() {
   const D = window.JOURNEY_DATA;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -11,7 +13,7 @@
 
   // ---------- the saved quiz ----------
   let quiz = null;
-  try { quiz = JSON.parse(localStorage.getItem("maniQuiz")); } catch (e) { quiz = null; }
+  try { quiz = JSON.parse(sessionStorage.getItem("jourdanQuiz")); } catch (e) { quiz = null; }
   const A = quiz && quiz.answers ? quiz.answers : null;
   if (!D || !A || !quiz.done || !A.budget || !A.study || !A.nationality || !A.arrival) {
     $("#plansEmpty").hidden = false;
@@ -225,4 +227,19 @@
   cb.appendChild(el("p", "src", "Source for the 15-day rule: ciup.fr, checked 10 November 2026. The CROUS link is a general pointer, not a CIUP source."));
   c.appendChild(cb);
   details.appendChild(c);
+  }
+
+  function gate() {
+    const loading = document.getElementById("plansLoading");
+    const lock = () => { loading.hidden = true; document.getElementById("plansLocked").hidden = false; };
+    if (!window.CiteAuth || !window.CiteAuth.available) { lock(); return; }
+    let done = false;
+    window.CiteAuth.onChange((s) => {
+      if (!s.ready || done) return;
+      done = true;
+      loading.hidden = true;
+      if (!s.user) lock(); else main();
+    });
+  }
+  gate();
 })();

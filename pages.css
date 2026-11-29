@@ -353,3 +353,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 800px) { .elig-grid, .elig-grid--3 { grid-template-columns: 1fr; } .natbox { padding: 20px; } .nathouse { flex-direction: column; } .ctaband { padding: 36px 20px; } .ctaband .btn { white-space: normal; text-align: center; } }
 .hcard--flash { border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint); scroll-margin-top: 96px; }
 .hcard { scroll-margin-top: 96px; }
+
+/* ===== Quiz: login gate ===== */
+.qgate__btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+.qgate__btns .btn { margin-top: 0; }
+.qgate__note { font-size: .95rem !important; color: var(--muted); }
