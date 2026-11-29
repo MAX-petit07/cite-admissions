@@ -1,202 +1,185 @@
-// Jourdan: maisons.js. House cards + filters. All text is set with textContent (never as HTML).
-// Data: data/houses.json (read from the official pages) merged with journey-data.js by house-model.js.
+// Jourdan: maisons.js. Houses list: compact filter bar, cards, detail sheet.
+// Data: data/houses.json (structured, language-neutral fields) merged with journey-data.js by house-model.js.
 (function () {
   "use strict";
+  const J = window.Jourdan, UI = window.HouseUI;
   const $ = (s, r = document) => r.querySelector(s);
-  const grid = $("#maisonGrid"), naGrid = $("#naGrid"), naBox = $("#maisonNa"), empty = $("#maisonEmpty"), count = $("#maisonCount"), form = $("#filters");
-  if (!grid || !window.HouseModel || !window.JOURNEY_DATA) return;
+  const grid = $("#hGrid"), naGrid = $("#naGrid"), naBox = $("#naBox"), empty = $("#hEmpty"), form = $("#filters");
+  if (!grid || !window.HouseModel) return;
+  const el = UI.el, t = (k, v) => J.t(k, v);
+  const clean = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-  const el = (tag, cls, text, attrs) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    if (attrs) Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k]));
-    return e;
-  };
-  const link = (text, href, cls) => el("a", cls || "", text, { href, target: "_blank", rel: "noopener" });
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const niceDate = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] + " " + m[1] : "date not recorded"; };
-  const clean = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
-  const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  let M = null, models = [], cards = [];
+  const st = { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false };
+  let filterDefs = [];   // which "More filters" exist (only those with enough data)
 
-  let models = null;
-
-  // ------------------------------------------------------------ one card
-  function row(label, ...content) {
-    const r = el("div", "hcard__row");
-    r.appendChild(el("span", "hcard__k", label));
-    const v = el("div", "hcard__v");
-    content.forEach((c) => v.append(c));
-    r.appendChild(v);
-    return r;
-  }
-  function offerLine(o) {
-    const li = el("li", "offer");
-    const head = el("strong", "", o.type ? o.type.charAt(0) + o.type.slice(1).toLowerCase() : "Room");
-    li.appendChild(head);
-    if (o.typeEn) li.append(" (" + o.typeEn + ")");
-    li.append(": ");
-    li.append(el("span", "offer__line", o.line));
-    if (o.min != null && !o.period) li.appendChild(el("span", "offer__note", " (as written on ciup.fr)"));
-    return li;
-  }
-  function card(m) {
-    const c = el("article", "hcard");
-    c.dataset.id = m.id;
-    if (!m._card) c.id = "h-" + m.id;   // anchor for links such as maisons.html#h-maison-du-japon
-    c.appendChild(el("h3", "", m.name));
-
-    // route (journey-data.js, official country list)
-    const tags = el("div", "hcard__tags");
-    if (m.route.type === "national" && m.route.countries.length) tags.appendChild(el("span", "tag tag--national", "National house · " + m.route.countries.join(", ")));
-    else if (m.route.type === "school") tags.appendChild(el("span", "tag", "School house"));
-    else tags.appendChild(el("span", "tag tag--unknown", "Route: not verified yet"));
-    const kinds = { "holiday-house": "Holiday house", "services-house": "Services house", "virtual-programme": "Virtual programme" };
-    if (kinds[m.kind]) tags.appendChild(el("span", "tag", kinds[m.kind]));
-    c.appendChild(tags);
-
-    const body = el("div", "hcard__body");
-    if (m.rooms) body.appendChild(row("Rooms", el("span", "", m.rooms.value + " rooms")));
-    if (m.nationalities) body.appendChild(row("Nationalities", el("span", "", m.nationalities.value + " nationalities")));
-
-    if (m.offers.length) {
-      const ul = el("ul", "offers");
-      m.offers.slice(0, 2).forEach((o) => ul.appendChild(offerLine(o)));
-      const v = el("div", "");
-      v.appendChild(ul);
-      if (m.offers.length > 2) {
-        const d = el("details", "more");
-        d.appendChild(el("summary", "", "+ " + (m.offers.length - 2) + " more room type" + (m.offers.length - 2 > 1 ? "s" : "")));
-        const ul2 = el("ul", "offers");
-        m.offers.slice(2).forEach((o) => ul2.appendChild(offerLine(o)));
-        d.appendChild(ul2);
-        v.appendChild(d);
-      }
-      const r = row("Rooms and prices");
-      r.lastChild.appendChild(v);
-      body.appendChild(r);
-    }
-    m.extraPrice.forEach((p) => {
-      const q = el("blockquote", "quote", "“" + cut(p.sentence, 200) + "”");
-      const r = row("Price, on the house's site", q);
-      r.lastChild.appendChild(link("Source ↗", p.sourceUrl, "quote__src"));
-      body.appendChild(r);
+  // ---- which filters have enough data? (>= 25% of the houses)
+  function defineFilters() {
+    const n = models.length, pct = (c) => c / n;
+    const cov = {
+      rooms: models.filter((m) => m.rooms).length,
+      price: models.filter((m) => m.s && m.s.lowestPrice != null).length,
+      features: models.filter((m) => m.s && m.s.featureChips.length).length,
+      process: models.filter((m) => m.s && m.s.hasApplicationProcess).length,
+      deadline: models.filter((m) => m.s && m.s.deadline).length,
+      natPercent: models.filter((m) => m.raw.fields.nationalityPercent && m.raw.fields.nationalityPercent.value != null).length,
+      available: 0
+    };
+    filterDefs = [];
+    const hidden = [];
+    [["rooms", "f.rooms"], ["price", "f.price"], ["features", "f.features"], ["process", "f.process"], ["deadline", "f.deadline"], ["natPercent", "f.natPercent"], ["available", "f.available"]].forEach(([id, label]) => {
+      const share = pct(cov[id]);
+      if (share >= 0.25 && id !== "natPercent" && id !== "available") filterDefs.push(id); else hidden.push(id + " (" + cov[id] + "/" + n + ")");
     });
-    if (m.features.length) {
-      const wrap = el("div", "chips");
-      const labels = {}; window.HouseModel.FEATURES.forEach((f) => { labels[f.key] = f.label; });
-      m.features.forEach((k) => wrap.appendChild(el("span", "chip", labels[k])));
-      body.appendChild(row("Mentioned for at least one room type", wrap));
-    }
-    if (m.email) {
-      body.appendChild(row("Contact", link(m.email.value, "mailto:" + m.email.value)));
-    }
-    if (m.site) body.appendChild(row("House website", link(host(m.site) + " ↗", m.site)));
-    c.appendChild(body);
-
-    // what the house's site says about applying: quotes only, never turned into steps
-    if (m.apply.length) {
-      const d = el("details", "apply");
-      const sum = el("summary", "", "What the house says about applying");
-      sum.appendChild(el("span", "tag tag--unknown", "Not verified yet"));
-      d.appendChild(sum);
-      m.apply.forEach((a) => {
-        d.appendChild(el("blockquote", "quote", "“" + cut(a.sentence, 220) + "”"));
-        d.appendChild(link(a.official === "ciup" ? "From the official ciup.fr page ↗" : "From the house's official site ↗", a.sourceUrl, "quote__src"));
-      });
-      d.appendChild(el("p", "apply__note", "Quotes copied from the page, in the original language. They are not rules or steps: read the page."));
-      c.appendChild(d);
-    }
-
-    const foot = el("div", "hcard__foot");
-    const checked = m.usedJourney.length ? "Checked " + niceDate(m.checked) + " (some data from the official list, checked " + niceDate(m.journeyChecked) + ")" : "Read on ciup.fr, checked " + niceDate(m.checked) + (m.route.type === "national" && m.route.checked ? " · route checked " + niceDate(m.route.checked) : "");
-    foot.appendChild(el("p", "hcard__date", checked));
-    foot.appendChild(link("More details on the official page →", m.ciupUrl, "hcard__link"));
-    c.appendChild(foot);
-    return c;
+    window.JOURDAN_FILTER_COVERAGE = { shown: filterDefs, hidden, counts: cov };
   }
 
-  // ------------------------------------------------------------ filters
-  const F = { name: $("#fName"), country: $("#fCountry"), rMin: $("#fRoomsMin"), rMax: $("#fRoomsMax"), pMin: $("#fPriceMin"), pMax: $("#fPriceMax") };
-  const num = (inp) => (inp.value.trim() === "" ? null : Number(inp.value));
-  const inRange = (v, lo, hi) => (lo == null || v >= lo) && (hi == null || v <= hi);
-
-  // returns "yes" (has data and matches), "no" (has data, does not match) or "na" (the information is not published)
-  function judge(m, st) {
+  function judge(m) {
     const res = [];
     if (st.name) res.push(clean(m.name).includes(st.name) ? "yes" : "no");
     if (st.country) res.push(m.route.type === "unknown" ? "na" : (m.route.type === "national" && m.route.countries.includes(st.country)) ? "yes" : "no");
-    if (st.rMin != null || st.rMax != null) res.push(m.rooms == null ? "na" : inRange(m.rooms.value, st.rMin, st.rMax) ? "yes" : "no");
-    if (st.pMin != null || st.pMax != null) res.push(m.priceFrom == null ? "na" : inRange(m.priceFrom, st.pMin, st.pMax) ? "yes" : "no");
-    if (st.feats.length) res.push(!m.offers.length ? "na" : st.feats.every((k) => m.features.includes(k)) ? "yes" : "no");
+    const inR = (v, lo, hi) => (lo == null || v >= lo) && (hi == null || v <= hi);
+    if (st.rMin != null || st.rMax != null) res.push(!m.rooms ? "na" : inR(m.rooms.value, st.rMin, st.rMax) ? "yes" : "no");
+    if (st.pMin != null || st.pMax != null) res.push(!m.s || m.s.lowestPrice == null ? "na" : inR(m.s.lowestPrice, st.pMin, st.pMax) ? "yes" : "no");
+    if (st.feats.length) res.push(!m.s || !m.s.roomTypes.length ? "na" : st.feats.every((k) => m.s.featureChips.includes(k)) ? "yes" : "no");
+    if (st.proc) res.push(m.s && m.s.hasApplicationProcess ? "yes" : "no");
+    if (st.dl) res.push(m.s && m.s.deadline ? "yes" : "no");
     return { no: res.includes("no"), na: res.includes("na") };
   }
-  function activeNames(st) {
-    const n = [];
-    if (st.country) n.push("nationality");
-    if (st.rMin != null || st.rMax != null) n.push("number of rooms");
-    if (st.pMin != null || st.pMax != null) n.push("price");
-    if (st.feats.length) n.push("room features");
-    return n;
+  const activeNames = () => { const n = []; if (st.country) n.push(t("f.nat")); if (st.rMin != null || st.rMax != null) n.push(t("f.rooms")); if (st.pMin != null || st.pMax != null) n.push(t("f.price")); if (st.feats.length) n.push(t("f.features")); return n; };
+
+  function readForm() {
+    const num = (id) => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
+    st.name = clean($("#fName").value.trim());
+    st.country = $("#fCountry").value;
+    if ($("#fRoomsMin")) { st.rMin = num("#fRoomsMin"); st.rMax = num("#fRoomsMax"); }
+    if ($("#fPriceMin")) { st.pMin = num("#fPriceMin"); st.pMax = num("#fPriceMax"); }
+    st.feats = [...document.querySelectorAll("#featList input:checked")].map((i) => i.value);
+    st.proc = !!($("#fProc") && $("#fProc").checked);
+    st.dl = !!($("#fDl") && $("#fDl").checked);
   }
 
-  function apply() {
-    const st = { name: clean(F.name.value.trim()), country: F.country.value, rMin: num(F.rMin), rMax: num(F.rMax), pMin: num(F.pMin), pMax: num(F.pMax), feats: [...document.querySelectorAll("#featureList input:checked")].map((i) => i.value) };
+  let shownN = 0;
+  function applyFilters() {
+    readForm();
     let shown = 0, na = 0;
-    const naNames = activeNames(st);
-    models.forEach((m) => {
-      const j = judge(m, st);
-      m._card.hidden = true; m._naCard.hidden = true;
+    models.forEach((m, i) => {
+      const j = judge(m), c = cards[i];
+      c.main.hidden = true; c.na.hidden = true;
       if (j.no) return;
-      if (j.na) { m._naCard.hidden = false; na++; } else { m._card.hidden = false; shown++; }
+      if (j.na) { c.na.hidden = false; na++; } else { c.main.hidden = false; shown++; }
     });
+    shownN = shown;
     naBox.hidden = na === 0;
-    $("#naWhy").textContent = na ? "These " + na + " house" + (na > 1 ? "s do" : " does") + " not publish the information needed for the " + naNames.join(" / ") + " filter, so we can't tell if they match. They are listed here instead of being hidden." : "";
+    $("#naWhy").textContent = na ? t("na.why", { count: na }) : "";
     empty.hidden = shown + na !== 0;
-    count.textContent = "Showing " + shown + " of " + models.length + " houses" + (na ? " · " + na + " more with information not available" : "");
+    grid.hidden = shown === 0;
+    $("#hCount").textContent = t("f.result", { count: shown }) + (na ? " · " + t("f.resultNa", { count: na }) : "");
+    $("#showBtn").textContent = t("f.show", { count: shown });
+    const active = !!(st.name || st.country || st.rMin != null || st.rMax != null || st.pMin != null || st.pMax != null || st.feats.length || st.proc || st.dl);
+    $("#fReset").disabled = !active; $("#fReset2").disabled = !active;
   }
 
-  function init(D) {
-    const M = window.HouseModel.build(window.JOURNEY_DATA, D);
-    models = M.houses;
-    window.JOURDAN_HOUSES = M;                 // used by the tests and later pages
-    grid.textContent = ""; grid.removeAttribute("data-static");
-    models.forEach((m) => { m._card = card(m); m._naCard = card(m); grid.appendChild(m._card); naGrid.appendChild(m._naCard); m._naCard.hidden = true; });
-    M.countries.forEach((c) => F.country.appendChild(el("option", "", c)).setAttribute("value", c));
-    const list = $("#featureList");
-    M.featureCounts.forEach((f) => {
-      const lab = el("label", "check");
-      const inp = el("input", "", null, { type: "checkbox", value: f.key });
-      lab.append(inp, el("span", "", f.label + " (" + f.count + ")"));
-      list.appendChild(lab);
-    });
-    form.hidden = false;
-    form.addEventListener("input", apply);
-    form.addEventListener("change", apply);
-    form.addEventListener("submit", (e) => e.preventDefault());
-    form.addEventListener("reset", () => setTimeout(apply, 0));
-    apply();
-    jumpToHash();
+  // ---- draw (runs again after a language change; filter values are kept)
+  function buildMore() {
+    const body = $("#moreBody"); body.textContent = "";
+    const rangeGroup = (id, label, hintKey) => {
+      const g = el("fieldset", "fgroup"); g.appendChild(el("legend", "", label));
+      const r = el("div", "range");
+      r.appendChild(el("input", "input", null, { type: "number", id: "f" + id + "Min", min: "0", inputmode: "numeric", placeholder: t("f.min"), "aria-label": label + ": " + t("f.min") }));
+      r.appendChild(el("span", "", "–", { "aria-hidden": "true" }));
+      r.appendChild(el("input", "input", null, { type: "number", id: "f" + id + "Max", min: "0", inputmode: "numeric", placeholder: t("f.max"), "aria-label": label + ": " + t("f.max") }));
+      g.appendChild(r); return g;
+    };
+    if (filterDefs.includes("rooms")) body.appendChild(rangeGroup("Rooms", t("f.rooms")));
+    if (filterDefs.includes("price")) body.appendChild(rangeGroup("Price", t("f.price")));
+    if (filterDefs.includes("features")) {
+      const g = el("fieldset", "fgroup"); g.appendChild(el("legend", "", t("f.features")));
+      const w = el("div", "checks", null, { id: "featList" });
+      ["private_bathroom", "kitchen", "wifi", "fridge", "desk", "balcony", "accessible"].forEach((k) => {
+        if (models.filter((m) => m.s && m.s.featureChips.includes(k)).length < 3) return;
+        const lab = el("label", "check"); lab.appendChild(el("input", "", null, { type: "checkbox", value: k })); lab.appendChild(el("span", "", t("chip." + k))); w.appendChild(lab);
+      });
+      g.appendChild(w); body.appendChild(g);
+    }
+    if (filterDefs.includes("process") || filterDefs.includes("deadline")) {
+      const g = el("fieldset", "fgroup"); g.appendChild(el("legend", "", t("f.other")));
+      const w = el("div", "checks");
+      if (filterDefs.includes("process")) { const lab = el("label", "check"); lab.appendChild(el("input", "", null, { type: "checkbox", id: "fProc" })); lab.appendChild(el("span", "", t("f.process"))); w.appendChild(lab); }
+      if (filterDefs.includes("deadline")) { const lab = el("label", "check"); lab.appendChild(el("input", "", null, { type: "checkbox", id: "fDl" })); lab.appendChild(el("span", "", t("f.deadline"))); w.appendChild(lab); }
+      g.appendChild(w); body.appendChild(g);
+    }
+    // restore state
+    const set = (id, v) => { const e = $(id); if (e && v != null) e.value = v; };
+    set("#fRoomsMin", st.rMin); set("#fRoomsMax", st.rMax); set("#fPriceMin", st.pMin); set("#fPriceMax", st.pMax);
+    document.querySelectorAll("#featList input").forEach((i) => { i.checked = st.feats.includes(i.value); });
+    if ($("#fProc")) $("#fProc").checked = st.proc; if ($("#fDl")) $("#fDl").checked = st.dl;
+    $("#moreBtn").hidden = !body.children.length;
+  }
+  function buildCountries() {
+    const sel = $("#fCountry"), keep = st.country;
+    sel.textContent = "";
+    sel.appendChild(el("option", "", t("f.natAny"), { value: "" }));
+    M.countries.map((c) => ({ c, n: J.countryName(c) })).sort((a, b) => a.n.localeCompare(b.n, J.lang())).forEach((x) => sel.appendChild(el("option", "", x.n, { value: x.c })));
+    sel.value = keep || "";
+  }
+  function draw() {
+    if (!M) return;
+    grid.textContent = ""; naGrid.textContent = "";
+    cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), na: UI.card(m, UI.openDetail) }));
+    cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.na.hidden = true; grid.appendChild(c.main); naGrid.appendChild(c.na); });
+    $("#hSub").textContent = t("houses.sub", { count: models.length });
+    buildCountries(); buildMore(); applyFilters();
   }
 
   function jumpToHash() {
     const m = /^#h-(.+)$/.exec(location.hash);
     if (!m) return;
-    const t = document.getElementById("h-" + decodeURIComponent(m[1]));
-    if (!t) return;
-    t.hidden = false;
-    t.scrollIntoView({ block: "start" });
-    t.classList.add("hcard--flash");
+    const mm = models.find((x) => x.id === decodeURIComponent(m[1]));
+    if (mm) UI.openDetail(mm, null);
   }
 
-  fetch("data/houses.json", { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(init)
-    .catch(() => {
-      // the plain list of 48 names and official links stays on the page
-      count.textContent = "";
-      const note = el("p", "notice", "The detailed cards could not be loaded. Here is the plain list of houses; each one links to its official page.");
-      form.replaceWith(note);
-    });
+  // ---- panel for "More filters": inline on desktop, bottom sheet on phones
+  let backdrop = null;
+  const mq = window.matchMedia("(max-width: 799px)");
+  function setMore(open) {
+    const p = $("#morePanel"), b = $("#moreBtn");
+    p.hidden = !open; b.setAttribute("aria-expanded", String(open));
+    b.firstElementChild.textContent = t(open && !mq.matches ? "f.less" : "f.more");
+    if (backdrop) { backdrop.remove(); backdrop = null; document.body.classList.remove("noscroll"); }
+    if (open && mq.matches) {
+      backdrop = el("div", "sheetback sheetback--filters"); backdrop.addEventListener("click", () => setMore(false));
+      document.body.appendChild(backdrop); document.body.classList.add("noscroll");
+      const first = p.querySelector("input"); if (first) first.focus();
+    }
+  }
+
+  function wire() {
+    form.addEventListener("input", applyFilters);
+    form.addEventListener("change", applyFilters);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form.addEventListener("reset", () => { Object.assign(st, { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false }); setTimeout(applyFilters, 0); });
+    $("#moreBtn").addEventListener("click", () => setMore($("#morePanel").hidden));
+    $("#moreX").appendChild(J.icon("close"));
+    $("#moreX").addEventListener("click", () => { setMore(false); $("#moreBtn").focus(); });
+    $("#showBtn").addEventListener("click", () => { setMore(false); $("#moreBtn").focus(); });
+    $("#emptyReset").addEventListener("click", () => form.reset());
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#morePanel").hidden && mq.matches) { setMore(false); $("#moreBtn").focus(); } });
+    mq.addEventListener("change", () => setMore(false));
+    window.addEventListener("hashchange", jumpToHash);
+  }
+
+  function load() {
+    $("#hLoading").hidden = false; $("#hError").hidden = true;
+    return fetch("data/houses.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((D) => {
+      M = window.HouseModel.build(window.JOURNEY_DATA, D);
+      models = M.houses; window.JOURDAN_HOUSES = M;
+      defineFilters(); wire(); draw();
+      $("#hLoading").hidden = true; form.hidden = false;
+      jumpToHash();
+    }).catch((e) => { console.error(e); $("#hLoading").hidden = true; $("#hError").hidden = false; });
+  }
+
+  let started = false;
+  J.init(() => { if (!started) { started = true; load(); } else { draw(); const mb = $("#moreBtn"); if (mb) mb.firstElementChild.textContent = t($("#morePanel").hidden ? "f.more" : "f.less"); } });
 })();

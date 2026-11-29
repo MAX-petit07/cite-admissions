@@ -183,6 +183,27 @@
     return s;
   }
   J.svg = svg;
+  const ICONS = {
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.900 5.600 3.900 9s-1.300 6.400-3.900 9c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/>',
+    bed: '<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.600"/>',
+    people: '<circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.400 2.700-5.500 6-5.500s6 2.100 6 5.500M16 5.200a3 3 0 0 1 0 5.600M18 14.800c1.900.7 3 2.300 3 5.200"/>',
+    euro: '<path d="M17.500 6.500A6.500 6.500 0 1 0 17.500 17.500M4 10h9M4 14h9"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    chev: '<path d="m9 6 6 6-6 6"/>',
+    check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    dash: '<path d="M6 12h12"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+    ruler: '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+    bath: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 3.400-1.400"/>',
+    list: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.500 6 1.500 1.500L7.500 5M3.500 12l1.500 1.500L7.500 11M3.500 18l1.500 1.500 2.500-2.500"/>'
+  };
+  J.icon = (name, cls) => svg(ICONS[name] || "", cls || "icon");
   const LOGO = '<svg class="logo__icon" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M13 43V23a11 11 0 0 1 22 0v20" stroke="currentColor"/><path class="logo__j" d="M29 28v6a5 5 0 0 1-10 0"/></svg><span class="logo__text"><strong>Jourdan</strong><span class="logo__dot" aria-hidden="true">.</span></span>';
   const NAV = [["maisons.html", "nav.houses", "houses"], ["eligibility.html", "nav.eligibility", "eligibility"], ["timeline.html", "nav.timeline", "timeline"]];
 

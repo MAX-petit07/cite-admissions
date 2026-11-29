@@ -82,7 +82,8 @@
         route: { type: j ? j.route.type : "unknown", countries: j && Array.isArray(j.countries) ? j.countries.map((c) => c.en) : [], source: j ? (j.route.sources || [])[0] : null, checked: j ? j.route.checked : null },
         rooms: null, nationalities: null, offers: [], priceFrom: null, priceNote: null, extraPrice: [],
         features: [], email: null, site: d.officialSite ? d.officialSite.url : null,
-        apply: [], siteProblem: null, usedJourney: []
+        apply: [], siteProblem: null, usedJourney: [],
+        s: d.structured || null, raw: d              // language-neutral structured fields, and the untouched source record
       };
 
       if (F.roomsCount && F.roomsCount.value != null) m.rooms = { value: F.roomsCount.value, sentence: F.roomsCount.sentence, sourceUrl: F.roomsCount.sourceUrl, checked: d.lastChecked };
