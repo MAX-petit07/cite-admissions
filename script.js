@@ -320,25 +320,3 @@
   window.addEventListener("load", moveGlide); // fonts can change the row heights
   window.addEventListener("resize", moveGlide);
 })();
-
-// ===== Maisons page: search box filters the cards by name =====
-const search = document.getElementById("maisonSearch");
-if (search) {
-  const cards = document.querySelectorAll(".maison-card");
-  const count = document.getElementById("maisonCount");
-  const empty = document.getElementById("maisonEmpty");
-  // Lower-case and remove accents, so "ile" finds "Île"
-  const clean = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-  search.addEventListener("input", () => {
-    const q = clean(search.value.trim());
-    let shown = 0;
-    cards.forEach((card) => {
-      const match = clean(card.dataset.name).includes(q);
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    count.textContent = `Showing ${shown} of ${cards.length} houses`;
-    empty.hidden = shown !== 0;
-  });
-}

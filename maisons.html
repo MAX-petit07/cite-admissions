@@ -39,24 +39,60 @@
 
   <main class="container maisons-page">
 
-    <!-- Source note: facts come from ciup-verified-info.md (checked on ciup.fr, 10 Nov 2026) -->
+    <!-- Source note -->
     <div class="notice" role="note">
-      <strong>Source:</strong> the list of houses comes from
-      <a href="https://www.ciup.fr/maisons-liste/" target="_blank" rel="noopener">ciup.fr/maisons-liste</a>
-      (checked on 10 November 2026). The list page gives no description or eligibility for each house,
-      so please open a house's official page for its own conditions. ciup.fr mentions 47 houses in some places
-      and lists 48 here, so the number may differ.
+      <strong>Where this comes from:</strong> the list of 48 houses is on
+      <a href="https://www.ciup.fr/maisons-liste/" target="_blank" rel="noopener">ciup.fr/maisons-liste</a>.
+      Each card shows only what is written on the house's official ciup.fr page (read on 29 November 2026) or, for the
+      route, on the official country list (checked 24 November 2026). If something is missing, the house did not
+      publish it there. Prices are copied exactly as written. Please always check the official page.
     </div>
 
-    <!-- Search box: script.js hides the cards that don't match -->
-    <div class="search">
-      <label for="maisonSearch" class="search__label">Search by name</label>
-      <input type="search" id="maisonSearch" placeholder="e.g. Japon, Fondation, Collège…" autocomplete="off" />
-      <p class="search__count" id="maisonCount" aria-live="polite">Showing 48 of 48 houses</p>
-    </div>
+    <!-- Filters: maisons.js builds the cards and uses these controls -->
+    <form class="filters" id="filters" autocomplete="off" hidden>
+      <div class="filters__row">
+        <div class="field field--wide">
+          <label for="fName" class="search__label">Search by name</label>
+          <input type="search" id="fName" placeholder="e.g. Japon, Fondation, Collège…" />
+        </div>
+        <div class="field">
+          <label for="fCountry" class="search__label">Your nationality</label>
+          <select id="fCountry"><option value="">Any</option></select>
+          <p class="field__hint">Shows the national house for that country (official country list).</p>
+        </div>
+      </div>
+      <div class="filters__row">
+        <fieldset class="field range">
+          <legend class="search__label">Number of rooms</legend>
+          <div class="range__inputs">
+            <input type="number" id="fRoomsMin" min="0" inputmode="numeric" placeholder="from" aria-label="Rooms, minimum" />
+            <span aria-hidden="true">to</span>
+            <input type="number" id="fRoomsMax" min="0" inputmode="numeric" placeholder="to" aria-label="Rooms, maximum" />
+          </div>
+        </fieldset>
+        <fieldset class="field range">
+          <legend class="search__label">Price (€, as written)</legend>
+          <div class="range__inputs">
+            <input type="number" id="fPriceMin" min="0" inputmode="numeric" placeholder="from" aria-label="Price, minimum in euros" />
+            <span aria-hidden="true">to</span>
+            <input type="number" id="fPriceMax" min="0" inputmode="numeric" placeholder="to" aria-label="Price, maximum in euros" />
+          </div>
+          <p class="field__hint">Compares the lowest price written for each house. The period (per month, per night…) is often not stated, so only the numbers are compared.</p>
+        </fieldset>
+      </div>
+      <fieldset class="field features" id="fFeatures">
+        <legend class="search__label">Room features</legend>
+        <div class="features__list" id="featureList"></div>
+        <p class="field__hint">Only features that are written in the official room descriptions. A house may offer more than it lists.</p>
+      </fieldset>
+      <div class="filters__foot">
+        <p class="search__count" id="maisonCount" aria-live="polite">Loading the houses…</p>
+        <button type="reset" class="btn btn--light btn--sm" id="fReset">Clear filters</button>
+      </div>
+    </form>
 
     <!-- 48 cards, generated from section 10 of ciup-verified-info.md -->
-    <div class="maison-grid" id="maisonGrid">
+    <div class="maison-grid" id="maisonGrid" data-static="1">
       <a class="maison-card" data-name="Fondation Rosa Abreu de Grancher" href="https://www.ciup.fr/maisons/fondation-rosa-abreu-de-grancher/" target="_blank" rel="noopener">
         <h3>Fondation Rosa Abreu de Grancher</h3>
         <span class="maison-card__link">Official page →</span>
@@ -250,7 +286,12 @@
         <span class="maison-card__link">Official page →</span>
       </a>
     </div>
-    <p class="muted" id="maisonEmpty" hidden>No house matches your search.</p>
+    <p class="muted" id="maisonEmpty" hidden>No house matches these filters.</p>
+    <section id="maisonNa" class="na-group" hidden aria-labelledby="naTitle">
+      <h2 id="naTitle">Information not available for this filter</h2>
+      <p class="muted" id="naWhy"></p>
+      <div class="maison-grid" id="naGrid"></div>
+    </section>
   </main>
 
   <!-- ============ FOOTER (same as homepage) ============ -->
@@ -268,6 +309,9 @@
   </footer>
 
   <!-- script.js: the search box above -->
+  <script src="journey-data.js"></script>
+  <script src="house-model.js"></script>
   <script src="script.js"></script>
+  <script src="maisons.js"></script>
 </body>
 </html>
