@@ -153,3 +153,49 @@
 @media (min-width: 800px) { .more__foot { display: flex; justify-content: flex-end; padding: 0 var(--s5) var(--s5); } .more__foot .btn--mint { display: none; } }
 @media (max-width: 360px) { .wrap { width: min(100% - 24px, 1160px); } }
 .tag { display: inline-flex; font-size: .8125rem; font-weight: 700; padding: 4px 12px; border-radius: var(--pill); background: var(--mint-tint); color: var(--heading); border: 1px solid var(--mint); }
+
+/* ===== Timeline (public) ===== */
+.tl { padding-block: var(--s7) var(--s5); }
+.tl__head h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; }
+.tl__head p { margin-top: var(--s2); font-size: 1.0625rem; color: var(--muted); }
+.stepper { list-style: none; margin-top: var(--s6); display: grid; gap: 0; counter-reset: s; position: relative; }
+.step { align-content: start; display: grid; grid-template-columns: 44px 1fr; gap: var(--s4); position: relative; padding-bottom: var(--s5); }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; inset-inline-start: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+.step:last-child::before { display: none; }
+.step__n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--mint); color: var(--heading); font-weight: 800; font-size: 1rem; position: relative; z-index: 1; }
+.step:first-child .step__n { background: var(--mint); }
+.step__t { display: grid; gap: var(--s1); align-content: start; padding-top: 6px; min-width: 0; }
+.step__t strong { font-size: 1.0625rem; font-weight: 800; color: var(--heading); }
+.step__t span { font-size: 1rem; color: var(--body); }
+.tl__src { margin-top: var(--s5); }
+.ctabox { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--s5); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.ctabox p { font-weight: 700; color: var(--heading); font-size: 1.0625rem; }
+@media (min-width: 900px) {
+  .stepper { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); }
+  .step { grid-template-columns: 1fr; padding-bottom: 0; gap: var(--s3); }
+  .step::before { top: 21px; bottom: auto; inset-inline-start: 44px; inset-inline-end: calc(-1 * var(--s4)); width: auto; height: 2px; }
+  .step__t { padding-top: 0; }
+}
+
+/* ===== Eligibility ===== */
+.elig { padding-block: var(--s6) var(--s5); display: grid; gap: var(--s7); }
+.elig h2 { font-size: 1.375rem; font-weight: 800; margin-bottom: var(--s4); }
+.cards { list-style: none; display: grid; gap: var(--s4); grid-template-columns: 1fr; }
+.ecard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4) var(--s5); display: grid; gap: var(--s2); align-content: start; }
+.ecard h3 { font-size: 1.0625rem; font-weight: 800; }
+.ecard p { font-size: 1rem; color: var(--body); }
+.ways { list-style: none; display: grid; gap: var(--s3); grid-template-columns: 1fr; }
+.way { display: grid; gap: var(--s1); padding: var(--s3) var(--s4); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); border-inline-start: 4px solid var(--mint); }
+.way strong { color: var(--heading); font-weight: 800; }
+.natbox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s5); display: grid; gap: var(--s4); }
+.natbox h2 { margin: 0; }
+.natout { display: grid; gap: var(--s3); }
+.natout h3 { font-size: 1.0625rem; }
+.nathouses { list-style: none; display: grid; gap: var(--s2); }
+.nathouse { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); background: var(--mint-tint); border-radius: 12px; }
+.nathouse strong { color: var(--heading); font-weight: 800; }
+.hint { font-size: .9375rem; color: var(--muted); }
+.eligcta { text-align: center; display: grid; gap: var(--s4); justify-items: center; }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

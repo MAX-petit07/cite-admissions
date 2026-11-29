@@ -171,7 +171,7 @@
   let signed = false;
   try { signed = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch (e) { /* ignore */ }
   J.signed = () => signed;
-  J.setSigned = (v) => { if (signed !== !!v) { signed = !!v; drawHeader(); } };
+  J.setSigned = (v) => { if (signed !== !!v) { signed = !!v; drawHeader(); document.dispatchEvent(new CustomEvent("jourdan:signed")); } };
 
   // ---------- header ----------
   const ICON_GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.400 5.600 12 3z"/>';

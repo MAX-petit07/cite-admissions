@@ -1,88 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A plain-English guide for international students applying for accommodation at the Cité Internationale Universitaire de Paris (CIUP). Jourdan is an independent student project, not affiliated with CIUP." />
-  <script>document.documentElement.classList.add("js");
+  <meta name="description" content="The six steps to apply for housing at the Cité internationale universitaire de Paris. Independent student project, not affiliated with CIUP." />
+  <script>
     /* the signed-in "Your application" tracker is gone: old links go to My plans */
-    (function(){var h=location.hash;if(/^#(welcome|how-it-works|key-facts|plan-b|planb|faq|guide)$/.test(h))location.replace("plans.html");})();</script>
+    (function(){var h=location.hash;if(/^#(welcome|how-it-works|key-facts|plan-b|planb|faq|guide)$/.test(h))location.replace("plans.html");if(h==="#who-can-apply")location.replace("eligibility.html");})();
+  </script>
   <title>Jourdan · Timeline</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="ui.css" />
 </head>
-<body data-page="timeline" class="app-page">
-
-  <!-- One set of line icons, reused everywhere with <use> -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-      <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
-      <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
-      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></symbol>
-      <symbol id="i-art" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.200.2-2.500 1.700-2.500H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><path d="M7.500 11h.01M10 7.500h.01M14.500 7.500h.01"/></symbol>
-      <symbol id="i-guest" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></symbol>
-      <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></symbol>
-      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 5h11l3 3-3 3H5"/><path d="M5 13h9l3 3-3 3H5"/></symbol>
-      <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
-      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="11.500" r="3"/><path d="M7 20c.8-2.500 2.600-4 5-4s4.200 1.500 5 4"/></symbol>
-      <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
-      <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="m5.600 5.600 3.900 3.900M14.500 14.500l3.900 3.900M18.400 5.600l-3.900 3.900M9.500 14.500l-3.900 3.900"/></symbol>
-      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
-      <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.500 6 1.500 1.500L7.500 5M3.500 12l1.500 1.500L7.500 11M3.500 18l1.500 1.500 2.500-2.500"/></symbol>
-      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17h.01"/></symbol>
-    </defs>
-  </svg>
-
-  <a class="skip" href="#content">Skip to content</a>
-
+<body data-page="timeline">
+  <a class="skip" href="#main" data-i18n="common.skip">Skip to content</a>
   <div id="siteHeader"></div>
 
-  <section class="gstepper" id="general-steps" aria-labelledby="gsT">
-    <div class="container">
-      <p class="label-s">The same for everyone</p>
-      <h1 id="gsT">From “I apply” to “I get my answer”</h1>
-      <p class="gstepper__lead">Six steps, as written on ciup.fr. Below, you can also follow your own progress.</p>
-      <ol class="gsteps">
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">1</span>
-          <div><h3>Check you can apply</h3><p>Students need a Master's or doctorate (Bac+4 or equivalent). Researchers, artists and passing guests have their own conditions.</p><a class="gstep__link" href="eligibility.html">See who can apply →</a></div></li>
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">2</span>
-          <div><h3>Choose your route</h3><p>School house, national house, or the central admissions service. Your route decides who you contact.</p><a class="gstep__link" href="eligibility.html#routes">See the three routes →</a></div></li>
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">3</span>
-          <div><h3>Prepare two documents</h3><p>A copy of your passport or ID card, and an ID photo. No other document is listed on the application page; some houses may ask for more.</p></div></li>
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">4</span>
-          <div><h3>Apply online</h3><p>Fill in the online form for your profile, create a username and password, then click “send”. You should get an automatic acknowledgement email. If you don't, submit again. Applications are online only.</p><a class="gstep__link" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener">Open the official form ↗</a></div></li>
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">5</span>
-          <div><h3>Committees review your request</h3><p>Admissions committees meet several times a year. No processing time is published.</p></div></li>
-        <li class="gstep"><span class="gstep__num" aria-hidden="true">6</span>
-          <div><h3>You get your answer by email</h3><p>The result is sent to the email in your application, whatever the outcome. If you have no accommodation offer 15 days before your desired arrival date, your application has not been accepted.</p></div></li>
-      </ol>
-      <div class="gtiming" role="note">
-        <h2>When to apply</h2>
-        <ul>
-          <li><strong>There is no deadline:</strong> new residents are accepted throughout the academic year.</li>
-          <li><strong>For a September arrival,</strong> the French page says to apply <em>from April</em> (“à partir d'avril”). The English page says requests must be <em>completed in April</em>. The two versions differ, so check with CIUP before relying on one.</li>
-        </ul>
-        <p class="src"><span class="label label--official">Official</span> <a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener">ciup.fr, English page ↗</a> · <a href="https://www.ciup.fr/demander-hebergement/" target="_blank" rel="noopener">French page ↗</a> · checked 10 Nov 2026</p>
-      </div>
-      <p class="gstepper__cta"><a class="btn btn--mint btn--lg" href="account.html" data-auth-cta>Sign up / Log in to get your personal plans <span aria-hidden="true">→</span></a> <a class="btn btn--light btn--lg" href="#content">Follow my own progress ↓</a></p>
-    </div>
-  </section>
+  <main class="wrap tl" id="main" tabindex="-1">
+    <header class="tl__head">
+      <h1 data-i18n="tl.title">Six steps to your room</h1>
+      <p data-i18n="tl.sub">The same for every applicant.</p>
+    </header>
+    <ol class="stepper" id="stepper"></ol>
+    <p class="srcline tl__src"><a href="https://www.ciup.fr/en/apply-for-accommodation/" target="_blank" rel="noopener" data-i18n="common.sourceCiup">Source: ciup.fr ↗</a></p>
+    <aside class="ctabox" aria-labelledby="tlCta">
+      <p id="tlCta" data-i18n="tl.cta">Want a plan for your own situation?</p>
+      <a class="btn btn--mint" href="account.html" id="tlBtn" data-i18n="nav.signup">Sign up / Log in</a>
+    </aside>
+  </main>
 
   <div id="siteFooter"></div>
-
-  <script src="site.js"></script></body>
+  <script src="site.js"></script>
+  <script src="timeline.js"></script>
+</body>
 </html>
