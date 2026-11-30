@@ -19,4 +19,113 @@
   }
   J.init(draw);
   document.addEventListener("jourdan:signed", draw);
+
+  // --- Calendar export ---
+  (function () {
+    const btnGoogle = $("#calBtnGoogle"), btnIcs = $("#calBtnIcs");
+    const inp = $("#calDate"), evPanel = $("#calEvents");
+    if (!btnGoogle || !inp) return;
+    inp.min = new Date().toISOString().slice(0, 10);
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function fmt(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+    function shift(d, days) { const r = new Date(d); r.setDate(r.getDate() + days); return r; }
+    function esc(s) { return s.replace(/[,;\\]/g, "\\$&").replace(/\n/g, "\\n"); }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2) + "@jourdan.ciup"; }
+
+    function getEvents(arrival) {
+      const now = new Date();
+      const isSep = arrival.getMonth() === 8;
+      let applyBy = isSep ? new Date(arrival.getFullYear(), 3, 1) : shift(arrival, -90);
+      if (applyBy < now) applyBy = new Date(now);
+      const answerBy = shift(arrival, -15);
+      return [
+        { date: now,      title: "Start CIUP application – Steps 1–3",        desc: "Check eligibility, choose your route and prepare your ID copy and photo.", url: "https://www.ciup.fr/en/apply-for-accommodation/" },
+        { date: applyBy,  title: isSep ? "Complete CIUP application (→ April)" : "Complete CIUP application", desc: "Submit at bienvenue.ciup.fr/questionnaire. September arrivals: complete in April.", url: "https://bienvenue.ciup.fr/questionnaire/" },
+        { date: answerBy, title: "CIUP answer expected",                       desc: "No offer ~15 days around your arrival date likely means your application was not accepted.", url: "https://www.ciup.fr/contact/" },
+        { date: arrival,  title: "Target arrival at CIUP – Paris",             desc: "Target move-in at the Cite internationale universitaire de Paris, 17 boulevard Jourdan, 75014 Paris.", url: "https://www.ciup.fr" },
+      ];
+    }
+
+    function googleCalUrl(ev) {
+      const p = new URLSearchParams({
+        action: "TEMPLATE",
+        text: ev.title,
+        dates: fmt(ev.date) + "/" + fmt(shift(ev.date, 1)),
+        details: ev.desc + "\n\n" + (ev.url || ""),
+      });
+      return "https://calendar.google.com/calendar/render?" + p.toString();
+    }
+
+    function vevent(ev) {
+      return [
+        "BEGIN:VEVENT",
+        "UID:" + uid(),
+        "DTSTART;VALUE=DATE:" + fmt(ev.date),
+        "DTEND;VALUE=DATE:" + fmt(shift(ev.date, 1)),
+        "SUMMARY:" + esc(ev.title),
+        "DESCRIPTION:" + esc(ev.desc),
+        ev.url ? "URL:" + ev.url : "",
+        "END:VEVENT",
+      ].filter(Boolean).join("\r\n");
+    }
+
+    function buildICS(events) {
+      return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jourdan//CIUP Application Timeline//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+        ...events.map(vevent),
+        "END:VCALENDAR"].join("\r\n");
+    }
+
+    function getArrival() {
+      if (!inp.value) { inp.focus(); return null; }
+      const d = new Date(inp.value + "T12:00:00");
+      return isNaN(d) ? null : d;
+    }
+
+    function fmtDisplay(d) {
+      return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    // Google Calendar: show individual event links in a panel
+    btnGoogle.addEventListener("click", function () {
+      const arrival = getArrival(); if (!arrival) return;
+      const events = getEvents(arrival);
+      evPanel.innerHTML = "";
+      const heading = document.createElement("p");
+      heading.className = "cal-events__head";
+      heading.textContent = "Click each event to add it to Google Calendar:";
+      evPanel.appendChild(heading);
+      const list = document.createElement("ul");
+      list.className = "cal-events__list";
+      events.forEach(function (ev) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = googleCalUrl(ev);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.className = "cal-event-link";
+        a.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
+          + "<span><strong>" + ev.title + "</strong><em>" + fmtDisplay(ev.date) + "</em></span>";
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      evPanel.appendChild(list);
+      evPanel.hidden = false;
+    });
+
+    // Apple / Outlook: download .ics
+    btnIcs.addEventListener("click", function () {
+      const arrival = getArrival(); if (!arrival) return;
+      evPanel.hidden = true;
+      const blob = new Blob([buildICS(getEvents(arrival))], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "ciup-timeline.ics";
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+
+    // Hide panel when date changes
+    inp.addEventListener("change", function () { evPanel.hidden = true; });
+  })();
 })();
