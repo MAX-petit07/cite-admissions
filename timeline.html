@@ -39,17 +39,25 @@
         <p data-i18n="tl.cal.sub">Pick your target arrival date and add key milestones directly to your calendar.</p>
       </div>
       <div class="tl-cal__form">
-        <label class="tl-cal__label" for="calDate" data-i18n="tl.cal.label">My target arrival date</label>
-        <input class="tl-cal__input" type="date" id="calDate" />
-        <div class="tl-cal__btns">
-          <button class="btn btn--mint tl-cal__btn" id="calBtnGoogle" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Google Calendar
-          </button>
-          <button class="btn btn--cal-outline tl-cal__btn" id="calBtnIcs" type="button">Apple · Outlook (.ics)</button>
+        <!-- Shown when not signed in -->
+        <div id="calAuthGate">
+          <p class="tl-cal__gate-msg" data-i18n="tl.cal.gate">Sign in to sync the timeline to your personal calendar.</p>
+          <a class="btn btn--mint" href="account.html" data-i18n="nav.signup">Sign up / Log in</a>
         </div>
-        <div class="cal-events" id="calEvents" hidden></div>
-        <p class="tl-cal__note" data-i18n="tl.cal.note">Dates are estimates — no fixed deadlines except September (apply in April).</p>
+        <!-- Shown when signed in -->
+        <div id="calAuthForm" hidden>
+          <label class="tl-cal__label" for="calDate" data-i18n="tl.cal.label">My target arrival date</label>
+          <input class="tl-cal__input" type="date" id="calDate" />
+          <div class="tl-cal__btns">
+            <button class="btn btn--mint tl-cal__btn" id="calBtnGoogle" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Google Calendar
+            </button>
+            <button class="btn btn--cal-outline tl-cal__btn" id="calBtnIcs" type="button">Apple · Outlook (.ics)</button>
+          </div>
+          <div class="cal-events" id="calEvents" hidden></div>
+          <p class="tl-cal__note" data-i18n="tl.cal.note">Dates are estimates — no fixed deadlines except September (apply in April).</p>
+        </div>
       </div>
     </section>
 

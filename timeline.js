@@ -22,8 +22,19 @@
 
   // --- Calendar export ---
   (function () {
+    const gate = $("#calAuthGate"), calForm = $("#calAuthForm");
     const btnGoogle = $("#calBtnGoogle"), btnIcs = $("#calBtnIcs");
     const inp = $("#calDate"), evPanel = $("#calEvents");
+    if (!gate || !calForm) return;
+
+    function drawCalGate() {
+      const signed = J.signed();
+      gate.hidden = signed;
+      calForm.hidden = !signed;
+    }
+    drawCalGate();
+    document.addEventListener("jourdan:signed", drawCalGate);
+
     if (!btnGoogle || !inp) return;
     inp.min = new Date().toISOString().slice(0, 10);
 

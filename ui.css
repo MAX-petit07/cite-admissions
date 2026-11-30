@@ -307,6 +307,7 @@
 .btn--cal-outline { background: transparent; border-color: rgba(255,255,255,.25); color: var(--on-dark); }
 .btn--cal-outline:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
 .tl-cal__note { font-size: .8125rem; color: var(--on-dark-muted); line-height: 1.4; }
+.tl-cal__gate-msg { font-size: .9375rem; color: var(--on-dark-muted); margin-bottom: var(--s3); }
 /* Event link panel */
 .cal-events { background: rgba(255,255,255,.06); border-radius: 12px; padding: var(--s3) var(--s4); display: grid; gap: var(--s2); }
 .cal-events__head { font-size: .875rem; font-weight: 700; color: var(--on-dark-muted); }
