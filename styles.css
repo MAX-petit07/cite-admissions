@@ -262,3 +262,4 @@ html[data-script] body, html[data-script] button, html[data-script] input { font
 /* long sign-up labels (German, Russian…) stay on one line on phones */
 .topbar__start { white-space: nowrap; max-width: calc(100vw - 150px); overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) { .topbar__start { font-size: .6875rem; padding-inline: 10px; letter-spacing: .02em; } }
+.footer .linkbtn--footer { color: var(--mint); }
