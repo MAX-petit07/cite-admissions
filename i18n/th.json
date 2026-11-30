@@ -390,5 +390,7 @@
  "home.stA": "ตรงที่สุด ราคาต่ำสุด",
  "home.stB": "อยู่ในงบประมาณของคุณ",
  "home.stC": "ตรงกับความต้องการทั้งหมด",
- "home.alt": "นักศึกษาสองคนเดินผ่านซุ้มประตูหินไปยัง Maison internationale ที่ Cité internationale universitaire de Paris"
+ "home.alt": "นักศึกษาสองคนเดินผ่านซุ้มประตูหินไปยัง Maison internationale ที่ Cité internationale universitaire de Paris",
+ "tl.s4.note": "ไม่มีกำหนดตายตัว · มาถึงเดือนกันยายน: เมษายน",
+ "nav.homeLabel": "Jourdan, หน้าแรก"
 }

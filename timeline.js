@@ -11,6 +11,7 @@
       const b = el("div", "step__t");
       b.appendChild(el("strong", "", J.t("tl.s" + i + ".t")));
       b.appendChild(el("span", "", J.t("tl.s" + i + ".d")));
+      if (i === 4) b.appendChild(el("span", "step__note", J.t("tl.s4.note")));
       li.appendChild(b); ol.appendChild(li);
     }
     const signed = J.signed();

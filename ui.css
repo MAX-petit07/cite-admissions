@@ -290,3 +290,4 @@
 .docs .btn--block { margin-top: var(--s5); display: flex; gap: var(--s2); }
 .footer .linkbtn--footer { color: var(--mint); }
 @media (max-width: 1023px) { .hcard .chips { min-height: 68px; } }
+.step__note { font-size: .9375rem; color: var(--muted); }

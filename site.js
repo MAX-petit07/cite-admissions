@@ -216,7 +216,7 @@
     host.textContent = "";
     if (host.hasAttribute("data-quiz")) {   // the quiz has its own slim bar
       const bar = el("header", "qbar"), qi = el("div", "container qbar__inner");
-      const lg = el("a", "logo", null, { href: "index.html", "aria-label": "Jourdan" }); lg.innerHTML = LOGO; qi.appendChild(lg);
+      const lg = el("a", "logo", null, { href: "index.html", "aria-label": t("nav.homeLabel") }); lg.innerHTML = LOGO; qi.appendChild(lg);
       const rt = el("div", "topbar__right"); rt.appendChild(langButton());
       const cl = el("a", "qclose", null, { href: "index.html" }); cl.appendChild(el("span", "", "✕", { "aria-hidden": "true" })); cl.appendChild(el("span", "", t("q.closeQuiz")));
       rt.appendChild(cl); qi.appendChild(rt); bar.appendChild(qi); host.appendChild(bar);
@@ -224,7 +224,7 @@
     }
     const header = el("header", "topbar" + (hero ? " topbar--hero" : ""), null, { id: "topbar" });
     const inner = el("div", "container topbar__inner");
-    const logo = el("a", "logo", null, { href: "index.html", "aria-label": "Jourdan" });
+    const logo = el("a", "logo", null, { href: "index.html", "aria-label": t("nav.homeLabel") });
     logo.innerHTML = LOGO;   // constant markup
     inner.appendChild(logo);
     const right = el("div", "topbar__right");
@@ -361,7 +361,7 @@
     const f = el("footer", "footer");
     const inner = el("div", "container footer__inner");
     const brand = el("div", "footbrand");
-    const logo = el("a", "logo logo--sm", null, { href: "index.html", "aria-label": "Jourdan" }); logo.innerHTML = LOGO;
+    const logo = el("a", "logo logo--sm", null, { href: "index.html", "aria-label": t("nav.homeLabel") }); logo.innerHTML = LOGO;
     brand.appendChild(logo);
     const p = el("p"); p.appendChild(document.createTextNode(t("footer.tagline"))); p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(t("footer.project")));
     brand.appendChild(p);
