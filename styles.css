@@ -112,7 +112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ===== Top bar (midnight): logo, Houses, FAQ ===== */
 .topbar { background: var(--midnight); position: sticky; top: 0; z-index: 20; }
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-.logo { display: flex; align-items: center; gap: 10px; min-width: 0; border-radius: 12px; color: var(--on-dark); }
+.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; border-radius: 12px; color: var(--on-dark); }
 .logo__icon { width: 32px; height: 32px; color: var(--on-dark); flex-shrink: 0; overflow: visible; } /* arch follows the text colour: white on dark */
 .logo__j { stroke: var(--mint); stroke-width: 4.5; }
 .logo__text { display: flex; align-items: baseline; line-height: 1; }
@@ -260,6 +260,6 @@ body.noscroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
 html[data-script] body, html[data-script] button, html[data-script] input { font-family: "Plus Jakarta Sans", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai", system-ui, sans-serif; }
 /* long sign-up labels (German, Russian…) stay on one line on phones */
-.topbar__start { white-space: nowrap; max-width: calc(100vw - 150px); overflow: hidden; text-overflow: ellipsis; }
+.topbar__start { white-space: nowrap; max-width: calc(100vw - 230px); overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) { .topbar__start { font-size: .6875rem; padding-inline: 10px; letter-spacing: .02em; } }
 .footer .linkbtn--footer { color: var(--mint); }
