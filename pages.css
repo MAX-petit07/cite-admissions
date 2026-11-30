@@ -57,6 +57,7 @@ html { scroll-behavior: smooth; }
 .numcard--placeholder .numcard__tag { display: inline-block; margin-top: 16px; padding: 2px 12px; border-radius: var(--pill); border: 1px solid var(--muted); font-size: .8125rem; font-weight: 700; color: var(--heading); }
 .numcard--dark { background: var(--midnight); border-color: var(--midnight); }
 .numcard--dark .numcard__big { color: var(--mint); }
+.numcard--dark .numcard__big--pink { color: #F3A0C3; }
 .numcard--dark .numcard__label { color: var(--on-dark); }
 .numcard--dark .numcard__src { color: var(--on-dark-muted); }
 .numbers__arrow { width: 48px; height: 48px; stroke: var(--green); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
