@@ -288,3 +288,4 @@
 .docs__more { margin-top: var(--s4); font-size: .9375rem; color: var(--muted); }
 .docs__more a { color: var(--green); text-decoration: underline; }
 .docs .btn--block { margin-top: var(--s5); display: flex; gap: var(--s2); }
+.footer .linkbtn--footer { color: var(--mint); }

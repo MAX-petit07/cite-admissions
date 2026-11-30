@@ -383,10 +383,34 @@
     f.appendChild(inner); host.appendChild(f);
   }
 
+  // ---------- language saved in the account, on pages that do not load the sign-in library ----------
+  // auth.js does the same (plus the first-login screen) on account, plans and house pages. Here: a plain REST call with the saved session.
+  const CFG = () => window.CITE_SUPABASE || { url: "https://eewgdqcleicbnhlwvggs.supabase.co", publishableKey: "sb_publishable_2ZgWLN4PiQYdTXfc9b_d3w_A75q4h4a" };
+  function sessionToken() {
+    try { const k = Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x)); const v = k && JSON.parse(localStorage.getItem(k)); return v && v.access_token ? { token: v.access_token, uid: v.user && v.user.id } : null; } catch (e) { return null; }
+  }
+  function rest(method, path, token, body) {
+    const c = CFG();
+    return fetch(c.url + "/rest/v1/" + path, { method, headers: { apikey: c.publishableKey, Authorization: "Bearer " + token, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" }, body: body ? JSON.stringify(body) : undefined });
+  }
+  document.addEventListener("jourdan:langchosen", (e) => {
+    if (window.CiteAuth) return;                       // auth.js saves it
+    const s = sessionToken(); if (!s || !s.uid || !e.detail) return;
+    rest("POST", "user_settings?on_conflict=user_id", s.token, { user_id: s.uid, language: e.detail.lang, updated_at: new Date().toISOString() }).catch(() => {});
+  });
+  function lightSync() {
+    if (window.CiteAuth) return;
+    const s = sessionToken(); if (!s || !s.uid) return;
+    try { if (sessionStorage.getItem("jourdanLangSynced")) return; sessionStorage.setItem("jourdanLangSynced", "1"); } catch (e) { /* ignore */ }
+    rest("GET", "user_settings?select=language&user_id=eq." + s.uid, s.token).then((r) => (r.ok ? r.json() : [])).then((rows) => {
+      if (rows && rows[0] && CODES.includes(rows[0].language) && rows[0].language !== lang) J.setLang(rows[0].language, { remote: false });
+    }).catch(() => {});
+  }
+
   // ---------- start ----------
   Promise.all([load("en"), load(startLang)]).then(() => {
     lang = startLang;
-    const go = () => { render(); readyRes(); };
+    const go = () => { render(); readyRes(); setTimeout(lightSync, 0); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   });
 })();
