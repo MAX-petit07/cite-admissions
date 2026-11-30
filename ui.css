@@ -269,6 +269,8 @@
 .sd__link { color: var(--green); text-decoration: underline; font-weight: 700; }
 .sd__timing { font-weight: 800; color: var(--green); }
 .sd__src { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.sd__next { margin-top: var(--s3); display: flex; align-items: center; justify-content: center; gap: var(--s2); }
+.sd__next-label { font-weight: 400; opacity: .8; }
 
 /* ===== Documents ===== */
 .docs { padding-block: var(--s5) var(--s7); max-width: 640px; display: block; }

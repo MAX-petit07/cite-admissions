@@ -95,6 +95,15 @@
     body.appendChild(el("p", "sd__step", t("hs.step", { n: J.fmtNum(i + 1), total: J.fmtNum(list.length) })));
     body.appendChild(el("h2", "sd__title", t("hs." + st.key + ".t"), { id: "stepTitle" }));
     body.appendChild(detail(house, st));
+    if (i < list.length - 1) {
+      const nextSt = list[i + 1];
+      const nb = el("button", "btn btn--mint btn--block sd__next", null, { type: "button" });
+      nb.appendChild(el("span", "sd__next-label", t("hs.next") + ":"));
+      nb.appendChild(el("strong", "", t("hs." + nextSt.key + ".t")));
+      nb.appendChild(J.icon("arrow", "icon icon--dir"));
+      nb.addEventListener("click", () => openStep(i + 1, nb));
+      body.appendChild(nb);
+    }
     sh.appendChild(body);
     back.appendChild(sh); document.body.appendChild(back); document.body.classList.add("noscroll");
     back.addEventListener("mousedown", (e) => { if (e.target === back) closeSheet(); });
