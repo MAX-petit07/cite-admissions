@@ -1,0 +1,392 @@
+1 Ana menü
+2 Evler
+3 Uygunluk
+4 Süreç
+5 Planlarım
+6 Çıkış yap
+7 Kayıt ol / Giriş yap
+8 Menüyü aç
+9 Menüyü kapat
+10 Dil
+11 Dilinizi seçin
+12 İstediğiniz zaman menüden değiştirebilirsiniz.
+13 Dil ara
+14 Dil bulunamadı.
+15 Kapat
+16 Devam
+17 Yükleniyor…
+18 İçeriğe geç
+19 Cité'ye giden yolunuz.
+20 Bağımsız öğrenci projesi.
+21 Bağımsız öğrenci projesi, Cité internationale universitaire de Paris ile bağlantılı değildir. Her zaman şuradan kontrol edin:
+22 Cité internationale universitaire de Paris, resmî web sitesi
+23 Otomatik çevrildi · referans sürüm İngilizcedir.
+24 İngilizce oku
+25 Jourdan · CIUP'ye sade bir dille başvuru
+26 Cité internationale universitaire de Paris'ye kimler başvurabilir, hangi ev size uygun ve yanıtınıza kadar her adım. Bağımsız öğrenci projesi, CIUP ile bağlantılı değildir.
+27 Kaynak: ciup.fr ↗
+28 Tekrar dene
+29 Jourdan · Evler
+30 Cité internationale universitaire de Paris'nin 48 evi: odalar, fiyatlar, uyruklar. Bağımsız öğrenci projesi, CIUP ile bağlantılı değildir.
+31 Evler
+32 Resmî CIUP listesinde {count} ev var.
+33 Evler yüklenemedi.
+34 Resmî listeyi aç ↗
+35 Hiçbir ev bu filtrelere uymuyor.
+36 Ev ara
+37 Uyruğunuz
+38 Herhangi bir uyruk
+39 Daha fazla filtre
+40 Daha az filtre
+41 Filtreleri sıfırla
+42 Oda sayısı
+43 Fiyat (en az, €)
+44 En az
+45 En çok
+46 Oda özellikleri
+47 Diğer
+48 Kendi başvuru süreci var
+49 Başvuru son tarihi var
+50 {count} evi göster
+51 {count} evi göster
+52 {count} ev
+53 {count} ev
+54 bilgisi olmayan {count} ev daha
+55 bilgisi olmayan {count} ev daha
+56 Bilgi mevcut değil
+57 Bu ev filtreleriniz için gereken bilgiyi yayımlamıyor, bu yüzden uyup uymadığını bilemiyoruz.
+58 Bu evler filtreleriniz için gereken bilgiyi yayımlamıyor, bu yüzden uyup uymadıklarını bilemiyoruz.
+59 Ulusal ev · {country}
+60 Okul evi
+61 Vakıf
+62 Ev
+63 Tatil evi
+64 Hizmet evi
+65 Sanal program
+66 Ayrıntıları gör
+67 Resmî sayfa
+68 {count} oda
+69 {count} oda
+70 {count} uyruk
+71 {count} uyruk
+72 Son başvuru: {date}
+73 En az {price}
+74 En az {price}/ay
+75 En az {price}/gece
+76 En az {price}/hafta
+77 En az {price}/gün
+78 En az {price}/yıl
+79 {range} m²
+80 Stüdyo
+81 Çift stüdyo
+82 Tek kişilik oda
+83 Çift kişilik oda
+84 Oda
+85 Daire
+86 Özel banyo
+87 Mutfak
+88 Wifi
+89 Buzdolabı
+90 Çalışma masası
+91 Balkon
+92 Erişilebilir
+93 Yayımlanmadı.
+94 Resmî sayfayı gör
+95 Süreci gör
+96 Bir bakışta
+97 Odalar
+98 Uyruklar
+99 Başvuru son tarihi
+100 Kendi başvuru süreci
+101 Evin sayfasında açıklanmış
+102 İletişim e-postası
+103 Odalar ve fiyatlar
+104 Bazı fiyatlar yayımlanmadı.
+105 ciup.fr'den özgün metin
+106 {date} tarihinde kontrol edildi
+107 Jourdan · Süreç
+108 Cité internationale universitaire de Paris'de konaklama başvurusu için altı adım. Bağımsız öğrenci projesi, CIUP ile bağlantılı değildir.
+109 Odanıza altı adım
+110 Her başvuru sahibi için aynı.
+111 Kendi durumunuza göre bir plan ister misiniz?
+112 Planlarıma git
+113 Uygunluğu kontrol edin
+114 Yüksek lisans düzeyi veya üzeri
+115 Yolunuzu seçin
+116 Okul, ulusal veya merkezî
+117 Belgeleri hazırlayın
+118 Kimlik kopyası ve fotoğraf
+119 Çevrimiçi başvurun
+120 Resmî CIUP formu
+121 Komisyonlar inceler
+122 Yılda birkaç kez toplanırlar
+123 Yanıtınızı alın
+124 E-postayla
+125 Jourdan · Uygunluk
+126 Cité internationale universitaire de Paris'de konaklama için kimler başvurabilir. Bağımsız öğrenci projesi, CIUP ile bağlantılı değildir.
+127 Kimler başvurabilir?
+128 Dört tür kişi başvurabilir.
+129 Dört profil
+130 Öğrenciler ve üst düzey sporcular
+131 Fransa'da bir yüksek lisans veya doktorada (Bac+4 veya eşdeğeri).
+132 Sanat öğrencileri: 3 yıllık yükseköğretimden sonra.
+133 Araştırmacılar
+134 Doktora ve doktora sonrası bir proje ya da öğretim üyesi-araştırmacı.
+135 Île-de-France'taki bir kuruma bağlı.
+136 Sanatçılar
+137 Eğitim bitmiş, Île-de-France'ta belirli bir sanat projesi var.
+138 Kültür profesyonelleri de başvurabilir.
+139 Geçici konuklar
+140 İstisnaen, bir evle akademik veya kültürel bağı olanlar.
+141 En uzun kalış: 1 ay.
+142 Uyruğunuzla hangi ev bağlantılı?
+143 Uyruğunuzu yazmaya başlayın
+144 Ev verileri yüklenemedi.
+145 Ulusal eviniz
+146 Ulusal evleriniz
+147 Evi gör
+148 Evler uyrukları bilerek karıştırır: başka bir eve yerleştirilebilirsiniz.
+149 Bu uyruk için ulusal ev yok. Merkezî kabul servisi üzerinden başvurun.
+150 Başvuru formunu aç ↗
+151 Başvurmanın üç yolu
+152 Okul evi
+153 Okulunuzun evi üzerinden başvurun.
+154 Ulusal ev
+155 Ülkenizin evi üzerinden başvurun.
+156 Merkezî kabul
+157 Diğer herkes için çevrimiçi form.
+158 Planlarımı gör
+159 Jourdan · Planlarınız
+160 Test cevaplarınıza göre önerilen evler. Yalnızca rehberdir: kabule CIUP karar verir.
+161 Planlarınız
+162 Cevaplarınıza göre
+163 Testi yeniden çöz
+164 Tüm evleri gör
+165 {letter} Planı
+166 En iyi eşleşme, en düşük fiyat
+167 Bütçenize uygun
+168 Tüm tercihleriniz
+169 Neden bu ev
+170 Özel banyo
+171 Mutfak
+172 Ulusal eviniz
+173 Bütçenize uygun
+174 Başka bir seçenek
+175 Özel banyodan söz edilmiyor
+176 Mutfaktan söz edilmiyor
+177 Ulusal eviniz değil
+178 Bütçenizin üzerinde
+179 Süreci gör
+180 Verilerimizde bu plana uyan ev yok.
+181 Merkezî CIUP başvurusu
+182 Planlarınızı görmek için giriş yapın
+183 Hesap oluştur
+184 Giriş yap
+185 Önce testi çözün
+186 Önerilen evlerinizi almak için testi çözün.
+187 Testi çöz
+188 Planlarınız yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.
+189 Cevaplarınız hesabınıza kaydedilemedi. Bağlantınızı kontrol edip sayfayı yenileyin.
+190 Ulusal eviniz: {house}, iletişim noktanız.
+191 Bu süreci görmek için giriş yapın
+192 Bu evi tanımıyoruz.
+193 Ev verileri yüklenemedi.
+194 Planlarıma dön
+195 Koşullar
+196 Fransa'da yüksek lisans düzeyi veya üzeri
+197 Belgeler
+198 Kimlik kopyası ve fotoğraf
+199 Başvuru
+200 Çevrimiçi form, sonra gönder
+201 İnceleme
+202 Komisyonlar yılda birkaç kez toplanır
+203 Yanıt
+204 E-postayla gönderilir
+205 Son başvuru: {date}
+206 Varıştan 15 gün önce
+207 Bu ev için yayımlanmadı.
+208 Bir yüksek lisans veya doktoraya kayıtlı (Bac+4 veya eşdeğeri).
+209 Fransız bir yükseköğretim kurumunda, tercihen Île-de-France'ta.
+210 Araştırmacılar, sanatçılar ve konukların koşulları farklıdır.
+211 Bu evin ek koşulları var: aşağıdaki özgün metne bakın.
+212 Dört profili gör
+213 Pasaportunuzun veya kimlik kartınızın kopyası.
+214 Vesikalık fotoğraf.
+215 CIUP sayfası başka belge saymıyor.
+216 Kontrol listemi aç
+217 Yalnızca çevrimiçi: profilinize uygun formu doldurun.
+218 Bir kullanıcı adı ve parola oluşturun, sonra gönder'e tıklayın.
+219 Bir alındı e-postası almalısınız. Almazsanız tekrar gönderin.
+220 Bu ulusal bir ev: o ülkedensiniz iletişim noktanızdır.
+221 Bu bir okul evi: o okulun öğrencileri için.
+222 Yolu doğrulanmadı: eve veya CIUP'ye sorun.
+223 İletişim:
+224 Resmî formu aç
+225 Komisyonlar yılda birkaç kez toplanır.
+226 İşlem süresi yayımlanmıyor.
+227 Son tarih yok: sakinler yıl boyunca kabul edilir.
+228 Eylül için Fransızca sayfa nisandan itibaren başvurmayı, İngilizce sayfa nisanda tamamlamayı söylüyor. CIUP ile doğrulayın.
+229 Sonuç, karar ne olursa olsun e-postayla gelir.
+230 İstediğiniz varış tarihinden 15 gün önce teklif yoksa başvurunuz kabul edilmemiştir.
+231 Sürece dön
+232 Önceki adım
+233 Sonraki adım
+234 Adım {n} / {total}
+235 Kaynak: ciup.fr ↗
+236 Başvurumu başlat
+237 Jourdan · Belgeler
+238 Bir CIUP evi başvurusu için belge kontrol listeniz.
+239 Belgeleriniz
+240 {total} belgeden {done} hazır
+241 Kimlik
+242 Pasaportunuzun veya kimlik kartınızın kopyası
+243 Vesikalık fotoğraf
+244 Nasıl gönderilir
+245 Başvurular yalnızca çevrimiçidir. Profilinize uygun resmî formu doldurun.
+246 Bu ev daha fazlasını isteyebilir.
+247 Resmî formu aç
+248 Yalnızca bu cihaza kaydedildi. Hesabınıza ulaşılamadı.
+249 Jourdan · Evin süreci
+250 Cité internationale universitaire de Paris'nin bu evine başvurma adımlarınız.
+251 Jourdan · Kayıt ol veya giriş yap
+252 Ücretsiz Jourdan hesabınızı oluşturun veya giriş yapın.
+253 Jourdan · Test
+254 Üç ev planınızı almak için birkaç soruyu yanıtlayın.
+255 Konaklama için aylık bütçeniz nedir?
+256 500 €'nun altı
+257 500 € – 700 €
+258 700 € veya üzeri
+259 Henüz emin değilim
+260 Eğitiminizi ve konaklamanızı kim ödüyor?
+261 Burs
+262 Karışık
+263 Paris'te ne okuyacaksınız?
+264 Yüksek lisans
+265 Doktora / PhD
+266 Diğer
+267 Uyruğunuz nedir?
+268 Ülkenizi arayın
+269 Ne zaman varmak istiyorsunuz?
+270 Ay
+271 Yıl
+272 Eylülde varış için CIUP nisanda başvurmayı söylüyor.
+273 Sizin için en önemli nedir?
+274 İstediğiniz kadar seçin.
+275 En düşük fiyat
+276 Özel banyo
+277 Ortak mutfak
+278 Ders çalışmak için sessiz yer
+279 Hareketli topluluk
+280 Ülkemden insanlar
+281 Önerilen evlerinizi almak için testi çözün.
+282 ← Geri
+283 İleri →
+284 Sonuçlarınız rehberdir, kabul kararı değildir: CIUP karar verir.
+285 ← Cevaplarımı değiştir
+286 ↺ Testi baştan başlat
+287 Giriş yap
+288 Cevaplarınız hazır. A, B ve C planlarınız yalnızca giriş yapınca görünür. Ücretsizdir ve kayıt olurken ya da giriş yaparken cevaplarınız saklanır.
+289 Ben
+290 Bağımsızım
+291 Ailem
+292 Bağımlıyım
+293 Sanat programı
+294 3+ yıl tamamlandı
+295 Burslar:
+296 Resmî CIUP burs sayfasına bakın ↗
+297 CIUP çoğunlukla yüksek lisans ve doktora öğrencilerini (Bac+4 veya eşdeğeri), ayrıca araştırmacıları, sanatçıları ve geçici konukları ağırlar. Devam edip konaklama fikirlerini görebilirsiniz.
+298 Kesin koşullar için ciup.fr'ye bakın ↗
+299 Sonuçlarınızı görmek için hesap oluşturun veya giriş yapın
+300 Yaklaşık 2 dakika
+301 Test ilerlemesi
+302 Ay seçin
+303 örn. Almanya
+304 Testi kapat
+305 Soru {n} / {total}
+306 Sonucumu gör →
+307 Devam etmek için bir cevap seçin.
+308 Devam etmek için ülkenizi seçin.
+309 Devam etmek için bir ay ve yıl seçin.
+310 Ülke bulunamadı.
+311 {count} ülke
+312 {count} ülke
+313 Diğer / vatansız
+314 Hesabınız
+315 Cevaplarınızı, planlarınızı ve sürecinizi saklamak için kayıt olun.
+316 Hesabınız yükleniyor…
+317 Test cevaplarınız saklandı. Sonuçları görmek için hesap oluşturun veya giriş yapın.
+318 Giriş yap
+319 Hesap oluştur
+320 Tekrar hoş geldiniz
+321 E-posta
+322 Parola
+323 Göster
+324 Görünen ad
+325 Sizi karşılarken kullandığımız ad. 2 ile 40 karakter.
+326 En az 8 karakter.
+327 Hesabınızı oluşturun
+328 Hesap
+329 Çıkış yap
+330 Yeni misiniz?
+331 Zaten hesabınız var mı?
+332 Merhaba,
+333 Profiliniz yüklenemedi.
+334 Lütfen bir görünen ad girin.
+335 Görünen adınız en az 2 karakter olmalı.
+336 Görünen adınız en fazla 40 karakter olabilir.
+337 Bu ad, Jourdan ekibi veya CIUP ile karıştırılabileceği için kullanılamaz. Lütfen başka bir ad seçin.
+338 Lütfen e-posta adresinizi girin.
+339 Bu e-posta doğru görünmüyor. Örnek: ad@ornek.com
+340 Lütfen bir parola seçin.
+341 Parolanız en az 8 karakter olmalı.
+342 Lütfen parolanızı girin.
+343 Hesap oluşturuluyor…
+344 Giriş yapılıyor…
+345 Çıkış yapılıyor…
+346 Neredeyse bitti! Gelen kutunuzda onay bağlantısı var. Sonra giriş yapın.
+347 Hesabınız oluşturuldu. Hoş geldiniz!
+348 Çıkış yapılamadı. Lütfen tekrar deneyin.
+349 Bilinmiyor
+350 orada
+351 Gizle
+352 Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.
+353 Beklenenden uzun sürüyor. Bağlantınızı kontrol edip tekrar deneyin.
+354 E-posta ve parola eşleşmiyor. Kontrol edip tekrar deneyin.
+355 E-posta adresiniz henüz onaylanmadı. Onay bağlantısı için gelen kutunuza bakın.
+356 Bu e-posta adresinin zaten bir hesabı var. Giriş yapmayı deneyin.
+357 Bu parola çok zayıf. Harf ve rakam içeren en az 8 karakter kullanın.
+358 Bu e-posta adresi kabul edilmiyor. Lütfen kontrol edin.
+359 Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.
+360 Yeni kayıtlar şu anda kapalı.
+361 Bizim tarafımızda bir sorun oluştu. Lütfen birazdan tekrar deneyin.
+362 Bir sorun oluştu. Lütfen tekrar deneyin.
+363 Öğrenci
+364 Jourdan Ekibi
+365 Bir öğrenci hesabınız var.
+366 Jourdan ekibinin bir üyesisiniz.
+367 Hesap sistemi henüz yapılandırılmadı.
+368 Yapılandırmada gizli bir anahtar bulundu ve güvenliğiniz için yok sayıldı.
+369 Giriş hizmeti yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.
+370 CIUP'ye başvuru
+371 sade bir dille
+372 Kimler başvurabilir, hangi ev uygun ve yanıta kadar her adım.
+373 Evimi bul
+374 Süreci gör
+375 Neden Jourdan?
+376 Çok başvuru, az yer.
+377 Bu yüzden yolunuzu, belgelerinizi ve tarihlerinizi bilmek gerçekten fark yaratır.
+378 Cité'de yılda sakin
+379 Yaklaşık 7.000–7.200 konaklama · 150 uyruk · Kaynak: ciup.fr, 10 Kas 2026'da kontrol edildi
+380 2 dakika
+381 Sizin için en iyi ev hangisi?
+382 Bütçeniz, eğitiminiz, uyruğunuz ve tarihleriniz hakkında birkaç soruyu yanıtlayın. A, B ve C planlarınızı önerelim.
+383 Testimizi çöz
+384 Ücretsiz · 2 dakika · planlarınızı görmek için ücretsiz hesap
+385 Üç planınız
+386 A Planı
+387 B Planı
+388 C Planı
+389 En iyi eşleşme, en düşük fiyat
+390 Bütçenize uygun
+391 Tüm tercihleriniz
+392 İki öğrenci, taş bir kemerin altından Cité internationale universitaire de Paris'deki Maison internationale'e doğru yürüyor

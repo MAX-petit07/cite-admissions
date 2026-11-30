@@ -1,0 +1,392 @@
+1 Principal
+2 Casas
+3 Elegibilidad
+4 Cronología
+5 Mis planes
+6 Cerrar sesión
+7 Registrarse / Iniciar sesión
+8 Abrir el menú
+9 Cerrar el menú
+10 Idioma
+11 Elige tu idioma
+12 Puedes cambiarlo cuando quieras desde el menú.
+13 Buscar un idioma
+14 No se encontró ningún idioma.
+15 Cerrar
+16 Continuar
+17 Cargando…
+18 Saltar al contenido
+19 Tu camino hacia la Cité.
+20 Proyecto estudiantil independiente.
+21 Proyecto estudiantil independiente, sin relación con la Cité internationale universitaire de Paris. Comprueba siempre en
+22 Cité internationale universitaire de Paris, sitio oficial
+23 Traducido automáticamente · la versión de referencia es el inglés.
+24 Leer en inglés
+25 Jourdan · Solicitar plaza en la CIUP en lenguaje claro
+26 Quién puede solicitar plaza en la Cité internationale universitaire de Paris, qué casa te conviene y cada paso hasta tu respuesta. Proyecto estudiantil independiente, sin relación con la CIUP.
+27 Fuente: ciup.fr ↗
+28 Reintentar
+29 Jourdan · Casas
+30 Las 48 casas de la Cité internationale universitaire de Paris: habitaciones, precios, nacionalidades. Proyecto estudiantil independiente, sin relación con la CIUP.
+31 Casas
+32 {count} casas en la lista oficial de la CIUP.
+33 No se pudieron cargar las casas.
+34 Abrir la lista oficial ↗
+35 Ninguna casa coincide con estos filtros.
+36 Buscar una casa
+37 Tu nacionalidad
+38 Cualquier nacionalidad
+39 Más filtros
+40 Menos filtros
+41 Restablecer filtros
+42 Número de habitaciones
+43 Precio desde (€)
+44 Mín.
+45 Máx.
+46 Características de la habitación
+47 Otros
+48 Tiene su propio proceso de solicitud
+49 Tiene fecha límite de solicitud
+50 Mostrar {count} casa
+51 Mostrar {count} casas
+52 {count} casa
+53 {count} casas
+54 {count} más sin información
+55 {count} más sin información
+56 Información no disponible
+57 Esta casa no publica la información de tus filtros, así que no podemos saber si coincide.
+58 Estas casas no publican la información de tus filtros, así que no podemos saber si coinciden.
+59 Casa nacional · {country}
+60 Casa de escuela
+61 Fundación
+62 Casa
+63 Casa de vacaciones
+64 Casa de servicios
+65 Programa virtual
+66 Ver detalles
+67 Página oficial
+68 {count} habitación
+69 {count} habitaciones
+70 {count} nacionalidad
+71 {count} nacionalidades
+72 Solicitar antes del {date}
+73 Desde {price}
+74 Desde {price}/mes
+75 Desde {price}/noche
+76 Desde {price}/semana
+77 Desde {price}/día
+78 Desde {price}/año
+79 {range} m²
+80 Estudio
+81 Estudio doble
+82 Habitación individual
+83 Habitación doble
+84 Habitación
+85 Apartamento
+86 Baño privado
+87 Cocina
+88 Wifi
+89 Nevera
+90 Escritorio
+91 Balcón
+92 Accesible
+93 No publicado.
+94 Ver la página oficial
+95 Ver cronología
+96 De un vistazo
+97 Habitaciones
+98 Nacionalidades
+99 Fecha límite de solicitud
+100 Proceso de solicitud propio
+101 Descrito en la página de la casa
+102 Correo de contacto
+103 Habitaciones y precios
+104 Algunos precios no están publicados.
+105 Texto original de ciup.fr
+106 Consultado el {date}
+107 Jourdan · Cronología
+108 Los seis pasos para solicitar alojamiento en la Cité internationale universitaire de Paris. Proyecto estudiantil independiente, sin relación con la CIUP.
+109 Seis pasos hasta tu habitación
+110 Los mismos para todos los solicitantes.
+111 ¿Quieres un plan para tu propia situación?
+112 Ir a mis planes
+113 Comprobar la elegibilidad
+114 Nivel de máster o superior
+115 Elige tu vía
+116 Escuela, nacional o central
+117 Preparar los documentos
+118 Copia del documento de identidad y foto
+119 Solicitar en línea
+120 Formulario oficial de la CIUP
+121 Revisión por los comités
+122 Se reúnen varias veces al año
+123 Recibe tu respuesta
+124 Por correo electrónico
+125 Jourdan · Elegibilidad
+126 Quién puede solicitar alojamiento en la Cité internationale universitaire de Paris. Proyecto estudiantil independiente, sin relación con la CIUP.
+127 ¿Quién puede solicitar?
+128 Pueden solicitar cuatro tipos de personas.
+129 Los cuatro perfiles
+130 Estudiantes y deportistas de alto nivel
+131 En un máster o doctorado (Bac+4 o equivalente) en Francia.
+132 Estudiantes de arte: tras 3 años de estudios superiores.
+133 Investigadores
+134 Un doctorado y un proyecto posdoctoral, o profesor-investigador.
+135 Vinculado a una institución de Île-de-France.
+136 Artistas
+137 Estudios terminados, con un proyecto artístico en Île-de-France.
+138 Los profesionales de la cultura también pueden solicitar.
+139 Huéspedes de paso
+140 Excepcionalmente, con un vínculo académico o cultural con una casa.
+141 Estancia máxima: 1 mes.
+142 ¿Qué casa está vinculada a tu nacionalidad?
+143 Empieza a escribir tu nacionalidad
+144 No se pudieron cargar los datos de las casas.
+145 Tu casa nacional
+146 Tus casas nacionales
+147 Ver la casa
+148 Las casas mezclan nacionalidades a propósito: puedes ser destinado a otra casa.
+149 No hay casa nacional para esta nacionalidad. Solicita a través del servicio central de admisiones.
+150 Abrir el formulario de solicitud ↗
+151 Tres formas de solicitar
+152 Casa de escuela
+153 Solicita a través de la casa de tu escuela.
+154 Casa nacional
+155 Solicita a través de la casa de tu país.
+156 Admisiones centrales
+157 Formulario en línea, para todos los demás.
+158 Ver mis planes
+159 Jourdan · Tus planes
+160 Casas sugeridas según tus respuestas del cuestionario. Solo orientativo: la CIUP decide la admisión.
+161 Tus planes
+162 Según tus respuestas
+163 Repetir el cuestionario
+164 Ver todas las casas
+165 Plan {letter}
+166 La mejor opción, el precio más bajo
+167 Dentro de tu presupuesto
+168 Todas tus preferencias
+169 Por qué esta casa
+170 Baño privado
+171 Cocina
+172 Tu casa nacional
+173 Dentro de tu presupuesto
+174 Otra opción
+175 No se menciona baño privado
+176 No se menciona cocina
+177 No es tu casa nacional
+178 Por encima de tu presupuesto
+179 Ver cronología
+180 Ninguna casa de nuestros datos encaja con este plan.
+181 Solicitud central de la CIUP
+182 Inicia sesión para ver tus planes
+183 Crear una cuenta
+184 Iniciar sesión
+185 Haz primero el cuestionario
+186 Haz el cuestionario para obtener tus casas recomendadas.
+187 Hacer el cuestionario
+188 No pudimos cargar tus planes. Comprueba tu conexión y recarga.
+189 No pudimos guardar tus respuestas en tu cuenta. Comprueba tu conexión y recarga.
+190 Tu casa nacional: {house}, tu punto de contacto.
+191 Inicia sesión para ver esta cronología
+192 No conocemos esta casa.
+193 No se pudieron cargar los datos de la casa.
+194 Volver a mis planes
+195 Requisitos
+196 Nivel de máster o superior en Francia
+197 Documentos
+198 Copia del documento de identidad y foto
+199 Solicitar
+200 Formulario en línea y envío
+201 Revisión
+202 Los comités se reúnen varias veces al año
+203 Respuesta
+204 Enviada por correo electrónico
+205 Solicitar antes del {date}
+206 15 días antes de la llegada
+207 No publicado para esta casa.
+208 Matriculado en un máster o doctorado (Bac+4 o equivalente).
+209 En un centro de enseñanza superior francés, preferiblemente en Île-de-France.
+210 Investigadores, artistas y huéspedes tienen otras condiciones.
+211 Esta casa tiene condiciones adicionales: consulta el texto original más abajo.
+212 Ver los cuatro perfiles
+213 Una copia de tu pasaporte o documento de identidad.
+214 Una foto de carné.
+215 La página de la CIUP no lista ningún otro documento.
+216 Abrir mi lista de comprobación
+217 Solo en línea: rellena el formulario de tu perfil.
+218 Crea un nombre de usuario y una contraseña y pulsa enviar.
+219 Deberías recibir un correo de acuse de recibo. Si no, vuelve a enviarlo.
+220 Es una casa nacional: tu punto de contacto, si eres de ese país.
+221 Es una casa de escuela: para estudiantes de esa escuela.
+222 Su vía no está verificada: pregunta a la casa o a la CIUP.
+223 Contacto:
+224 Abrir el formulario oficial
+225 Los comités se reúnen varias veces al año.
+226 No se publica ningún plazo de tramitación.
+227 Sin fecha límite: los residentes se aceptan durante todo el año.
+228 Para septiembre, la página francesa dice solicitar desde abril y la inglesa dice completarlo en abril. Consúltalo con la CIUP.
+229 Recibes el resultado por correo electrónico, sea cual sea la decisión.
+230 Sin oferta 15 días antes de tu fecha de llegada deseada, la solicitud no ha sido aceptada.
+231 Volver a la cronología
+232 Paso anterior
+233 Paso siguiente
+234 Paso {n} de {total}
+235 Fuente: ciup.fr ↗
+236 Empezar mi solicitud
+237 Jourdan · Documentos
+238 Tu lista de documentos para una solicitud a una casa de la CIUP.
+239 Tus documentos
+240 {done} de {total} listos
+241 Identidad
+242 Copia de tu pasaporte o documento de identidad
+243 Foto de carné
+244 Cómo enviarlos
+245 Las solicitudes son solo en línea. Rellena el formulario oficial de tu perfil.
+246 Esta casa puede pedir más documentos.
+247 Abrir el formulario oficial
+248 Guardado solo en este dispositivo. No pudimos conectar con tu cuenta.
+249 Jourdan · Cronología de la casa
+250 Tus pasos para solicitar plaza en esta casa de la Cité internationale universitaire de Paris.
+251 Jourdan · Registro o inicio de sesión
+252 Crea tu cuenta gratuita de Jourdan o inicia sesión.
+253 Jourdan · Cuestionario
+254 Responde unas preguntas para obtener tus tres planes de casas.
+255 ¿Cuál es tu presupuesto mensual para el alojamiento?
+256 Menos de 500 €
+257 De 500 € a 700 €
+258 700 € o más
+259 Aún no lo sé
+260 ¿Quién paga tus estudios y tu alojamiento?
+261 Una beca
+262 Una mezcla
+263 ¿Qué estudiarás en París?
+264 Máster
+265 Doctorado / PhD
+266 Otro
+267 ¿Cuál es tu nacionalidad?
+268 Busca tu país
+269 ¿Cuándo quieres llegar?
+270 Mes
+271 Año
+272 Para una llegada en septiembre, la CIUP indica solicitar en abril.
+273 ¿Qué es lo más importante para ti?
+274 Elige todas las que quieras.
+275 Precio más bajo
+276 Baño privado
+277 Cocina compartida
+278 Lugar tranquilo para estudiar
+279 Ambiente animado
+280 Gente de mi país
+281 Haz el cuestionario para obtener tus casas recomendadas.
+282 ← Atrás
+283 Siguiente →
+284 Tus resultados son orientativos, no una decisión de admisión: decide la CIUP.
+285 ← Cambiar mis respuestas
+286 ↺ Empezar el cuestionario de nuevo
+287 Iniciar sesión
+288 Tus respuestas están listas. Tus planes A, B y C solo se muestran si has iniciado sesión. Es gratis y tus respuestas se conservan mientras te registras o inicias sesión.
+289 Yo
+290 Soy independiente
+291 Mi familia
+292 Soy dependiente
+293 Estudios de arte
+294 3 años o más completados
+295 Becas:
+296 Ver la página oficial de becas de la CIUP ↗
+297 La CIUP acoge sobre todo a estudiantes de máster y doctorado (Bac+4 o equivalente), además de investigadores, artistas y huéspedes de paso. Puedes seguir y ver ideas de alojamiento.
+298 Ver las condiciones exactas en ciup.fr ↗
+299 Crea una cuenta o inicia sesión para ver tus resultados
+300 Unos 2 minutos
+301 Progreso del cuestionario
+302 Elige un mes
+303 p. ej. Alemania
+304 Cerrar el cuestionario
+305 Pregunta {n} de {total}
+306 Ver mi resultado →
+307 Elige una respuesta para continuar.
+308 Elige tu país para continuar.
+309 Elige un mes y un año para continuar.
+310 No se encontró ningún país.
+311 {count} país
+312 {count} países
+313 Otro / apátrida
+314 Tu cuenta
+315 Regístrate para conservar tus respuestas, tus planes y tu cronología.
+316 Cargando tu cuenta…
+317 Se conservan tus respuestas del cuestionario. Crea una cuenta o inicia sesión para ver tus resultados.
+318 Iniciar sesión
+319 Crear cuenta
+320 Bienvenido de nuevo
+321 Correo electrónico
+322 Contraseña
+323 Mostrar
+324 Nombre visible
+325 El nombre con el que te saludamos. De 2 a 40 caracteres.
+326 Al menos 8 caracteres.
+327 Crea tu cuenta
+328 Cuenta
+329 Cerrar sesión
+330 ¿Eres nuevo?
+331 ¿Ya tienes una cuenta?
+332 Hola,
+333 No pudimos cargar tu perfil.
+334 Introduce un nombre visible.
+335 Tu nombre visible necesita al menos 2 caracteres.
+336 Tu nombre visible puede tener 40 caracteres como máximo.
+337 Ese nombre no está permitido porque podría confundirse con el equipo de Jourdan o la CIUP. Elige otro.
+338 Introduce tu correo electrónico.
+339 Este correo no parece correcto. Ejemplo: nombre@ejemplo.com
+340 Elige una contraseña.
+341 Tu contraseña necesita al menos 8 caracteres.
+342 Introduce tu contraseña.
+343 Creando la cuenta…
+344 Iniciando sesión…
+345 Cerrando sesión…
+346 ¡Casi listo! Revisa tu bandeja de entrada: hay un enlace de confirmación. Luego inicia sesión.
+347 Tu cuenta se ha creado. ¡Bienvenido!
+348 No pudimos cerrar tu sesión. Inténtalo de nuevo.
+349 Desconocido
+350 ahí
+351 Ocultar
+352 No pudimos conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.
+353 Esto tarda más de lo esperado. Comprueba tu conexión e inténtalo de nuevo.
+354 El correo y la contraseña no coinciden. Compruébalos e inténtalo de nuevo.
+355 Tu correo aún no está confirmado. Revisa tu bandeja de entrada para ver el enlace de confirmación.
+356 Este correo ya tiene una cuenta. Prueba a iniciar sesión.
+357 Esa contraseña es demasiado débil. Usa al menos 8 caracteres, con letras y números.
+358 Ese correo no se acepta. Compruébalo.
+359 Demasiados intentos. Espera unos minutos e inténtalo de nuevo.
+360 Los registros están cerrados por ahora.
+361 Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.
+362 Algo salió mal. Inténtalo de nuevo.
+363 Estudiante
+364 Equipo Jourdan
+365 Tienes una cuenta de estudiante.
+366 Eres miembro del equipo de Jourdan.
+367 El sistema de cuentas aún no está configurado.
+368 Se encontró una clave secreta en la configuración y se ignoró por tu seguridad.
+369 No pudimos cargar el servicio de inicio de sesión. Comprueba tu conexión a internet y recarga la página.
+370 Solicitar plaza en la CIUP
+371 en lenguaje claro
+372 Quién puede solicitar, qué casa te conviene y cada paso hasta tu respuesta.
+373 Encontrar mi casa
+374 Ver la cronología
+375 ¿Por qué Jourdan?
+376 Muchos solicitantes, menos plazas.
+377 Por eso conocer tu vía, tus documentos y tus fechas marca una diferencia real.
+378 residentes al año en la Cité
+379 Unos 7.000–7.200 alojamientos · 150 nacionalidades · Fuente: ciup.fr, consultado el 10 nov. 2026
+380 2 minutos
+381 ¿Qué casa es la mejor para ti?
+382 Responde unas preguntas sobre tu presupuesto, estudios, nacionalidad y fechas. Te sugeriremos tus planes A, B y C.
+383 Hacer nuestro cuestionario
+384 Gratis · 2 minutos · cuenta gratuita para ver tus planes
+385 Tus tres planes
+386 Plan A
+387 Plan B
+388 Plan C
+389 La mejor opción, el precio más bajo
+390 Dentro de tu presupuesto
+391 Todas tus preferencias
+392 Dos estudiantes caminando bajo un arco de piedra hacia la Maison internationale de la Cité internationale universitaire de Paris

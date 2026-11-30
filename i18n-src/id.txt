@@ -1,0 +1,392 @@
+1 Utama
+2 Rumah
+3 Kelayakan
+4 Alur
+5 Rencana saya
+6 Keluar
+7 Daftar / Masuk
+8 Buka menu
+9 Tutup menu
+10 Bahasa
+11 Pilih bahasa Anda
+12 Anda dapat mengubahnya kapan saja dari menu.
+13 Cari bahasa
+14 Bahasa tidak ditemukan.
+15 Tutup
+16 Lanjutkan
+17 Memuat…
+18 Lompat ke konten
+19 Jalan Anda menuju Cité.
+20 Proyek mahasiswa independen.
+21 Proyek mahasiswa independen, tidak berafiliasi dengan Cité internationale universitaire de Paris. Selalu periksa di
+22 Cité internationale universitaire de Paris, situs resmi
+23 Diterjemahkan otomatis · versi acuan adalah bahasa Inggris.
+24 Baca dalam bahasa Inggris
+25 Jourdan · Mendaftar ke CIUP dengan bahasa yang jelas
+26 Siapa yang bisa mendaftar ke Cité internationale universitaire de Paris, rumah mana yang cocok untuk Anda, dan setiap langkah hingga jawaban Anda. Proyek mahasiswa independen, tidak berafiliasi dengan CIUP.
+27 Sumber: ciup.fr ↗
+28 Coba lagi
+29 Jourdan · Rumah
+30 48 rumah Cité internationale universitaire de Paris: kamar, harga, kewarganegaraan. Proyek mahasiswa independen, tidak berafiliasi dengan CIUP.
+31 Rumah
+32 {count} rumah dalam daftar resmi CIUP.
+33 Rumah tidak dapat dimuat.
+34 Buka daftar resmi ↗
+35 Tidak ada rumah yang cocok dengan filter ini.
+36 Cari rumah
+37 Kewarganegaraan Anda
+38 Kewarganegaraan apa pun
+39 Filter lainnya
+40 Filter lebih sedikit
+41 Atur ulang filter
+42 Jumlah kamar
+43 Harga mulai dari (€)
+44 Min
+45 Maks
+46 Fasilitas kamar
+47 Lainnya
+48 Memiliki proses pendaftaran sendiri
+49 Memiliki batas waktu pendaftaran
+50 Tampilkan {count} rumah
+51 Tampilkan {count} rumah
+52 {count} rumah
+53 {count} rumah
+54 {count} lagi tanpa informasi
+55 {count} lagi tanpa informasi
+56 Informasi tidak tersedia
+57 Rumah ini tidak menerbitkan informasi untuk filter Anda, jadi kami tidak tahu apakah cocok.
+58 Rumah-rumah ini tidak menerbitkan informasi untuk filter Anda, jadi kami tidak tahu apakah cocok.
+59 Rumah nasional · {country}
+60 Rumah sekolah
+61 Yayasan
+62 Rumah
+63 Rumah liburan
+64 Rumah layanan
+65 Program virtual
+66 Lihat detail
+67 Halaman resmi
+68 {count} kamar
+69 {count} kamar
+70 {count} kewarganegaraan
+71 {count} kewarganegaraan
+72 Daftar sebelum {date}
+73 Mulai dari {price}
+74 Mulai dari {price}/bulan
+75 Mulai dari {price}/malam
+76 Mulai dari {price}/minggu
+77 Mulai dari {price}/hari
+78 Mulai dari {price}/tahun
+79 {range} m²
+80 Studio
+81 Studio ganda
+82 Kamar single
+83 Kamar double
+84 Kamar
+85 Apartemen
+86 Kamar mandi pribadi
+87 Dapur
+88 Wifi
+89 Kulkas
+90 Meja kerja
+91 Balkon
+92 Aksesibel
+93 Belum diterbitkan.
+94 Lihat halaman resmi
+95 Lihat alur
+96 Sekilas
+97 Kamar
+98 Kewarganegaraan
+99 Batas waktu pendaftaran
+100 Proses pendaftaran sendiri
+101 Dijelaskan di halaman rumah
+102 Email kontak
+103 Kamar dan harga
+104 Beberapa harga belum diterbitkan.
+105 Teks asli dari ciup.fr
+106 Diperiksa pada {date}
+107 Jourdan · Alur
+108 Enam langkah untuk mengajukan tempat tinggal di Cité internationale universitaire de Paris. Proyek mahasiswa independen, tidak berafiliasi dengan CIUP.
+109 Enam langkah menuju kamar Anda
+110 Sama untuk setiap pendaftar.
+111 Ingin rencana untuk situasi Anda sendiri?
+112 Ke rencana saya
+113 Periksa kelayakan
+114 Tingkat magister atau lebih tinggi
+115 Pilih jalur Anda
+116 Sekolah, nasional, atau pusat
+117 Siapkan dokumen
+118 Salinan identitas dan foto
+119 Daftar secara online
+120 Formulir resmi CIUP
+121 Komite meninjau
+122 Mereka bertemu beberapa kali setahun
+123 Terima jawaban Anda
+124 Lewat email
+125 Jourdan · Kelayakan
+126 Siapa yang bisa mengajukan tempat tinggal di Cité internationale universitaire de Paris. Proyek mahasiswa independen, tidak berafiliasi dengan CIUP.
+127 Siapa yang bisa mendaftar?
+128 Empat jenis orang dapat mendaftar.
+129 Empat profil
+130 Mahasiswa dan atlet tingkat atas
+131 Dalam program magister atau doktor (Bac+4 atau setara) di Prancis.
+132 Mahasiswa seni: setelah 3 tahun pendidikan tinggi.
+133 Peneliti
+134 Bergelar doktor dengan proyek pascadoktoral, atau dosen-peneliti.
+135 Terkait dengan lembaga di Île-de-France.
+136 Seniman
+137 Studi selesai, dengan proyek seni khusus di Île-de-France.
+138 Pekerja budaya juga dapat mendaftar.
+139 Tamu singgah
+140 Secara khusus, dengan hubungan akademik atau budaya dengan sebuah rumah.
+141 Masa tinggal maksimum: 1 bulan.
+142 Rumah mana yang terkait dengan kewarganegaraan Anda?
+143 Mulai ketik kewarganegaraan Anda
+144 Data rumah tidak dapat dimuat.
+145 Rumah nasional Anda
+146 Rumah-rumah nasional Anda
+147 Lihat rumah
+148 Rumah sengaja mencampur kewarganegaraan: Anda bisa ditempatkan di rumah lain.
+149 Tidak ada rumah nasional untuk kewarganegaraan ini. Daftar lewat layanan penerimaan pusat.
+150 Buka formulir pendaftaran ↗
+151 Tiga cara mendaftar
+152 Rumah sekolah
+153 Daftar lewat rumah sekolah Anda.
+154 Rumah nasional
+155 Daftar lewat rumah negara Anda.
+156 Penerimaan pusat
+157 Formulir online, untuk semua yang lain.
+158 Lihat rencana saya
+159 Jourdan · Rencana Anda
+160 Rumah yang disarankan dari jawaban kuis Anda. Hanya panduan: CIUP yang memutuskan penerimaan.
+161 Rencana Anda
+162 Berdasarkan jawaban Anda
+163 Ulangi kuis
+164 Lihat semua rumah
+165 Rencana {letter}
+166 Paling cocok, harga terendah
+167 Sesuai anggaran Anda
+168 Semua preferensi Anda
+169 Mengapa rumah ini
+170 Kamar mandi pribadi
+171 Dapur
+172 Rumah nasional Anda
+173 Sesuai anggaran Anda
+174 Pilihan lain
+175 Kamar mandi pribadi tidak disebutkan
+176 Dapur tidak disebutkan
+177 Bukan rumah nasional Anda
+178 Di atas anggaran Anda
+179 Lihat alur
+180 Tidak ada rumah di data kami yang cocok untuk rencana ini.
+181 Pendaftaran pusat CIUP
+182 Masuk untuk melihat rencana Anda
+183 Buat akun
+184 Masuk
+185 Ikuti kuis dulu
+186 Ikuti kuis untuk mendapatkan rumah yang direkomendasikan.
+187 Ikuti kuis
+188 Rencana Anda tidak dapat dimuat. Periksa koneksi lalu muat ulang.
+189 Jawaban Anda tidak dapat disimpan ke akun. Periksa koneksi lalu muat ulang.
+190 Rumah nasional Anda: {house}, titik kontak Anda.
+191 Masuk untuk melihat alur ini
+192 Kami tidak mengenal rumah ini.
+193 Data rumah tidak dapat dimuat.
+194 Kembali ke rencana saya
+195 Persyaratan
+196 Tingkat magister atau lebih tinggi di Prancis
+197 Dokumen
+198 Salinan identitas dan foto
+199 Daftar
+200 Formulir online, lalu kirim
+201 Tinjauan
+202 Komite bertemu beberapa kali setahun
+203 Jawaban
+204 Dikirim lewat email
+205 Daftar sebelum {date}
+206 15 hari sebelum kedatangan
+207 Belum diterbitkan untuk rumah ini.
+208 Terdaftar di program magister atau doktor (Bac+4 atau setara).
+209 Di lembaga pendidikan tinggi Prancis, sebaiknya di Île-de-France.
+210 Peneliti, seniman, dan tamu memiliki ketentuan lain.
+211 Rumah ini memiliki ketentuan tambahan: lihat teks asli di bawah.
+212 Lihat empat profil
+213 Salinan paspor atau kartu identitas Anda.
+214 Satu pas foto.
+215 Halaman CIUP tidak mencantumkan dokumen lain.
+216 Buka daftar periksa saya
+217 Hanya online: isi formulir untuk profil Anda.
+218 Buat nama pengguna dan kata sandi, lalu klik kirim.
+219 Anda seharusnya menerima email tanda terima. Jika tidak, kirim lagi.
+220 Ini rumah nasional: titik kontak Anda jika Anda berasal dari negara itu.
+221 Ini rumah sekolah: untuk mahasiswa sekolah tersebut.
+222 Jalurnya belum diverifikasi: tanyakan ke rumah atau CIUP.
+223 Kontak:
+224 Buka formulir resmi
+225 Komite bertemu beberapa kali setahun.
+226 Waktu pemrosesan tidak diterbitkan.
+227 Tanpa batas waktu: penghuni diterima sepanjang tahun.
+228 Untuk September, halaman Prancis menyebut mendaftar mulai April, halaman Inggris menyebut menyelesaikan di April. Konfirmasikan ke CIUP.
+229 Anda menerima hasilnya lewat email, apa pun keputusannya.
+230 Tanpa penawaran 15 hari sebelum tanggal kedatangan yang Anda inginkan, permohonan tidak diterima.
+231 Kembali ke alur
+232 Langkah sebelumnya
+233 Langkah berikutnya
+234 Langkah {n} dari {total}
+235 Sumber: ciup.fr ↗
+236 Mulai pendaftaran saya
+237 Jourdan · Dokumen
+238 Daftar dokumen Anda untuk mendaftar ke rumah CIUP.
+239 Dokumen Anda
+240 {done} dari {total} siap
+241 Identitas
+242 Salinan paspor atau kartu identitas Anda
+243 Pas foto
+244 Cara mengirim
+245 Pendaftaran hanya online. Isi formulir resmi untuk profil Anda.
+246 Rumah ini mungkin meminta lebih banyak.
+247 Buka formulir resmi
+248 Hanya tersimpan di perangkat ini. Kami tidak dapat menjangkau akun Anda.
+249 Jourdan · Alur rumah
+250 Langkah Anda untuk mendaftar ke rumah ini di Cité internationale universitaire de Paris.
+251 Jourdan · Daftar atau masuk
+252 Buat akun Jourdan gratis Anda atau masuk.
+253 Jourdan · Kuis
+254 Jawab beberapa pertanyaan untuk mendapatkan tiga rencana rumah.
+255 Berapa anggaran bulanan Anda untuk tempat tinggal?
+256 Di bawah 500 €
+257 500 € hingga 700 €
+258 700 € atau lebih
+259 Belum yakin
+260 Siapa yang membayar studi dan tempat tinggal Anda?
+261 Beasiswa
+262 Campuran
+263 Apa yang akan Anda pelajari di Paris?
+264 Magister
+265 Doktor / PhD
+266 Lainnya
+267 Apa kewarganegaraan Anda?
+268 Cari negara Anda
+269 Kapan Anda ingin tiba?
+270 Bulan
+271 Tahun
+272 Untuk kedatangan September, CIUP menyarankan mendaftar pada April.
+273 Apa yang paling penting bagi Anda?
+274 Pilih sebanyak yang Anda mau.
+275 Harga terendah
+276 Kamar mandi pribadi
+277 Dapur bersama
+278 Tempat tenang untuk belajar
+279 Komunitas yang hidup
+280 Orang dari negara saya
+281 Ikuti kuis untuk mendapatkan rumah yang direkomendasikan.
+282 ← Kembali
+283 Berikutnya →
+284 Hasil Anda adalah panduan, bukan keputusan penerimaan: CIUP yang memutuskan.
+285 ← Ubah jawaban saya
+286 ↺ Mulai kuis lagi
+287 Masuk
+288 Jawaban Anda siap. Rencana A, B, dan C hanya tampil saat Anda masuk. Gratis, dan jawaban Anda tersimpan selama Anda mendaftar atau masuk.
+289 Saya
+290 Saya mandiri
+291 Keluarga saya
+292 Saya tanggungan
+293 Program seni
+294 3+ tahun selesai
+295 Beasiswa:
+296 Lihat halaman beasiswa resmi CIUP ↗
+297 CIUP terutama menampung mahasiswa magister dan doktor (Bac+4 atau setara), serta peneliti, seniman, dan tamu singgah. Anda dapat lanjut dan melihat ide tempat tinggal.
+298 Lihat ketentuan pastinya di ciup.fr ↗
+299 Buat akun atau masuk untuk melihat hasil Anda
+300 Sekitar 2 menit
+301 Kemajuan kuis
+302 Pilih bulan
+303 mis. Jerman
+304 Tutup kuis
+305 Pertanyaan {n} dari {total}
+306 Lihat hasil saya →
+307 Pilih jawaban untuk melanjutkan.
+308 Pilih negara Anda untuk melanjutkan.
+309 Pilih bulan dan tahun untuk melanjutkan.
+310 Negara tidak ditemukan.
+311 {count} negara
+312 {count} negara
+313 Lainnya / tanpa kewarganegaraan
+314 Akun Anda
+315 Daftar untuk menyimpan jawaban, rencana, dan alur Anda.
+316 Memuat akun Anda…
+317 Jawaban kuis Anda tersimpan. Buat akun atau masuk untuk melihat hasil.
+318 Masuk
+319 Buat akun
+320 Selamat datang kembali
+321 Email
+322 Kata sandi
+323 Tampilkan
+324 Nama tampilan
+325 Nama yang kami pakai untuk menyapa Anda. 2 sampai 40 karakter.
+326 Minimal 8 karakter.
+327 Buat akun Anda
+328 Akun
+329 Keluar
+330 Baru di sini?
+331 Sudah punya akun?
+332 Halo,
+333 Profil Anda tidak dapat dimuat.
+334 Silakan masukkan nama tampilan.
+335 Nama tampilan minimal 2 karakter.
+336 Nama tampilan maksimal 40 karakter.
+337 Nama itu tidak diizinkan karena bisa dikira tim Jourdan atau CIUP. Silakan pilih nama lain.
+338 Silakan masukkan alamat email Anda.
+339 Email ini tampaknya tidak benar. Contoh: nama@contoh.com
+340 Silakan pilih kata sandi.
+341 Kata sandi minimal 8 karakter.
+342 Silakan masukkan kata sandi Anda.
+343 Membuat akun…
+344 Sedang masuk…
+345 Sedang keluar…
+346 Hampir selesai! Periksa kotak masuk untuk tautan konfirmasi. Lalu masuk.
+347 Akun Anda telah dibuat. Selamat datang!
+348 Kami tidak dapat mengeluarkan Anda. Silakan coba lagi.
+349 Tidak diketahui
+350 di sana
+351 Sembunyikan
+352 Tidak dapat menjangkau server. Periksa koneksi internet lalu coba lagi.
+353 Ini memakan waktu lebih lama dari perkiraan. Periksa koneksi lalu coba lagi.
+354 Email dan kata sandi tidak cocok. Periksa lalu coba lagi.
+355 Alamat email Anda belum dikonfirmasi. Periksa kotak masuk untuk tautan konfirmasi.
+356 Alamat email ini sudah punya akun. Coba masuk.
+357 Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan huruf dan angka.
+358 Alamat email itu tidak diterima. Silakan periksa.
+359 Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.
+360 Pendaftaran baru sedang ditutup.
+361 Terjadi masalah di pihak kami. Silakan coba lagi sebentar lagi.
+362 Terjadi kesalahan. Silakan coba lagi.
+363 Mahasiswa
+364 Tim Jourdan
+365 Anda memiliki akun mahasiswa.
+366 Anda adalah anggota tim Jourdan.
+367 Sistem akun belum dikonfigurasi.
+368 Kunci rahasia ditemukan dalam konfigurasi dan diabaikan demi keamanan Anda.
+369 Layanan masuk tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.
+370 Mendaftar ke CIUP
+371 dengan bahasa yang jelas
+372 Siapa yang bisa mendaftar, rumah mana yang cocok, dan setiap langkah hingga jawaban.
+373 Temukan rumah saya
+374 Lihat alur
+375 Mengapa Jourdan?
+376 Banyak pendaftar, tempat lebih sedikit.
+377 Karena itu mengetahui jalur, dokumen, dan tanggal Anda membuat perbedaan nyata.
+378 penghuni per tahun di Cité
+379 Sekitar 7.000–7.200 hunian · 150 kewarganegaraan · Sumber: ciup.fr, diperiksa 10 Nov 2026
+380 2 menit
+381 Rumah mana yang terbaik untuk Anda?
+382 Jawab beberapa pertanyaan tentang anggaran, studi, kewarganegaraan, dan tanggal. Kami akan menyarankan Rencana A, B, dan C.
+383 Ikuti kuis kami
+384 Gratis · 2 menit · akun gratis untuk melihat rencana Anda
+385 Tiga rencana Anda
+386 Rencana A
+387 Rencana B
+388 Rencana C
+389 Paling cocok, harga terendah
+390 Sesuai anggaran Anda
+391 Semua preferensi Anda
+392 Dua mahasiswa berjalan melewati lengkungan batu menuju Maison internationale di Cité internationale universitaire de Paris

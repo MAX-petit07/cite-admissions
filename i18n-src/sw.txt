@@ -1,0 +1,392 @@
+1 Kuu
+2 Nyumba
+3 Sifa za kustahili
+4 Hatua
+5 Mipango yangu
+6 Toka
+7 Jisajili / Ingia
+8 Fungua menyu
+9 Funga menyu
+10 Lugha
+11 Chagua lugha yako
+12 Unaweza kuibadilisha wakati wowote kupitia menyu.
+13 Tafuta lugha
+14 Hakuna lugha iliyopatikana.
+15 Funga
+16 Endelea
+17 Inapakia…
+18 Ruka hadi yaliyomo
+19 Njia yako ya kuingia Cité.
+20 Mradi huru wa wanafunzi.
+21 Mradi huru wa wanafunzi, hauhusiani na Cité internationale universitaire de Paris. Daima angalia kwenye
+22 Cité internationale universitaire de Paris, tovuti rasmi
+23 Imetafsiriwa kiotomatiki · toleo la rejea ni Kiingereza.
+24 Soma kwa Kiingereza
+25 Jourdan · Kuomba CIUP kwa lugha rahisi
+26 Nani anaweza kuomba Cité internationale universitaire de Paris, nyumba ipi inakufaa na kila hatua hadi upate jibu. Mradi huru wa wanafunzi, hauhusiani na CIUP.
+27 Chanzo: ciup.fr ↗
+28 Jaribu tena
+29 Jourdan · Nyumba
+30 Nyumba 48 za Cité internationale universitaire de Paris: vyumba, bei, uraia. Mradi huru wa wanafunzi, hauhusiani na CIUP.
+31 Nyumba
+32 Nyumba {count} kwenye orodha rasmi ya CIUP.
+33 Nyumba hazikuweza kupakiwa.
+34 Fungua orodha rasmi ↗
+35 Hakuna nyumba inayolingana na vichujio hivi.
+36 Tafuta nyumba
+37 Uraia wako
+38 Uraia wowote
+39 Vichujio zaidi
+40 Vichujio vichache
+41 Weka upya vichujio
+42 Idadi ya vyumba
+43 Bei kuanzia (€)
+44 Chini
+45 Juu
+46 Vifaa vya chumba
+47 Nyingine
+48 Ina utaratibu wake wa kuomba
+49 Ina tarehe ya mwisho ya kuomba
+50 Onyesha nyumba {count}
+51 Onyesha nyumba {count}
+52 Nyumba {count}
+53 Nyumba {count}
+54 Nyingine {count} hazina taarifa
+55 Nyingine {count} hazina taarifa
+56 Taarifa hazipatikani
+57 Nyumba hii haichapishi taarifa za vichujio vyako, kwa hivyo hatujui kama inalingana.
+58 Nyumba hizi hazichapishi taarifa za vichujio vyako, kwa hivyo hatujui kama zinalingana.
+59 Nyumba ya taifa · {country}
+60 Nyumba ya shule
+61 Wakfu
+62 Nyumba
+63 Nyumba ya likizo
+64 Nyumba ya huduma
+65 Programu ya mtandaoni
+66 Tazama maelezo
+67 Ukurasa rasmi
+68 Vyumba {count}
+69 Vyumba {count}
+70 Uraia {count}
+71 Uraia {count}
+72 Omba kabla ya {date}
+73 Kuanzia {price}
+74 Kuanzia {price}/mwezi
+75 Kuanzia {price}/usiku
+76 Kuanzia {price}/wiki
+77 Kuanzia {price}/siku
+78 Kuanzia {price}/mwaka
+79 m² {range}
+80 Studio
+81 Studio mbili
+82 Chumba cha mtu mmoja
+83 Chumba cha watu wawili
+84 Chumba
+85 Ghorofa
+86 Bafu la kibinafsi
+87 Jiko
+88 Wifi
+89 Friji
+90 Dawati
+91 Roshani
+92 Linafikika
+93 Haijachapishwa.
+94 Tazama ukurasa rasmi
+95 Tazama hatua
+96 Kwa mtazamo
+97 Vyumba
+98 Uraia
+99 Tarehe ya mwisho ya kuomba
+100 Utaratibu wake wa kuomba
+101 Imeelezwa kwenye ukurasa wa nyumba
+102 Barua pepe ya mawasiliano
+103 Vyumba na bei
+104 Baadhi ya bei hazijachapishwa.
+105 Maandishi asilia kutoka ciup.fr
+106 Imekaguliwa {date}
+107 Jourdan · Hatua
+108 Hatua sita za kuomba makazi katika Cité internationale universitaire de Paris. Mradi huru wa wanafunzi, hauhusiani na CIUP.
+109 Hatua sita hadi chumba chako
+110 Ni sawa kwa kila mwombaji.
+111 Unataka mpango wa hali yako mwenyewe?
+112 Nenda kwenye mipango yangu
+113 Angalia sifa za kustahili
+114 Kiwango cha uzamili au zaidi
+115 Chagua njia yako
+116 Shule, taifa au kituo kikuu
+117 Andaa nyaraka
+118 Nakala ya kitambulisho na picha
+119 Omba mtandaoni
+120 Fomu rasmi ya CIUP
+121 Kamati zinapitia
+122 Hukutana mara kadhaa kwa mwaka
+123 Pata jibu lako
+124 Kwa barua pepe
+125 Jourdan · Sifa za kustahili
+126 Nani anaweza kuomba makazi katika Cité internationale universitaire de Paris. Mradi huru wa wanafunzi, hauhusiani na CIUP.
+127 Nani anaweza kuomba?
+128 Aina nne za watu wanaweza kuomba.
+129 Wasifu manne
+130 Wanafunzi na wanamichezo wa kiwango cha juu
+131 Katika uzamili au uzamivu (Bac+4 au sawa) nchini Ufaransa.
+132 Wanafunzi wa sanaa: baada ya miaka 3 ya elimu ya juu.
+133 Watafiti
+134 Shahada ya uzamivu na mradi wa baada ya uzamivu, au mwalimu-mtafiti.
+135 Wanaohusishwa na taasisi ya Île-de-France.
+136 Wasanii
+137 Masomo yamekamilika, wana mradi mahususi wa sanaa Île-de-France.
+138 Wataalamu wa utamaduni pia wanaweza kuomba.
+139 Wageni wa muda mfupi
+140 Kwa hali ya kipekee, wenye uhusiano wa kitaaluma au kitamaduni na nyumba.
+141 Muda wa juu wa kukaa: mwezi 1.
+142 Ni nyumba ipi inayohusiana na uraia wako?
+143 Anza kuandika uraia wako
+144 Data ya nyumba haikuweza kupakiwa.
+145 Nyumba yako ya taifa
+146 Nyumba zako za taifa
+147 Tazama nyumba
+148 Nyumba huchanganya uraia kwa makusudi: unaweza kuwekwa katika nyumba nyingine.
+149 Hakuna nyumba ya taifa kwa uraia huu. Omba kupitia huduma kuu ya udahili.
+150 Fungua fomu ya maombi ↗
+151 Njia tatu za kuomba
+152 Nyumba ya shule
+153 Omba kupitia nyumba ya shule yako.
+154 Nyumba ya taifa
+155 Omba kupitia nyumba ya nchi yako.
+156 Udahili mkuu
+157 Fomu ya mtandaoni, kwa wengine wote.
+158 Tazama mipango yangu
+159 Jourdan · Mipango yako
+160 Nyumba zilizopendekezwa kwa majibu yako ya jaribio. Mwongozo tu: CIUP ndiyo huamua udahili.
+161 Mipango yako
+162 Kulingana na majibu yako
+163 Rudia jaribio
+164 Tazama nyumba zote
+165 Mpango {letter}
+166 Inayolingana zaidi, bei ya chini kabisa
+167 Ndani ya bajeti yako
+168 Mapendeleo yako yote
+169 Kwa nini nyumba hii
+170 Bafu la kibinafsi
+171 Jiko
+172 Nyumba yako ya taifa
+173 Ndani ya bajeti yako
+174 Chaguo jingine
+175 Bafu la kibinafsi halijatajwa
+176 Jiko halijatajwa
+177 Si nyumba yako ya taifa
+178 Juu ya bajeti yako
+179 Tazama hatua
+180 Hakuna nyumba kwenye data yetu inayofaa mpango huu.
+181 Maombi makuu ya CIUP
+182 Ingia ili uone mipango yako
+183 Fungua akaunti
+184 Ingia
+185 Fanya jaribio kwanza
+186 Fanya jaribio ili upate nyumba zinazopendekezwa.
+187 Fanya jaribio
+188 Mipango yako haikuweza kupakiwa. Angalia muunganisho kisha pakia upya.
+189 Majibu yako hayakuweza kuhifadhiwa kwenye akaunti. Angalia muunganisho kisha pakia upya.
+190 Nyumba yako ya taifa: {house}, kituo chako cha mawasiliano.
+191 Ingia ili uone hatua hizi
+192 Hatuijui nyumba hii.
+193 Data ya nyumba haikuweza kupakiwa.
+194 Rudi kwenye mipango yangu
+195 Masharti
+196 Kiwango cha uzamili au zaidi nchini Ufaransa
+197 Nyaraka
+198 Nakala ya kitambulisho na picha
+199 Omba
+200 Fomu ya mtandaoni, kisha tuma
+201 Mapitio
+202 Kamati hukutana mara kadhaa kwa mwaka
+203 Jibu
+204 Hutumwa kwa barua pepe
+205 Omba kabla ya {date}
+206 Siku 15 kabla ya kuwasili
+207 Haijachapishwa kwa nyumba hii.
+208 Umesajiliwa katika uzamili au uzamivu (Bac+4 au sawa).
+209 Katika taasisi ya elimu ya juu ya Ufaransa, ikiwezekana Île-de-France.
+210 Watafiti, wasanii na wageni wana masharti mengine.
+211 Nyumba hii ina masharti ya ziada: tazama maandishi asilia hapa chini.
+212 Tazama wasifu manne
+213 Nakala ya pasipoti au kitambulisho chako.
+214 Picha moja ya pasipoti.
+215 Ukurasa wa CIUP hautaji nyaraka nyingine.
+216 Fungua orodha yangu ya ukaguzi
+217 Mtandaoni tu: jaza fomu ya wasifu wako.
+218 Tengeneza jina la mtumiaji na nenosiri, kisha bonyeza tuma.
+219 Unapaswa kupata barua pepe ya kuthibitisha kupokelewa. Usipopata, tuma tena.
+220 Hii ni nyumba ya taifa: kituo chako cha mawasiliano ukitoka nchi hiyo.
+221 Hii ni nyumba ya shule: kwa wanafunzi wa shule hiyo.
+222 Njia yake haijathibitishwa: uliza nyumba au CIUP.
+223 Mawasiliano:
+224 Fungua fomu rasmi
+225 Kamati hukutana mara kadhaa kwa mwaka.
+226 Muda wa kushughulikia haujachapishwa.
+227 Hakuna tarehe ya mwisho: wakazi hupokelewa mwaka mzima.
+228 Kwa Septemba, ukurasa wa Kifaransa unasema omba kuanzia Aprili, wa Kiingereza unasema kamilisha Aprili. Thibitisha na CIUP.
+229 Unapata matokeo kwa barua pepe, vyovyote itakavyokuwa uamuzi.
+230 Bila ofa siku 15 kabla ya tarehe unayotaka kuwasili, ombi halikukubaliwa.
+231 Rudi kwenye hatua
+232 Hatua iliyotangulia
+233 Hatua inayofuata
+234 Hatua {n} kati ya {total}
+235 Chanzo: ciup.fr ↗
+236 Anza ombi langu
+237 Jourdan · Nyaraka
+238 Orodha yako ya nyaraka kwa ombi la nyumba ya CIUP.
+239 Nyaraka zako
+240 {done} kati ya {total} tayari
+241 Utambulisho
+242 Nakala ya pasipoti au kitambulisho chako
+243 Picha ya pasipoti
+244 Jinsi ya kuwasilisha
+245 Maombi ni mtandaoni tu. Jaza fomu rasmi ya wasifu wako.
+246 Nyumba hii inaweza kuomba zaidi.
+247 Fungua fomu rasmi
+248 Imehifadhiwa kwenye kifaa hiki tu. Hatukuweza kufikia akaunti yako.
+249 Jourdan · Hatua za nyumba
+250 Hatua zako za kuomba nyumba hii ya Cité internationale universitaire de Paris.
+251 Jourdan · Jisajili au ingia
+252 Fungua akaunti yako ya Jourdan bila malipo au ingia.
+253 Jourdan · Jaribio
+254 Jibu maswali machache upate mipango yako mitatu ya nyumba.
+255 Bajeti yako ya kila mwezi ya makazi ni ipi?
+256 Chini ya 500 €
+257 500 € hadi 700 €
+258 700 € au zaidi
+259 Sina uhakika bado
+260 Nani analipia masomo na makazi yako?
+261 Udhamini
+262 Mchanganyiko
+263 Utasoma nini Paris?
+264 Uzamili
+265 Uzamivu / PhD
+266 Nyingine
+267 Uraia wako ni upi?
+268 Tafuta nchi yako
+269 Unataka kuwasili lini?
+270 Mwezi
+271 Mwaka
+272 Kwa kuwasili Septemba, CIUP inashauri kuomba Aprili.
+273 Nini muhimu zaidi kwako?
+274 Chagua unavyotaka.
+275 Bei ya chini kabisa
+276 Bafu la kibinafsi
+277 Jiko la pamoja
+278 Mahali tulivu pa kusomea
+279 Jamii yenye uhai
+280 Watu kutoka nchi yangu
+281 Fanya jaribio ili upate nyumba zinazopendekezwa.
+282 ← Rudi
+283 Inayofuata →
+284 Matokeo yako ni mwongozo, si uamuzi wa udahili: CIUP huamua.
+285 ← Badilisha majibu yangu
+286 ↺ Anza jaribio upya
+287 Ingia
+288 Majibu yako yako tayari. Mipango A, B na C huonekana ukiwa umeingia tu. Ni bure, na majibu yako huhifadhiwa wakati wa kujisajili au kuingia.
+289 Mimi
+290 Najitegemea
+291 Familia yangu
+292 Nategemewa
+293 Programu ya sanaa
+294 Miaka 3+ imekamilika
+295 Udhamini:
+296 Tazama ukurasa rasmi wa udhamini wa CIUP ↗
+297 CIUP huwapokea zaidi wanafunzi wa uzamili na uzamivu (Bac+4 au sawa), pamoja na watafiti, wasanii na wageni wa muda mfupi. Unaweza kuendelea na kuona mawazo ya makazi.
+298 Tazama masharti kamili kwenye ciup.fr ↗
+299 Fungua akaunti au ingia ili uone matokeo yako
+300 Takriban dakika 2
+301 Maendeleo ya jaribio
+302 Chagua mwezi
+303 mf. Ujerumani
+304 Funga jaribio
+305 Swali {n} kati ya {total}
+306 Tazama matokeo yangu →
+307 Chagua jibu ili kuendelea.
+308 Chagua nchi yako ili kuendelea.
+309 Chagua mwezi na mwaka ili kuendelea.
+310 Hakuna nchi iliyopatikana.
+311 Nchi {count}
+312 Nchi {count}
+313 Nyingine / bila uraia
+314 Akaunti yako
+315 Jisajili ili kuhifadhi majibu, mipango na hatua zako.
+316 Inapakia akaunti yako…
+317 Majibu yako ya jaribio yamehifadhiwa. Fungua akaunti au ingia ili uone matokeo.
+318 Ingia
+319 Fungua akaunti
+320 Karibu tena
+321 Barua pepe
+322 Nenosiri
+323 Onyesha
+324 Jina la kuonyesha
+325 Jina tunalotumia kukusalimu. Herufi 2 hadi 40.
+326 Angalau herufi 8.
+327 Fungua akaunti yako
+328 Akaunti
+329 Toka
+330 Mgeni hapa?
+331 Una akaunti tayari?
+332 Habari,
+333 Wasifu wako haukuweza kupakiwa.
+334 Tafadhali weka jina la kuonyesha.
+335 Jina la kuonyesha linahitaji angalau herufi 2.
+336 Jina la kuonyesha linaweza kuwa na herufi 40 zaidi.
+337 Jina hilo haliruhusiwi kwa sababu linaweza kuchanganywa na timu ya Jourdan au CIUP. Tafadhali chagua jingine.
+338 Tafadhali weka anwani yako ya barua pepe.
+339 Barua pepe hii haionekani sawa. Mfano: jina@mfano.com
+340 Tafadhali chagua nenosiri.
+341 Nenosiri linahitaji angalau herufi 8.
+342 Tafadhali weka nenosiri lako.
+343 Inafungua akaunti…
+344 Inaingia…
+345 Inatoka…
+346 Karibu tumemaliza! Angalia kikasha chako kwa kiungo cha uthibitisho. Kisha ingia.
+347 Akaunti yako imefunguliwa. Karibu!
+348 Hatukuweza kukutoa. Tafadhali jaribu tena.
+349 Haijulikani
+350 huko
+351 Ficha
+352 Hatukuweza kufikia seva. Angalia mtandao wako kisha ujaribu tena.
+353 Inachukua muda mrefu kuliko ilivyotarajiwa. Angalia muunganisho kisha ujaribu tena.
+354 Barua pepe na nenosiri havilingani. Vikague kisha ujaribu tena.
+355 Anwani yako ya barua pepe haijathibitishwa bado. Angalia kikasha kwa kiungo cha uthibitisho.
+356 Anwani hii ya barua pepe ina akaunti tayari. Jaribu kuingia.
+357 Nenosiri ni dhaifu mno. Tumia angalau herufi 8 zenye herufi na namba.
+358 Anwani hiyo ya barua pepe haikubaliwi. Tafadhali ikague.
+359 Majaribio mengi mno. Tafadhali subiri dakika chache kisha ujaribu tena.
+360 Usajili mpya umefungwa kwa sasa.
+361 Kuna tatizo upande wetu. Tafadhali jaribu tena baada ya muda mfupi.
+362 Kuna tatizo. Tafadhali jaribu tena.
+363 Mwanafunzi
+364 Timu ya Jourdan
+365 Una akaunti ya mwanafunzi.
+366 Wewe ni mwanachama wa timu ya Jourdan.
+367 Mfumo wa akaunti haujasanidiwa bado.
+368 Ufunguo wa siri ulipatikana kwenye usanidi na umepuuzwa kwa usalama wako.
+369 Huduma ya kuingia haikuweza kupakiwa. Angalia mtandao kisha upakie ukurasa upya.
+370 Kuomba CIUP
+371 kwa lugha rahisi
+372 Nani anaweza kuomba, nyumba ipi inafaa na kila hatua hadi jibu.
+373 Tafuta nyumba yangu
+374 Tazama hatua
+375 Kwa nini Jourdan?
+376 Waombaji wengi, nafasi chache.
+377 Ndiyo maana kujua njia yako, nyaraka na tarehe zako kunaleta tofauti halisi.
+378 wakazi kwa mwaka katika Cité
+379 Takriban makazi 7,000–7,200 · uraia 150 · Chanzo: ciup.fr, imekaguliwa 10 Nov 2026
+380 Dakika 2
+381 Nyumba ipi ni bora kwako?
+382 Jibu maswali machache kuhusu bajeti, masomo, uraia na tarehe zako. Tutapendekeza Mpango A, B na C.
+383 Fanya jaribio letu
+384 Bure · dakika 2 · akaunti ya bure ili uone mipango yako
+385 Mipango yako mitatu
+386 Mpango A
+387 Mpango B
+388 Mpango C
+389 Inayolingana zaidi, bei ya chini kabisa
+390 Ndani ya bajeti yako
+391 Mapendeleo yako yote
+392 Wanafunzi wawili wanatembea chini ya tao la mawe kuelekea Maison internationale katika Cité internationale universitaire de Paris

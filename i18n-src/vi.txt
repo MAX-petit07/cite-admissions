@@ -1,0 +1,392 @@
+1 Chính
+2 Nhà
+3 Điều kiện
+4 Quy trình
+5 Kế hoạch của tôi
+6 Đăng xuất
+7 Đăng ký / Đăng nhập
+8 Mở menu
+9 Đóng menu
+10 Ngôn ngữ
+11 Chọn ngôn ngữ của bạn
+12 Bạn có thể đổi bất cứ lúc nào từ menu.
+13 Tìm ngôn ngữ
+14 Không tìm thấy ngôn ngữ.
+15 Đóng
+16 Tiếp tục
+17 Đang tải…
+18 Chuyển đến nội dung
+19 Con đường của bạn vào Cité.
+20 Dự án sinh viên độc lập.
+21 Dự án sinh viên độc lập, không liên kết với Cité internationale universitaire de Paris. Luôn kiểm tra tại
+22 Cité internationale universitaire de Paris, trang web chính thức
+23 Dịch tự động · bản tiếng Anh là bản tham chiếu.
+24 Đọc bằng tiếng Anh
+25 Jourdan · Nộp đơn vào CIUP bằng ngôn ngữ dễ hiểu
+26 Ai có thể nộp đơn vào Cité internationale universitaire de Paris, nhà nào phù hợp với bạn và từng bước cho đến khi nhận được phản hồi. Dự án sinh viên độc lập, không liên kết với CIUP.
+27 Nguồn: ciup.fr ↗
+28 Thử lại
+29 Jourdan · Nhà
+30 48 nhà của Cité internationale universitaire de Paris: phòng, giá, quốc tịch. Dự án sinh viên độc lập, không liên kết với CIUP.
+31 Nhà
+32 Có {count} nhà trong danh sách chính thức của CIUP.
+33 Không thể tải danh sách nhà.
+34 Mở danh sách chính thức ↗
+35 Không có nhà nào khớp với các bộ lọc này.
+36 Tìm nhà
+37 Quốc tịch của bạn
+38 Mọi quốc tịch
+39 Thêm bộ lọc
+40 Bớt bộ lọc
+41 Đặt lại bộ lọc
+42 Số phòng
+43 Giá từ (€)
+44 Tối thiểu
+45 Tối đa
+46 Tiện nghi phòng
+47 Khác
+48 Có quy trình nộp đơn riêng
+49 Có hạn nộp đơn
+50 Hiện {count} nhà
+51 Hiện {count} nhà
+52 {count} nhà
+53 {count} nhà
+54 Thêm {count} nhà chưa có thông tin
+55 Thêm {count} nhà chưa có thông tin
+56 Chưa có thông tin
+57 Nhà này không công bố thông tin cho bộ lọc của bạn nên chúng tôi không biết có khớp hay không.
+58 Các nhà này không công bố thông tin cho bộ lọc của bạn nên chúng tôi không biết có khớp hay không.
+59 Nhà quốc gia · {country}
+60 Nhà của trường
+61 Quỹ
+62 Nhà
+63 Nhà nghỉ lễ
+64 Nhà dịch vụ
+65 Chương trình trực tuyến
+66 Xem chi tiết
+67 Trang chính thức
+68 {count} phòng
+69 {count} phòng
+70 {count} quốc tịch
+71 {count} quốc tịch
+72 Nộp đơn trước {date}
+73 Từ {price}
+74 Từ {price}/tháng
+75 Từ {price}/đêm
+76 Từ {price}/tuần
+77 Từ {price}/ngày
+78 Từ {price}/năm
+79 {range} m²
+80 Studio
+81 Studio đôi
+82 Phòng đơn
+83 Phòng đôi
+84 Phòng
+85 Căn hộ
+86 Phòng tắm riêng
+87 Bếp
+88 Wifi
+89 Tủ lạnh
+90 Bàn làm việc
+91 Ban công
+92 Tiếp cận được
+93 Chưa công bố.
+94 Xem trang chính thức
+95 Xem quy trình
+96 Tóm tắt
+97 Phòng
+98 Quốc tịch
+99 Hạn nộp đơn
+100 Quy trình nộp đơn riêng
+101 Được mô tả trên trang của nhà
+102 Email liên hệ
+103 Phòng và giá
+104 Một số giá chưa được công bố.
+105 Nguyên văn từ ciup.fr
+106 Kiểm tra ngày {date}
+107 Jourdan · Quy trình
+108 Sáu bước để xin chỗ ở tại Cité internationale universitaire de Paris. Dự án sinh viên độc lập, không liên kết với CIUP.
+109 Sáu bước đến phòng của bạn
+110 Giống nhau cho mọi người nộp đơn.
+111 Muốn một kế hoạch cho hoàn cảnh riêng của bạn?
+112 Đến kế hoạch của tôi
+113 Kiểm tra điều kiện
+114 Trình độ thạc sĩ trở lên
+115 Chọn lộ trình
+116 Trường, quốc gia hoặc trung tâm
+117 Chuẩn bị giấy tờ
+118 Bản sao giấy tờ tùy thân và ảnh
+119 Nộp đơn trực tuyến
+120 Mẫu đơn chính thức của CIUP
+121 Hội đồng xem xét
+122 Họp nhiều lần trong năm
+123 Nhận phản hồi
+124 Qua email
+125 Jourdan · Điều kiện
+126 Ai có thể xin chỗ ở tại Cité internationale universitaire de Paris. Dự án sinh viên độc lập, không liên kết với CIUP.
+127 Ai có thể nộp đơn?
+128 Bốn nhóm người có thể nộp đơn.
+129 Bốn nhóm
+130 Sinh viên và vận động viên cấp cao
+131 Đang học thạc sĩ hoặc tiến sĩ (Bac+4 hoặc tương đương) tại Pháp.
+132 Sinh viên nghệ thuật: sau 3 năm giáo dục đại học.
+133 Nhà nghiên cứu
+134 Có bằng tiến sĩ và dự án sau tiến sĩ, hoặc là giảng viên-nhà nghiên cứu.
+135 Gắn với một cơ sở tại Île-de-France.
+136 Nghệ sĩ
+137 Đã học xong, có dự án nghệ thuật cụ thể tại Île-de-France.
+138 Người làm văn hóa cũng có thể nộp đơn.
+139 Khách ngắn hạn
+140 Trường hợp đặc biệt, có liên hệ học thuật hoặc văn hóa với một nhà.
+141 Thời gian lưu trú tối đa: 1 tháng.
+142 Nhà nào gắn với quốc tịch của bạn?
+143 Bắt đầu gõ quốc tịch của bạn
+144 Không thể tải dữ liệu các nhà.
+145 Nhà quốc gia của bạn
+146 Các nhà quốc gia của bạn
+147 Xem nhà
+148 Các nhà cố ý trộn lẫn quốc tịch: bạn có thể được xếp vào nhà khác.
+149 Không có nhà quốc gia cho quốc tịch này. Hãy nộp đơn qua dịch vụ tuyển sinh trung tâm.
+150 Mở mẫu đơn ↗
+151 Ba cách nộp đơn
+152 Nhà của trường
+153 Nộp đơn qua nhà của trường bạn.
+154 Nhà quốc gia
+155 Nộp đơn qua nhà của nước bạn.
+156 Tuyển sinh trung tâm
+157 Mẫu đơn trực tuyến, cho tất cả người còn lại.
+158 Xem kế hoạch của tôi
+159 Jourdan · Kế hoạch của bạn
+160 Các nhà được gợi ý theo câu trả lời bài kiểm tra của bạn. Chỉ mang tính hướng dẫn: CIUP quyết định việc tiếp nhận.
+161 Kế hoạch của bạn
+162 Dựa trên câu trả lời của bạn
+163 Làm lại bài kiểm tra
+164 Xem tất cả các nhà
+165 Kế hoạch {letter}
+166 Khớp nhất, giá thấp nhất
+167 Trong ngân sách của bạn
+168 Tất cả ưu tiên của bạn
+169 Vì sao chọn nhà này
+170 Phòng tắm riêng
+171 Bếp
+172 Nhà quốc gia của bạn
+173 Trong ngân sách của bạn
+174 Lựa chọn khác
+175 Không nhắc đến phòng tắm riêng
+176 Không nhắc đến bếp
+177 Không phải nhà quốc gia của bạn
+178 Vượt ngân sách của bạn
+179 Xem quy trình
+180 Không có nhà nào trong dữ liệu của chúng tôi phù hợp với kế hoạch này.
+181 Đơn trung tâm của CIUP
+182 Đăng nhập để xem kế hoạch của bạn
+183 Tạo tài khoản
+184 Đăng nhập
+185 Hãy làm bài kiểm tra trước
+186 Làm bài kiểm tra để nhận các nhà được đề xuất.
+187 Làm bài kiểm tra
+188 Không thể tải kế hoạch của bạn. Kiểm tra kết nối và tải lại.
+189 Không thể lưu câu trả lời vào tài khoản. Kiểm tra kết nối và tải lại.
+190 Nhà quốc gia của bạn: {house}, đầu mối liên hệ của bạn.
+191 Đăng nhập để xem quy trình này
+192 Chúng tôi không biết nhà này.
+193 Không thể tải dữ liệu của nhà.
+194 Quay lại kế hoạch của tôi
+195 Yêu cầu
+196 Trình độ thạc sĩ trở lên tại Pháp
+197 Giấy tờ
+198 Bản sao giấy tờ tùy thân và ảnh
+199 Nộp đơn
+200 Mẫu đơn trực tuyến, rồi gửi
+201 Xem xét
+202 Các hội đồng họp nhiều lần trong năm
+203 Phản hồi
+204 Gửi qua email
+205 Nộp đơn trước {date}
+206 15 ngày trước khi đến
+207 Chưa công bố cho nhà này.
+208 Đang học thạc sĩ hoặc tiến sĩ (Bac+4 hoặc tương đương).
+209 Tại một cơ sở giáo dục đại học của Pháp, tốt nhất ở Île-de-France.
+210 Nhà nghiên cứu, nghệ sĩ và khách có điều kiện khác.
+211 Nhà này có điều kiện bổ sung: xem nguyên văn bên dưới.
+212 Xem bốn nhóm
+213 Bản sao hộ chiếu hoặc căn cước của bạn.
+214 Một ảnh thẻ.
+215 Trang của CIUP không liệt kê giấy tờ nào khác.
+216 Mở danh sách của tôi
+217 Chỉ trực tuyến: điền mẫu đơn dành cho nhóm của bạn.
+218 Tạo tên đăng nhập và mật khẩu, rồi nhấp gửi.
+219 Bạn sẽ nhận được email xác nhận đã nhận. Nếu không, hãy gửi lại.
+220 Đây là nhà quốc gia: là đầu mối liên hệ nếu bạn đến từ nước đó.
+221 Đây là nhà của trường: dành cho sinh viên trường đó.
+222 Lộ trình chưa được xác minh: hãy hỏi nhà hoặc CIUP.
+223 Liên hệ:
+224 Mở mẫu đơn chính thức
+225 Các hội đồng họp nhiều lần trong năm.
+226 Không công bố thời gian xử lý.
+227 Không có hạn chót: cư dân được nhận quanh năm.
+228 Với tháng Chín, trang tiếng Pháp nói nộp từ tháng Tư, trang tiếng Anh nói hoàn tất trong tháng Tư. Hãy xác nhận với CIUP.
+229 Bạn nhận kết quả qua email, dù quyết định thế nào.
+230 Nếu không có đề nghị 15 ngày trước ngày đến mong muốn, đơn chưa được chấp nhận.
+231 Quay lại quy trình
+232 Bước trước
+233 Bước sau
+234 Bước {n} / {total}
+235 Nguồn: ciup.fr ↗
+236 Bắt đầu nộp đơn
+237 Jourdan · Giấy tờ
+238 Danh sách giấy tờ của bạn để nộp đơn vào một nhà của CIUP.
+239 Giấy tờ của bạn
+240 Đã sẵn sàng {done}/{total}
+241 Nhân thân
+242 Bản sao hộ chiếu hoặc căn cước của bạn
+243 Ảnh thẻ
+244 Cách nộp
+245 Chỉ nộp đơn trực tuyến. Điền mẫu đơn chính thức dành cho nhóm của bạn.
+246 Nhà này có thể yêu cầu thêm.
+247 Mở mẫu đơn chính thức
+248 Chỉ lưu trên thiết bị này. Không kết nối được với tài khoản của bạn.
+249 Jourdan · Quy trình của nhà
+250 Các bước để nộp đơn vào nhà này của Cité internationale universitaire de Paris.
+251 Jourdan · Đăng ký hoặc đăng nhập
+252 Tạo tài khoản Jourdan miễn phí hoặc đăng nhập.
+253 Jourdan · Bài kiểm tra
+254 Trả lời vài câu hỏi để nhận ba kế hoạch nhà.
+255 Ngân sách hằng tháng cho chỗ ở của bạn là bao nhiêu?
+256 Dưới 500 €
+257 500 € đến 700 €
+258 700 € trở lên
+259 Chưa chắc
+260 Ai trả tiền học và chỗ ở của bạn?
+261 Học bổng
+262 Kết hợp
+263 Bạn sẽ học gì ở Paris?
+264 Thạc sĩ
+265 Tiến sĩ / PhD
+266 Khác
+267 Quốc tịch của bạn là gì?
+268 Tìm quốc gia của bạn
+269 Bạn muốn đến khi nào?
+270 Tháng
+271 Năm
+272 Với việc đến vào tháng Chín, CIUP khuyên nộp đơn vào tháng Tư.
+273 Điều gì quan trọng nhất với bạn?
+274 Chọn bao nhiêu tùy thích.
+275 Giá thấp nhất
+276 Phòng tắm riêng
+277 Bếp chung
+278 Nơi yên tĩnh để học
+279 Cộng đồng sôi động
+280 Người cùng nước với tôi
+281 Làm bài kiểm tra để nhận các nhà được đề xuất.
+282 ← Quay lại
+283 Tiếp →
+284 Kết quả của bạn mang tính hướng dẫn, không phải quyết định tiếp nhận: CIUP quyết định.
+285 ← Đổi câu trả lời
+286 ↺ Làm lại bài kiểm tra
+287 Đăng nhập
+288 Câu trả lời của bạn đã sẵn sàng. Kế hoạch A, B và C chỉ hiện khi bạn đã đăng nhập. Miễn phí, và câu trả lời được giữ lại khi bạn đăng ký hoặc đăng nhập.
+289 Tôi
+290 Tôi tự lập
+291 Gia đình tôi
+292 Tôi phụ thuộc
+293 Chương trình nghệ thuật
+294 Đã hoàn thành từ 3 năm
+295 Học bổng:
+296 Xem trang học bổng chính thức của CIUP ↗
+297 CIUP chủ yếu đón sinh viên thạc sĩ và tiến sĩ (Bac+4 hoặc tương đương), cùng nhà nghiên cứu, nghệ sĩ và khách ngắn hạn. Bạn có thể tiếp tục và xem gợi ý chỗ ở.
+298 Xem điều kiện chính xác trên ciup.fr ↗
+299 Tạo tài khoản hoặc đăng nhập để xem kết quả
+300 Khoảng 2 phút
+301 Tiến độ bài kiểm tra
+302 Chọn tháng
+303 vd. Đức
+304 Đóng bài kiểm tra
+305 Câu hỏi {n}/{total}
+306 Xem kết quả của tôi →
+307 Chọn một câu trả lời để tiếp tục.
+308 Chọn quốc gia của bạn để tiếp tục.
+309 Chọn tháng và năm để tiếp tục.
+310 Không tìm thấy quốc gia.
+311 {count} quốc gia
+312 {count} quốc gia
+313 Khác / không quốc tịch
+314 Tài khoản của bạn
+315 Đăng ký để lưu câu trả lời, kế hoạch và quy trình của bạn.
+316 Đang tải tài khoản của bạn…
+317 Câu trả lời bài kiểm tra của bạn được giữ lại. Tạo tài khoản hoặc đăng nhập để xem kết quả.
+318 Đăng nhập
+319 Tạo tài khoản
+320 Chào mừng trở lại
+321 Email
+322 Mật khẩu
+323 Hiện
+324 Tên hiển thị
+325 Tên chúng tôi dùng để chào bạn. 2 đến 40 ký tự.
+326 Ít nhất 8 ký tự.
+327 Tạo tài khoản của bạn
+328 Tài khoản
+329 Đăng xuất
+330 Lần đầu đến đây?
+331 Đã có tài khoản?
+332 Xin chào,
+333 Không thể tải hồ sơ của bạn.
+334 Vui lòng nhập tên hiển thị.
+335 Tên hiển thị cần ít nhất 2 ký tự.
+336 Tên hiển thị tối đa 40 ký tự.
+337 Tên này không được phép vì có thể bị nhầm với nhóm Jourdan hoặc CIUP. Vui lòng chọn tên khác.
+338 Vui lòng nhập địa chỉ email của bạn.
+339 Email này có vẻ không đúng. Ví dụ: name@example.com
+340 Vui lòng chọn mật khẩu.
+341 Mật khẩu cần ít nhất 8 ký tự.
+342 Vui lòng nhập mật khẩu của bạn.
+343 Đang tạo tài khoản…
+344 Đang đăng nhập…
+345 Đang đăng xuất…
+346 Sắp xong! Kiểm tra hộp thư để lấy liên kết xác nhận. Sau đó đăng nhập.
+347 Tài khoản của bạn đã được tạo. Chào mừng!
+348 Không thể đăng xuất. Vui lòng thử lại.
+349 Không rõ
+350 đó
+351 Ẩn
+352 Không kết nối được với máy chủ. Kiểm tra kết nối internet và thử lại.
+353 Việc này lâu hơn dự kiến. Kiểm tra kết nối và thử lại.
+354 Email và mật khẩu không khớp. Kiểm tra và thử lại.
+355 Địa chỉ email của bạn chưa được xác nhận. Kiểm tra hộp thư để lấy liên kết xác nhận.
+356 Địa chỉ email này đã có tài khoản. Hãy thử đăng nhập.
+357 Mật khẩu quá yếu. Dùng ít nhất 8 ký tự, gồm chữ và số.
+358 Địa chỉ email này không được chấp nhận. Vui lòng kiểm tra.
+359 Quá nhiều lần thử. Vui lòng đợi vài phút rồi thử lại.
+360 Hiện đang đóng đăng ký mới.
+361 Có sự cố ở phía chúng tôi. Vui lòng thử lại sau giây lát.
+362 Có sự cố xảy ra. Vui lòng thử lại.
+363 Sinh viên
+364 Nhóm Jourdan
+365 Bạn có tài khoản sinh viên.
+366 Bạn là thành viên của nhóm Jourdan.
+367 Hệ thống tài khoản chưa được cấu hình.
+368 Đã tìm thấy khóa bí mật trong cấu hình và bỏ qua để bảo vệ bạn.
+369 Không thể tải dịch vụ đăng nhập. Kiểm tra kết nối internet và tải lại trang.
+370 Nộp đơn vào CIUP
+371 bằng ngôn ngữ dễ hiểu
+372 Ai có thể nộp đơn, nhà nào phù hợp và từng bước cho đến khi nhận phản hồi.
+373 Tìm nhà của tôi
+374 Xem quy trình
+375 Vì sao chọn Jourdan?
+376 Nhiều người nộp đơn, ít chỗ hơn.
+377 Vì vậy, biết lộ trình, giấy tờ và ngày tháng của mình tạo ra khác biệt thực sự.
+378 cư dân mỗi năm tại Cité
+379 Khoảng 7.000–7.200 chỗ ở · 150 quốc tịch · Nguồn: ciup.fr, kiểm tra ngày 10/11/2026
+380 2 phút
+381 Nhà nào tốt nhất cho bạn?
+382 Trả lời vài câu hỏi về ngân sách, việc học, quốc tịch và ngày tháng. Chúng tôi sẽ gợi ý Kế hoạch A, B và C.
+383 Làm bài kiểm tra của chúng tôi
+384 Miễn phí · 2 phút · tài khoản miễn phí để xem kế hoạch
+385 Ba kế hoạch của bạn
+386 Kế hoạch A
+387 Kế hoạch B
+388 Kế hoạch C
+389 Khớp nhất, giá thấp nhất
+390 Trong ngân sách của bạn
+391 Tất cả ưu tiên của bạn
+392 Hai sinh viên đi qua một vòm đá hướng đến Maison internationale của Cité internationale universitaire de Paris

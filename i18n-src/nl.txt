@@ -1,0 +1,392 @@
+1 Hoofdmenu
+2 Huizen
+3 Toelating
+4 Tijdlijn
+5 Mijn plannen
+6 Uitloggen
+7 Aanmelden / Inloggen
+8 Menu openen
+9 Menu sluiten
+10 Taal
+11 Kies je taal
+12 Je kunt dit op elk moment via het menu wijzigen.
+13 Zoek een taal
+14 Geen taal gevonden.
+15 Sluiten
+16 Doorgaan
+17 Laden…
+18 Naar de inhoud
+19 Jouw weg naar de Cité.
+20 Onafhankelijk studentenproject.
+21 Onafhankelijk studentenproject, niet verbonden aan de Cité internationale universitaire de Paris. Controleer altijd op
+22 Cité internationale universitaire de Paris, officiële website
+23 Automatisch vertaald · Engels is de referentieversie.
+24 Lees in het Engels
+25 Jourdan · Aanmelden bij de CIUP in duidelijke taal
+26 Wie zich kan aanmelden bij de Cité internationale universitaire de Paris, welk huis bij je past en elke stap tot je antwoord. Onafhankelijk studentenproject, niet verbonden aan de CIUP.
+27 Bron: ciup.fr ↗
+28 Opnieuw proberen
+29 Jourdan · Huizen
+30 De 48 huizen van de Cité internationale universitaire de Paris: kamers, prijzen, nationaliteiten. Onafhankelijk studentenproject, niet verbonden aan de CIUP.
+31 Huizen
+32 {count} huizen op de officiële CIUP-lijst.
+33 De huizen konden niet worden geladen.
+34 Open de officiële lijst ↗
+35 Geen huis past bij deze filters.
+36 Zoek een huis
+37 Jouw nationaliteit
+38 Elke nationaliteit
+39 Meer filters
+40 Minder filters
+41 Filters wissen
+42 Aantal kamers
+43 Prijs vanaf (€)
+44 Min.
+45 Max.
+46 Kamerkenmerken
+47 Overig
+48 Heeft een eigen aanmeldprocedure
+49 Heeft een aanmelddeadline
+50 {count} huis tonen
+51 {count} huizen tonen
+52 {count} huis
+53 {count} huizen
+54 nog {count} zonder informatie
+55 nog {count} zonder informatie
+56 Informatie niet beschikbaar
+57 Dit huis publiceert de informatie voor jouw filters niet, dus we weten niet of het past.
+58 Deze huizen publiceren de informatie voor jouw filters niet, dus we weten niet of ze passen.
+59 Nationaal huis · {country}
+60 Schoolhuis
+61 Stichting
+62 Huis
+63 Vakantiehuis
+64 Servicehuis
+65 Virtueel programma
+66 Details bekijken
+67 Officiële pagina
+68 {count} kamer
+69 {count} kamers
+70 {count} nationaliteit
+71 {count} nationaliteiten
+72 Aanmelden vóór {date}
+73 Vanaf {price}
+74 Vanaf {price}/maand
+75 Vanaf {price}/nacht
+76 Vanaf {price}/week
+77 Vanaf {price}/dag
+78 Vanaf {price}/jaar
+79 {range} m²
+80 Studio
+81 Dubbele studio
+82 Eenpersoonskamer
+83 Tweepersoonskamer
+84 Kamer
+85 Appartement
+86 Eigen badkamer
+87 Keuken
+88 Wifi
+89 Koelkast
+90 Bureau
+91 Balkon
+92 Toegankelijk
+93 Niet gepubliceerd.
+94 Bekijk de officiële pagina
+95 Tijdlijn bekijken
+96 In één oogopslag
+97 Kamers
+98 Nationaliteiten
+99 Aanmelddeadline
+100 Eigen aanmeldprocedure
+101 Beschreven op de pagina van het huis
+102 Contact-e-mail
+103 Kamers en prijzen
+104 Sommige prijzen zijn niet gepubliceerd.
+105 Originele tekst van ciup.fr
+106 Gecontroleerd op {date}
+107 Jourdan · Tijdlijn
+108 De zes stappen om huisvesting aan te vragen bij de Cité internationale universitaire de Paris. Onafhankelijk studentenproject, niet verbonden aan de CIUP.
+109 Zes stappen naar je kamer
+110 Hetzelfde voor elke aanvrager.
+111 Wil je een plan voor jouw situatie?
+112 Naar mijn plannen
+113 Toelating controleren
+114 Masterniveau of hoger
+115 Kies je route
+116 School, nationaal of centraal
+117 Documenten voorbereiden
+118 Kopie van id en foto
+119 Online aanmelden
+120 Officieel CIUP-formulier
+121 Beoordeling door de commissies
+122 Ze komen meerdere keren per jaar bijeen
+123 Ontvang je antwoord
+124 Per e-mail
+125 Jourdan · Toelating
+126 Wie huisvesting kan aanvragen bij de Cité internationale universitaire de Paris. Onafhankelijk studentenproject, niet verbonden aan de CIUP.
+127 Wie kan zich aanmelden?
+128 Vier soorten mensen kunnen zich aanmelden.
+129 De vier profielen
+130 Studenten en topsporters
+131 In een master of promotie (Bac+4 of gelijkwaardig) in Frankrijk.
+132 Kunststudenten: na 3 jaar hoger onderwijs.
+133 Onderzoekers
+134 Een doctoraat en een postdoctoraal project, of docent-onderzoeker.
+135 Verbonden aan een instelling in Île-de-France.
+136 Kunstenaars
+137 Studie afgerond, met een artistiek project in Île-de-France.
+138 Ook cultuurprofessionals kunnen zich aanmelden.
+139 Gasten op doorreis
+140 Bij uitzondering, met een academische of culturele band met een huis.
+141 Maximaal verblijf: 1 maand.
+142 Welk huis is gekoppeld aan jouw nationaliteit?
+143 Begin je nationaliteit te typen
+144 De huisgegevens konden niet worden geladen.
+145 Jouw nationale huis
+146 Jouw nationale huizen
+147 Bekijk het huis
+148 Huizen mengen nationaliteiten bewust: je kunt in een ander huis worden geplaatst.
+149 Geen nationaal huis voor deze nationaliteit. Meld je aan via de centrale toelatingsdienst.
+150 Aanmeldformulier openen ↗
+151 Drie manieren om je aan te melden
+152 Schoolhuis
+153 Meld je aan via het huis van je school.
+154 Nationaal huis
+155 Meld je aan via het huis van je land.
+156 Centrale toelating
+157 Online formulier, voor alle anderen.
+158 Mijn plannen bekijken
+159 Jourdan · Jouw plannen
+160 Huizen voorgesteld op basis van je quizantwoorden. Alleen richtlijn: de CIUP beslist over toelating.
+161 Jouw plannen
+162 Op basis van je antwoorden
+163 Quiz opnieuw doen
+164 Alle huizen bekijken
+165 Plan {letter}
+166 Beste match, laagste prijs
+167 Binnen je budget
+168 Al je voorkeuren
+169 Waarom dit huis
+170 Eigen badkamer
+171 Keuken
+172 Jouw nationale huis
+173 Binnen je budget
+174 Nog een optie
+175 Geen eigen badkamer vermeld
+176 Geen keuken vermeld
+177 Niet jouw nationale huis
+178 Boven je budget
+179 Tijdlijn bekijken
+180 Geen huis in onze gegevens past bij dit plan.
+181 Centrale CIUP-aanmelding
+182 Log in om je plannen te zien
+183 Account aanmaken
+184 Inloggen
+185 Doe eerst de quiz
+186 Doe de quiz om je aanbevolen huizen te krijgen.
+187 Quiz doen
+188 We konden je plannen niet laden. Controleer je verbinding en laad opnieuw.
+189 We konden je antwoorden niet in je account opslaan. Controleer je verbinding en laad opnieuw.
+190 Jouw nationale huis: {house}, je aanspreekpunt.
+191 Log in om deze tijdlijn te zien
+192 We kennen dit huis niet.
+193 De huisgegevens konden niet worden geladen.
+194 Terug naar mijn plannen
+195 Voorwaarden
+196 Masterniveau of hoger in Frankrijk
+197 Documenten
+198 Kopie van id en foto
+199 Aanmelden
+200 Online formulier, dan versturen
+201 Beoordeling
+202 De commissies komen meerdere keren per jaar bijeen
+203 Antwoord
+204 Per e-mail verzonden
+205 Aanmelden vóór {date}
+206 15 dagen voor aankomst
+207 Niet gepubliceerd voor dit huis.
+208 Ingeschreven in een master of promotie (Bac+4 of gelijkwaardig).
+209 Aan een Franse hogeronderwijsinstelling, bij voorkeur in Île-de-France.
+210 Onderzoekers, kunstenaars en gasten hebben andere voorwaarden.
+211 Dit huis heeft extra voorwaarden: zie de originele tekst hieronder.
+212 Bekijk de vier profielen
+213 Een kopie van je paspoort of identiteitskaart.
+214 Een pasfoto.
+215 De pagina van de CIUP noemt geen andere documenten.
+216 Mijn checklist openen
+217 Alleen online: vul het formulier voor jouw profiel in.
+218 Maak een gebruikersnaam en wachtwoord aan en klik op verzenden.
+219 Je zou een e-mail met ontvangstbevestiging moeten krijgen. Zo niet, verstuur opnieuw.
+220 Dit is een nationaal huis: je aanspreekpunt als je uit dat land komt.
+221 Dit is een schoolhuis: voor studenten van die school.
+222 De route is niet geverifieerd: vraag het huis of de CIUP.
+223 Contact:
+224 Officieel formulier openen
+225 De commissies komen meerdere keren per jaar bijeen.
+226 Er wordt geen verwerkingstijd gepubliceerd.
+227 Geen deadline: bewoners worden het hele jaar toegelaten.
+228 Voor september zegt de Franse pagina vanaf april aan te melden, de Engelse pagina in april af te ronden. Check bij de CIUP.
+229 Je krijgt het resultaat per e-mail, wat de uitkomst ook is.
+230 Zonder aanbod 15 dagen voor je gewenste aankomstdatum is je aanvraag niet geaccepteerd.
+231 Terug naar de tijdlijn
+232 Vorige stap
+233 Volgende stap
+234 Stap {n} van {total}
+235 Bron: ciup.fr ↗
+236 Mijn aanmelding starten
+237 Jourdan · Documenten
+238 Je documentenchecklist voor een aanmelding bij een CIUP-huis.
+239 Jouw documenten
+240 {done} van {total} klaar
+241 Identiteit
+242 Kopie van je paspoort of identiteitskaart
+243 Pasfoto
+244 Hoe indienen
+245 Aanmelden kan alleen online. Vul het officiële formulier voor jouw profiel in.
+246 Dit huis vraagt mogelijk meer.
+247 Officieel formulier openen
+248 Alleen op dit apparaat opgeslagen. We konden je account niet bereiken.
+249 Jourdan · Tijdlijn van het huis
+250 Je stappen om je aan te melden bij dit huis van de Cité internationale universitaire de Paris.
+251 Jourdan · Aanmelden of inloggen
+252 Maak je gratis Jourdan-account of log in.
+253 Jourdan · Quiz
+254 Beantwoord een paar vragen voor je drie huisplannen.
+255 Wat is je maandbudget voor huisvesting?
+256 Minder dan 500 €
+257 500 € tot 700 €
+258 700 € of meer
+259 Nog niet zeker
+260 Wie betaalt je studie en huisvesting?
+261 Een beurs
+262 Een mix
+263 Wat ga je studeren in Parijs?
+264 Master
+265 Promotie / PhD
+266 Anders
+267 Wat is je nationaliteit?
+268 Zoek je land
+269 Wanneer wil je aankomen?
+270 Maand
+271 Jaar
+272 Voor aankomst in september zegt de CIUP in april aan te melden.
+273 Wat vind je het belangrijkst?
+274 Kies er zoveel je wilt.
+275 Laagste prijs
+276 Eigen badkamer
+277 Gedeelde keuken
+278 Rustige plek om te studeren
+279 Levendige gemeenschap
+280 Mensen uit mijn land
+281 Doe de quiz om je aanbevolen huizen te krijgen.
+282 ← Terug
+283 Volgende →
+284 Je resultaten zijn richtlijnen, geen toelatingsbesluit: de CIUP beslist.
+285 ← Mijn antwoorden wijzigen
+286 ↺ Quiz opnieuw beginnen
+287 Inloggen
+288 Je antwoorden zijn klaar. Je plannen A, B en C zie je alleen als je bent ingelogd. Het is gratis en je antwoorden blijven bewaard tijdens het aanmelden of inloggen.
+289 Ik
+290 Ik ben zelfstandig
+291 Mijn familie
+292 Ik ben afhankelijk
+293 Kunstopleiding
+294 3+ jaar afgerond
+295 Beurzen:
+296 Bekijk de officiële CIUP-beurzenpagina ↗
+297 De CIUP ontvangt vooral master- en promotiestudenten (Bac+4 of gelijkwaardig), plus onderzoekers, kunstenaars en gasten op doorreis. Je kunt doorgaan en ideeën voor huisvesting zien.
+298 Bekijk de exacte voorwaarden op ciup.fr ↗
+299 Maak een account aan of log in om je resultaten te zien
+300 Ongeveer 2 minuten
+301 Voortgang van de quiz
+302 Kies een maand
+303 bijv. Duitsland
+304 Quiz sluiten
+305 Vraag {n} van {total}
+306 Mijn resultaat bekijken →
+307 Kies een antwoord om door te gaan.
+308 Kies je land om door te gaan.
+309 Kies een maand en een jaar om door te gaan.
+310 Geen land gevonden.
+311 {count} land
+312 {count} landen
+313 Anders / staatloos
+314 Jouw account
+315 Meld je aan om je antwoorden, plannen en tijdlijn te bewaren.
+316 Je account wordt geladen…
+317 Je quizantwoorden blijven bewaard. Maak een account aan of log in om je resultaten te zien.
+318 Inloggen
+319 Account aanmaken
+320 Welkom terug
+321 E-mail
+322 Wachtwoord
+323 Tonen
+324 Weergavenaam
+325 De naam waarmee we je begroeten. 2 tot 40 tekens.
+326 Minstens 8 tekens.
+327 Maak je account aan
+328 Account
+329 Uitloggen
+330 Nieuw hier?
+331 Heb je al een account?
+332 Hallo,
+333 We konden je profiel niet laden.
+334 Vul een weergavenaam in.
+335 Je weergavenaam heeft minstens 2 tekens nodig.
+336 Je weergavenaam mag maximaal 40 tekens hebben.
+337 Die naam is niet toegestaan omdat hij verward kan worden met het Jourdan-team of de CIUP. Kies een andere.
+338 Vul je e-mailadres in.
+339 Dit e-mailadres lijkt niet te kloppen. Voorbeeld: naam@voorbeeld.nl
+340 Kies een wachtwoord.
+341 Je wachtwoord heeft minstens 8 tekens nodig.
+342 Vul je wachtwoord in.
+343 Account aanmaken…
+344 Inloggen…
+345 Uitloggen…
+346 Bijna klaar! Controleer je inbox op de bevestigingslink. Log daarna in.
+347 Je account is aangemaakt. Welkom!
+348 We konden je niet uitloggen. Probeer het opnieuw.
+349 Onbekend
+350 daar
+351 Verbergen
+352 We konden de server niet bereiken. Controleer je internetverbinding en probeer opnieuw.
+353 Dit duurt langer dan verwacht. Controleer je verbinding en probeer opnieuw.
+354 E-mail en wachtwoord komen niet overeen. Controleer ze en probeer opnieuw.
+355 Je e-mailadres is nog niet bevestigd. Controleer je inbox op de bevestigingslink.
+356 Dit e-mailadres heeft al een account. Probeer in te loggen.
+357 Dat wachtwoord is te zwak. Gebruik minstens 8 tekens met letters en cijfers.
+358 Dat e-mailadres wordt niet geaccepteerd. Controleer het.
+359 Te veel pogingen. Wacht een paar minuten en probeer opnieuw.
+360 Nieuwe aanmeldingen zijn momenteel gesloten.
+361 Er ging iets mis aan onze kant. Probeer het zo meteen opnieuw.
+362 Er ging iets mis. Probeer het opnieuw.
+363 Student
+364 Jourdan-team
+365 Je hebt een studentenaccount.
+366 Je bent lid van het Jourdan-team.
+367 Het accountsysteem is nog niet ingesteld.
+368 In de configuratie is een geheime sleutel gevonden en voor je veiligheid genegeerd.
+369 De inlogdienst kon niet worden geladen. Controleer je internetverbinding en laad de pagina opnieuw.
+370 Aanmelden bij de CIUP
+371 in duidelijke taal
+372 Wie zich kan aanmelden, welk huis bij je past en elke stap tot je antwoord.
+373 Vind mijn huis
+374 Bekijk de tijdlijn
+375 Waarom Jourdan?
+376 Veel aanvragers, minder plekken.
+377 Daarom maakt het echt verschil om je route, documenten en data te kennen.
+378 bewoners per jaar in de Cité
+379 Ongeveer 7.000–7.200 woningen · 150 nationaliteiten · Bron: ciup.fr, gecontroleerd op 10 nov. 2026
+380 2 minuten
+381 Welk huis is het beste voor jou?
+382 Beantwoord een paar vragen over budget, studie, nationaliteit en data. Wij stellen je plan A, B en C voor.
+383 Doe onze quiz
+384 Gratis · 2 minuten · gratis account om je plannen te zien
+385 Je drie plannen
+386 Plan A
+387 Plan B
+388 Plan C
+389 Beste match, laagste prijs
+390 Binnen je budget
+391 Al je voorkeuren
+392 Twee studenten lopen door een stenen poort naar de Maison internationale van de Cité internationale universitaire de Paris
