@@ -454,5 +454,6 @@
  "f.sort.label": "Sắp xếp",
  "f.sort.priceLow": "Giá: thấp đến cao",
  "f.sort.priceHigh": "Giá: cao đến thấp",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "Một số chi tiết chưa được công bố."
 }

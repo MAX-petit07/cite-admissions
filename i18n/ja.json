@@ -454,5 +454,6 @@
  "f.sort.label": "並び替え",
  "f.sort.priceLow": "料金：安い順",
  "f.sort.priceHigh": "料金：高い順",
- "f.sort.alpha": "あ–ん"
+ "f.sort.alpha": "あ–ん",
+ "detail.someNa": "一部の情報は公開されていません。"
 }

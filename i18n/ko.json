@@ -454,5 +454,6 @@
  "f.sort.label": "정렬",
  "f.sort.priceLow": "가격: 낮은 순",
  "f.sort.priceHigh": "가격: 높은 순",
- "f.sort.alpha": "가–힣"
+ "f.sort.alpha": "가–힣",
+ "detail.someNa": "일부 세부 정보가 공개되지 않았습니다."
 }

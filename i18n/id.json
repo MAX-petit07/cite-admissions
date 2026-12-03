@@ -454,5 +454,6 @@
  "f.sort.label": "Urutkan",
  "f.sort.priceLow": "Harga: rendah ke tinggi",
  "f.sort.priceHigh": "Harga: tinggi ke rendah",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "Beberapa detail tidak dipublikasikan."
 }

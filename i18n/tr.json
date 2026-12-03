@@ -454,5 +454,6 @@
  "f.sort.label": "Sıralama",
  "f.sort.priceLow": "Fiyat: artan",
  "f.sort.priceHigh": "Fiyat: azalan",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "Bazı ayrıntılar yayınlanmamıştır."
 }

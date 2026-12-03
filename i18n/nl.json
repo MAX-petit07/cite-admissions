@@ -454,5 +454,6 @@
  "f.sort.label": "Sorteren",
  "f.sort.priceLow": "Prijs: oplopend",
  "f.sort.priceHigh": "Prijs: aflopend",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "Sommige details zijn niet gepubliceerd."
 }

@@ -454,5 +454,6 @@
  "f.sort.label": "क्रम",
  "f.sort.priceLow": "मूल्य: कम से अधिक",
  "f.sort.priceHigh": "मूल्य: अधिक से कम",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "कुछ विवरण प्रकाशित नहीं हैं।"
 }

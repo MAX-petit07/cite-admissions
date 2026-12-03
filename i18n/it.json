@@ -454,5 +454,6 @@
  "f.sort.label": "Ordina",
  "f.sort.priceLow": "Prezzo: crescente",
  "f.sort.priceHigh": "Prezzo: decrescente",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "Alcuni dettagli non sono pubblicati."
 }

@@ -454,5 +454,6 @@
  "f.sort.label": "Сортировка",
  "f.sort.priceLow": "Цена: по возрастанию",
  "f.sort.priceHigh": "Цена: по убыванию",
- "f.sort.alpha": "А–Я"
+ "f.sort.alpha": "А–Я",
+ "detail.someNa": "Некоторые данные не опубликованы."
 }

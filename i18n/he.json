@@ -454,5 +454,6 @@
  "f.sort.label": "מיון",
  "f.sort.priceLow": "מחיר: מהנמוך לגבוה",
  "f.sort.priceHigh": "מחיר: מהגבוה לנמוך",
- "f.sort.alpha": "א–ת"
+ "f.sort.alpha": "א–ת",
+ "detail.someNa": "חלק מהפרטים לא פורסמו."
 }

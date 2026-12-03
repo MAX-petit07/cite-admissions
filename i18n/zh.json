@@ -454,5 +454,6 @@
  "f.sort.label": "排序",
  "f.sort.priceLow": "价格：从低到高",
  "f.sort.priceHigh": "价格：从高到低",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "部分详情未公布。"
 }

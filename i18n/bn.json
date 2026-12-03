@@ -454,5 +454,6 @@
  "f.sort.label": "বাছাই",
  "f.sort.priceLow": "মূল্য: কম থেকে বেশি",
  "f.sort.priceHigh": "মূল্য: বেশি থেকে কম",
- "f.sort.alpha": "A–Z"
+ "f.sort.alpha": "A–Z",
+ "detail.someNa": "কিছু বিবরণ প্রকাশিত নয়।"
 }

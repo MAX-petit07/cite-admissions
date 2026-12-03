@@ -454,5 +454,6 @@
  "f.sort.label": "ترتيب",
  "f.sort.priceLow": "السعر: من الأرخص",
  "f.sort.priceHigh": "السعر: من الأغلى",
- "f.sort.alpha": "أ–ي"
+ "f.sort.alpha": "أ–ي",
+ "detail.someNa": "بعض التفاصيل غير منشورة."
 }
