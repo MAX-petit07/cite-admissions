@@ -38,6 +38,20 @@
     if (!btnGoogle || !inp) return;
     inp.min = new Date().toISOString().slice(0, 10);
 
+    // Pre-fill from quiz answers if available (#16)
+    (function () {
+      try {
+        const q = JSON.parse(sessionStorage.getItem("jourdanQuiz"));
+        if (q && q.answers && q.answers.arrival) {
+          const { month, year } = q.answers.arrival;
+          if (month && year) {
+            const val = year + "-" + String(month).padStart(2, "0") + "-01";
+            if (val >= inp.min) inp.value = val;
+          }
+        }
+      } catch (e) { /* storage blocked or no quiz */ }
+    })();
+
     function pad(n) { return String(n).padStart(2, "0"); }
     function fmt(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
     function shift(d, days) { const r = new Date(d); r.setDate(r.getDate() + days); return r; }
@@ -88,13 +102,19 @@
     }
 
     function getArrival() {
-      if (!inp.value) { inp.focus(); return null; }
+      if (!inp.value) {
+        // Show a message pointing to the date field rather than silently focusing (#16)
+        const msg = document.getElementById("calDateMsg");
+        if (msg) { msg.hidden = false; }
+        inp.focus(); return null;
+      }
       const d = new Date(inp.value + "T12:00:00");
       return isNaN(d) ? null : d;
     }
 
+    // "1 Sept 2027" format (#16)
     function fmtDisplay(d) {
-      return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     }
 
     // Google Calendar: show individual event links in a panel
@@ -136,7 +156,11 @@
       document.body.removeChild(a); URL.revokeObjectURL(url);
     });
 
-    // Hide panel when date changes
-    inp.addEventListener("change", function () { evPanel.hidden = true; });
+    // Hide panel and empty-message when date changes
+    inp.addEventListener("change", function () {
+      evPanel.hidden = true;
+      const msg = document.getElementById("calDateMsg");
+      if (msg) msg.hidden = true;
+    });
   })();
 })();
