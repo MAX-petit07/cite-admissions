@@ -446,5 +446,8 @@
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Masafa ya bei: {range}",
  "plans.cannotMatch": "Bado hatuna data kuhusu utulivu au hali ya jamii, kwa hivyo mapendeleo hayo hayakuathiri mipango yako.",
- "plans.lowPrio": "Nyumba hii inatoa kipaumbele kwa utaifa mwingine, kwa hivyo nafasi zako zinaweza kuwa chini. Angalia ciup.fr."
+ "plans.lowPrio": "Nyumba hii inatoa kipaumbele kwa utaifa mwingine, kwa hivyo nafasi zako zinaweza kuwa chini. Angalia ciup.fr.",
+ "na.title.price": "Bei haijachapishwa",
+ "na.why.price.one": "Nyumba hii haichapishi bei, kwa hivyo hatuwezi kujua kama inaendana na kichujio chako cha bei.",
+ "na.why.price.other": "Nyumba hizi hazicharachapishi bei, kwa hivyo hatuwezi kujua kama zinaendana na kichujio chako cha bei."
 }

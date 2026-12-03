@@ -4,7 +4,9 @@
   "use strict";
   const J = window.Jourdan, UI = window.HouseUI;
   const $ = (s, r = document) => r.querySelector(s);
-  const grid = $("#hGrid"), naGrid = $("#naGrid"), naBox = $("#naBox"), empty = $("#hEmpty"), form = $("#filters");
+  const grid = $("#hGrid"), empty = $("#hEmpty"), form = $("#filters");
+  const naBoxPrice = $("#naBoxPrice"), naGridPrice = $("#naGridPrice");
+  const naBoxOther = $("#naBoxOther"), naGridOther = $("#naGridOther");
   if (!grid || !window.HouseModel) return;
   const el = UI.el, t = (k, v) => J.t(k, v);
   const clean = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -35,16 +37,27 @@
   }
 
   function judge(m) {
-    const res = [];
-    if (st.name) res.push(clean(m.name).includes(st.name) ? "yes" : "no");
-    if (st.country) res.push(m.route.type === "unknown" ? "na" : (m.route.type === "national" && m.route.countries.includes(st.country)) ? "yes" : "no");
+    let no = false, naPrice = false, naOther = false;
+    if (st.name && !clean(m.name).includes(st.name)) { no = true; }
+    // unknown route = open to all nationalities → always a match for nationality filter
+    if (!no && st.country) {
+      const isMatch = m.route.type === "unknown" || (m.route.type === "national" && m.route.countries.includes(st.country));
+      if (!isMatch) no = true;
+    }
     const inR = (v, lo, hi) => (lo == null || v >= lo) && (hi == null || v <= hi);
-    if (st.rMin != null || st.rMax != null) res.push(!m.rooms ? "na" : inR(m.rooms.value, st.rMin, st.rMax) ? "yes" : "no");
-    if (st.pMin != null || st.pMax != null) res.push(!m.s || m.s.lowestPrice == null ? "na" : inR(m.s.lowestPrice, st.pMin, st.pMax) ? "yes" : "no");
-    if (st.feats.length) res.push(!m.s || !m.s.roomTypes.length ? "na" : st.feats.every((k) => m.s.featureChips.includes(k)) ? "yes" : "no");
-    if (st.proc) res.push(m.s && m.s.hasApplicationProcess ? "yes" : "no");
-    if (st.dl) res.push(m.s && m.s.deadline ? "yes" : "no");
-    return { no: res.includes("no"), na: res.includes("na") };
+    if (!no && (st.rMin != null || st.rMax != null)) {
+      if (!m.rooms) naOther = true; else if (!inR(m.rooms.value, st.rMin, st.rMax)) no = true;
+    }
+    if (!no && (st.pMin != null || st.pMax != null)) {
+      if (!m.s || m.s.lowestPrice == null) naPrice = true; else if (!inR(m.s.lowestPrice, st.pMin, st.pMax)) no = true;
+    }
+    if (!no && st.feats.length) {
+      if (!m.s || !m.s.roomTypes.length) naOther = true; else if (!st.feats.every((k) => m.s.featureChips.includes(k))) no = true;
+    }
+    if (!no && st.proc && !(m.s && m.s.hasApplicationProcess)) no = true;
+    if (!no && st.dl && !(m.s && m.s.deadline)) no = true;
+    if (naPrice) naOther = false; // price na takes priority in display
+    return { no, naPrice, naOther };
   }
   const activeNames = () => { const n = []; if (st.country) n.push(t("f.nat")); if (st.rMin != null || st.rMax != null) n.push(t("f.rooms")); if (st.pMin != null || st.pMax != null) n.push(t("f.price")); if (st.feats.length) n.push(t("f.features")); return n; };
 
@@ -62,16 +75,21 @@
   let shownN = 0;
   function applyFilters() {
     readForm();
-    let shown = 0, na = 0;
+    let shown = 0, naPrice = 0, naOther = 0;
     models.forEach((m, i) => {
       const j = judge(m), c = cards[i];
-      c.main.hidden = true; c.na.hidden = true;
+      c.main.hidden = true; c.naPrice.hidden = true; c.naOther.hidden = true;
       if (j.no) return;
-      if (j.na) { c.na.hidden = false; na++; } else { c.main.hidden = false; shown++; }
+      if (j.naPrice) { c.naPrice.hidden = false; naPrice++; }
+      else if (j.naOther) { c.naOther.hidden = false; naOther++; }
+      else { c.main.hidden = false; shown++; }
     });
+    const na = naPrice + naOther;
     shownN = shown;
-    naBox.hidden = na === 0;
-    $("#naWhy").textContent = na ? t("na.why", { count: na }) : "";
+    naBoxPrice.hidden = naPrice === 0;
+    naBoxOther.hidden = naOther === 0;
+    if (naPrice) $("#naWhyPrice").textContent = t("na.why.price", { count: naPrice });
+    if (naOther) $("#naWhyOther").textContent = t("na.why", { count: naOther });
     empty.hidden = shown + na !== 0;
     grid.hidden = shown === 0;
     $("#hCount").textContent = t("f.result", { count: shown }) + (na ? " · " + t("f.resultNa", { count: na }) : "");
@@ -125,9 +143,9 @@
   }
   function draw() {
     if (!M) return;
-    grid.textContent = ""; naGrid.textContent = "";
-    cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), na: UI.card(m, UI.openDetail) }));
-    cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.na.hidden = true; grid.appendChild(c.main); naGrid.appendChild(c.na); });
+    grid.textContent = ""; naGridPrice.textContent = ""; naGridOther.textContent = "";
+    cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), naPrice: UI.card(m, UI.openDetail), naOther: UI.card(m, UI.openDetail) }));
+    cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.naPrice.hidden = true; c.naOther.hidden = true; grid.appendChild(c.main); naGridPrice.appendChild(c.naPrice); naGridOther.appendChild(c.naOther); });
     $("#hSub").textContent = t("houses.sub", { count: models.length });
     buildCountries(); buildMore(); applyFilters();
   }

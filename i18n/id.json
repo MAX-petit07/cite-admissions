@@ -446,5 +446,8 @@
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Kisaran harga: {range}",
  "plans.cannotMatch": "Kami belum memiliki data tentang ketenangan atau suasana komunitas, sehingga preferensi tersebut tidak mempengaruhi rencana Anda.",
- "plans.lowPrio": "Rumah ini memprioritaskan kebangsaan lain, sehingga peluang Anda mungkin lebih rendah. Periksa ciup.fr."
+ "plans.lowPrio": "Rumah ini memprioritaskan kebangsaan lain, sehingga peluang Anda mungkin lebih rendah. Periksa ciup.fr.",
+ "na.title.price": "Harga tidak dipublikasikan",
+ "na.why.price.one": "Rumah ini tidak mempublikasikan harga, jadi kami tidak dapat mengetahui apakah sesuai dengan filter harga Anda.",
+ "na.why.price.other": "Rumah-rumah ini tidak mempublikasikan harga, jadi kami tidak dapat mengetahui apakah sesuai dengan filter harga Anda."
 }

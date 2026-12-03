@@ -48,10 +48,15 @@
     <div class="state state--error" id="hError" role="alert" hidden><h2 data-i18n="houses.error">The houses could not be loaded.</h2><a class="btn btn--light" href="https://www.ciup.fr/maisons-liste/" target="_blank" rel="noopener" data-i18n="houses.errorLink">Open the official list ↗</a></div>
     <div class="hgrid" id="hGrid" hidden></div>
     <div class="state" id="hEmpty" hidden><h2 data-i18n="houses.empty">No house matches these filters.</h2><button type="button" class="btn btn--light" id="emptyReset" data-i18n="f.reset">Reset filters</button></div>
-    <section class="nagroup" id="naBox" hidden aria-labelledby="naT">
-      <h2 id="naT" data-i18n="na.title">Information not available</h2>
-      <p id="naWhy"></p>
-      <div class="hgrid" id="naGrid"></div>
+    <section class="nagroup" id="naBoxPrice" hidden aria-labelledby="naTPrice">
+      <h2 id="naTPrice" data-i18n="na.title.price">Price not published</h2>
+      <p id="naWhyPrice"></p>
+      <div class="hgrid" id="naGridPrice"></div>
+    </section>
+    <section class="nagroup" id="naBoxOther" hidden aria-labelledby="naTOther">
+      <h2 id="naTOther" data-i18n="na.title">Information not available</h2>
+      <p id="naWhyOther"></p>
+      <div class="hgrid" id="naGridOther"></div>
     </section>
   </main>
 

@@ -446,5 +446,8 @@
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Prijsbereik: {range}",
  "plans.cannotMatch": "We hebben nog geen gegevens over rust of gemeenschapssfeer, dus die voorkeuren hebben uw plannen niet beïnvloed.",
- "plans.lowPrio": "Dit huis geeft prioriteit aan andere nationaliteiten, dus uw kansen kunnen lager zijn. Controleer ciup.fr."
+ "plans.lowPrio": "Dit huis geeft prioriteit aan andere nationaliteiten, dus uw kansen kunnen lager zijn. Controleer ciup.fr.",
+ "na.title.price": "Prijs niet gepubliceerd",
+ "na.why.price.one": "Dit huis publiceert geen prijs, dus we kunnen niet zeggen of het overeenkomt met uw prijsfilter.",
+ "na.why.price.other": "Deze huizen publiceren geen prijs, dus we kunnen niet zeggen of ze overeenkomen met uw prijsfilter."
 }

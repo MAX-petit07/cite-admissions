@@ -446,5 +446,8 @@
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Fiyat aralığı: {range}",
  "plans.cannotMatch": "Henüz sessizlik veya topluluk atmosferi hakkında veriye sahip değiliz, bu nedenle bu tercihler planlarınızı etkilemedi.",
- "plans.lowPrio": "Bu bina diğer milliyetlere öncelik vermektedir, bu nedenle şansınız daha düşük olabilir. ciup.fr'yi kontrol edin."
+ "plans.lowPrio": "Bu bina diğer milliyetlere öncelik vermektedir, bu nedenle şansınız daha düşük olabilir. ciup.fr'yi kontrol edin.",
+ "na.title.price": "Fiyat yayınlanmamış",
+ "na.why.price.one": "Bu bina bir fiyat yayınlamıyor, bu nedenle fiyat filtrenizle eşleşip eşleşmediğini söyleyemeyiz.",
+ "na.why.price.other": "Bu binalar fiyat yayınlamıyor, bu nedenle fiyat filtrenizle eşleşip eşleşmediklerini söyleyemeyiz."
 }

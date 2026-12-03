@@ -446,5 +446,8 @@
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "House price range: {range}",
  "plans.cannotMatch": "We don't have data on quietness or community atmosphere yet, so those preferences didn't affect your plans.",
- "plans.lowPrio": "This house gives priority to other nationalities, so your chances may be lower. Check ciup.fr."
+ "plans.lowPrio": "This house gives priority to other nationalities, so your chances may be lower. Check ciup.fr.",
+ "na.title.price": "Price not published",
+ "na.why.price.one": "This house does not publish a price, so we can't tell if it matches your price filter.",
+ "na.why.price.other": "These houses do not publish a price, so we can't tell if they match your price filter."
 }
