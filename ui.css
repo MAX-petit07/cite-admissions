@@ -295,6 +295,9 @@
 .docs__how h2 { font-size: 1.0625rem; font-weight: 800; }
 .docs__more { margin-top: var(--s4); font-size: .9375rem; color: var(--muted); }
 .docs__more a { color: var(--green); text-decoration: underline; }
+.docs__stepnav { display: flex; gap: var(--s3); align-items: center; justify-content: space-between; margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.docs__stepnav-prev { flex-shrink: 0; }
+.docs__stepnav-next { flex-shrink: 0; }
 .docs .btn--block { margin-top: var(--s5); display: flex; gap: var(--s2); }
 .footer .linkbtn--footer { color: var(--mint); }
 @media (max-width: 1023px) { .hcard .chips { min-height: 68px; } }

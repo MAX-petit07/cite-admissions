@@ -456,5 +456,6 @@
  "f.sort.priceHigh": "Fiyat: azalan",
  "f.sort.alpha": "A–Z",
  "detail.someNa": "Bazı ayrıntılar yayınlanmamıştır.",
- "docs.formNote": "Resmi form başka belgeler isteyebilir. Başvurmadan önce kontrol edin."
+ "docs.formNote": "Resmi form başka belgeler isteyebilir. Başvurmadan önce kontrol edin.",
+ "docs.nextApply": "Sonraki: Başvur"
 }

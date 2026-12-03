@@ -456,5 +456,6 @@
  "f.sort.priceHigh": "Preis: absteigend",
  "f.sort.alpha": "A–Z",
  "detail.someNa": "Einige Details sind nicht veröffentlicht.",
- "docs.formNote": "Das offizielle Formular kann weitere Dokumente verlangen. Prüfen Sie es vor der Bewerbung."
+ "docs.formNote": "Das offizielle Formular kann weitere Dokumente verlangen. Prüfen Sie es vor der Bewerbung.",
+ "docs.nextApply": "Weiter: Bewerben"
 }

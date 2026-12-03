@@ -456,5 +456,6 @@
  "f.sort.priceHigh": "Precio: descendente",
  "f.sort.alpha": "A–Z",
  "detail.someNa": "Algunos detalles no están publicados.",
- "docs.formNote": "El formulario oficial puede pedir otros documentos. Compruébalo antes de solicitar."
+ "docs.formNote": "El formulario oficial puede pedir otros documentos. Compruébalo antes de solicitar.",
+ "docs.nextApply": "Siguiente: Solicitar"
 }

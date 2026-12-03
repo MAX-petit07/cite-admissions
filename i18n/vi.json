@@ -456,5 +456,6 @@
  "f.sort.priceHigh": "Giá: cao đến thấp",
  "f.sort.alpha": "A–Z",
  "detail.someNa": "Một số chi tiết chưa được công bố.",
- "docs.formNote": "Mẫu đơn chính thức có thể yêu cầu các tài liệu khác. Hãy kiểm tra trước khi nộp đơn."
+ "docs.formNote": "Mẫu đơn chính thức có thể yêu cầu các tài liệu khác. Hãy kiểm tra trước khi nộp đơn.",
+ "docs.nextApply": "Tiếp theo: Nộp đơn"
 }
