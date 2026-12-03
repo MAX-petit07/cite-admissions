@@ -129,6 +129,10 @@
     const list = $("planCards"); list.textContent = "";
     const ctx = { A, M: P.M, country: P.country, max: P.max };
     ["A", "B", "C"].forEach((k) => list.appendChild(planCard(k, P[k], ctx)));
+    // one small note when quiet/lively were chosen but we have no data for them
+    // TODO: add quiet/lively data to house-model.js FEATURES array when CIUP publishes noise/community information
+    const cl = $("cannotLine"); cl.hidden = !P.cannot.length;
+    if (P.cannot.length) cl.textContent = t("plans.cannotMatch");
     // one small line when the nationality has a national house
     const mine = models.filter((m) => m.route.type === "national" && m.route.countries.includes(P.country));
     const nl = $("natLine"); nl.textContent = ""; nl.hidden = !mine.length;

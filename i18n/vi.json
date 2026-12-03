@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "Khoảng giá: {range}"
+ "detail.houseRange": "Khoảng giá: {range}",
+ "plans.cannotMatch": "Chúng tôi chưa có dữ liệu về sự yên tĩnh hay không khí cộng đồng, nên những sở thích đó không ảnh hưởng đến kế hoạch của bạn."
 }

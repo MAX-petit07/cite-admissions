@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "House price range: {range}"
+ "detail.houseRange": "House price range: {range}",
+ "plans.cannotMatch": "We don't have data on quietness or community atmosphere yet, so those preferences didn't affect your plans."
 }

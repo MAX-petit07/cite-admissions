@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "料金レンジ：{range}"
+ "detail.houseRange": "料金レンジ：{range}",
+ "plans.cannotMatch": "静かさやコミュニティの雰囲気に関するデータがまだないため、これらの希望はプランに反映されませんでした。"
 }

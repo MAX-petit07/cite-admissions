@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "Fiyat aralığı: {range}"
+ "detail.houseRange": "Fiyat aralığı: {range}",
+ "plans.cannotMatch": "Henüz sessizlik veya topluluk atmosferi hakkında veriye sahip değiliz, bu nedenle bu tercihler planlarınızı etkilemedi."
 }

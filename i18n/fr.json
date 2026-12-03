@@ -444,5 +444,6 @@
  "privacy.controller.d": "La personne qui gère ce site. Voir la page de contact pour les coordonnées.",
  "docs.gate": "Connectez-vous pour cocher les éléments et enregistrer votre progression.",
  "tl.cal.empty": "Choisissez une date ci-dessus pour générer vos événements de calendrier.",
- "detail.houseRange": "Fourchette de prix : {range}"
+ "detail.houseRange": "Fourchette de prix : {range}",
+ "plans.cannotMatch": "Nous n'avons pas encore de données sur l'ambiance ou la vie communautaire, ces préférences n'ont donc pas influencé vos plans."
 }

@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "मूल्य सीमा: {range}"
+ "detail.houseRange": "मूल्य सीमा: {range}",
+ "plans.cannotMatch": "हमारे पास अभी शांति या सामुदायिक वातावरण पर डेटा नहीं है, इसलिए ये प्राथमिकताएँ आपकी योजनाओं पर असर नहीं डाल सकीं।"
 }

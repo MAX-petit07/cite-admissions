@@ -444,5 +444,6 @@
  "privacy.controller.d": "The person who operates this site. See the contact page for details.",
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
- "detail.houseRange": "가격 범위: {range}"
+ "detail.houseRange": "가격 범위: {range}",
+ "plans.cannotMatch": "아직 조용함이나 커뮤니티 분위기에 관한 데이터가 없어, 해당 선호도가 플랜에 반영되지 않았습니다."
 }
