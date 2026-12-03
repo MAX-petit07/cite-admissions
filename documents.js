@@ -1,24 +1,26 @@
-// Jourdan: documents.js. Per-house document checklist. Progress is saved per user in Supabase (table document_progress)
-// and mirrored in localStorage, which is also the only storage when signed out.
+// Jourdan: documents.js. Per-house document checklist. Progress is saved per user in Supabase (table document_progress).
+// Logged-out visitors see a login prompt and an empty checklist (no localStorage read/write for them).
+// localStorage keys are namespaced by user ID so a new account always starts with nothing ticked.
 (function () {
   "use strict";
   const J = window.Jourdan, t = (k, v) => J.t(k, v);
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text, attrs) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (attrs) Object.keys(attrs).forEach((k) => e.setAttribute(k, attrs[k])); return e; };
-  const id = new URLSearchParams(location.search).get("id") || "";
-  const LS = "jourdanDocs:" + id;
+  const houseId = new URLSearchParams(location.search).get("id") || "";
   // Only what CIUP's application page lists. Groups appear only when they have items.
   const GROUPS = [{ key: "identity", items: ["id_copy", "id_photo"] }];
   const ALL = GROUPS.flatMap((g) => g.items);
   let done = {}, house = null, user = null, client = null;
 
-  const readLocal = () => { try { const v = JSON.parse(localStorage.getItem(LS)); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
-  const writeLocal = () => { try { localStorage.setItem(LS, JSON.stringify(done)); } catch (e) { /* blocked */ } };
+  // localStorage key is namespaced by user ID — different users on the same device never share progress.
+  const lsKey = (uid) => "jourdanDocs:" + uid + ":" + houseId;
+  const readLocal = (uid) => { try { const v = JSON.parse(localStorage.getItem(lsKey(uid))); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
+  const writeLocal = (uid) => { try { localStorage.setItem(lsKey(uid), JSON.stringify(done)); } catch (e) { /* blocked */ } };
 
   function draw() {
     if (!house) return;
     const back = $("docBack"); back.textContent = ""; back.appendChild(J.icon("back", "icon icon--dir")); back.appendChild(el("span", "", t("hs.back")));
-    back.href = "house.html?id=" + encodeURIComponent(id);
+    back.href = "house.html?id=" + encodeURIComponent(houseId);
     $("docHouse").textContent = house.name;
     const g = $("docGroups"); g.textContent = "";
     GROUPS.forEach((grp) => {
@@ -26,6 +28,8 @@
       grp.items.forEach((k) => {
         const lab = el("label", "dcheck");
         const inp = el("input", "", null, { type: "checkbox", "data-key": k }); inp.checked = !!done[k];
+        // Logged-out visitors see the checklist but cannot tick (read-only state)
+        if (!user) inp.disabled = true;
         inp.addEventListener("change", () => toggle(k, inp.checked));
         lab.appendChild(inp); lab.appendChild(el("span", "", t("docs.i." + k)));
         sec.appendChild(lab);
@@ -38,6 +42,9 @@
     more.append(t("docs.more") + " ");
     const a = el("a", "", t("detail.seeOfficial") + " ↗", { href: house.ciupUrl, target: "_blank", rel: "noopener" }); more.appendChild(a);
     const f = $("docForm"); f.textContent = t("docs.form") + " ↗";
+    // Show a sign-in prompt for logged-out visitors
+    const gate = $("docGate");
+    if (gate) gate.hidden = !!user;
   }
   function count() {
     const n = ALL.filter((k) => done[k]).length;
@@ -48,25 +55,27 @@
   function status(key) { const s = $("docSave"); s.hidden = !key; if (key) s.textContent = t(key); s.dataset.key = key || ""; }
 
   async function toggle(k, v) {
-    done[k] = v; writeLocal(); count();
     if (!user || !client) return;
-    const res = await client.from("document_progress").upsert({ user_id: user.id, house_id: id, document_key: k, done: v, updated_at: new Date().toISOString() }, { onConflict: "user_id,house_id,document_key" });
+    done[k] = v; writeLocal(user.id); count();
+    const res = await client.from("document_progress").upsert({ user_id: user.id, house_id: houseId, document_key: k, done: v, updated_at: new Date().toISOString() }, { onConflict: "user_id,house_id,document_key" });
     status(res.error ? "docs.saveFail" : null);
   }
   async function loadRemote() {
-    const res = await client.from("document_progress").select("document_key,done").eq("user_id", user.id).eq("house_id", id);
+    const res = await client.from("document_progress").select("document_key,done").eq("user_id", user.id).eq("house_id", houseId);
     if (res.error) { status("docs.saveFail"); return; }
     const remote = {}; (res.data || []).forEach((r) => { remote[r.document_key] = !!r.done; });
-    const local = readLocal(), push = [];
-    Object.keys(local).forEach((k) => { if (local[k] && remote[k] === undefined) { remote[k] = true; push.push({ user_id: user.id, house_id: id, document_key: k, done: true, updated_at: new Date().toISOString() }); } });
+    // Merge any user-namespaced local progress that hasn't been synced yet
+    const local = readLocal(user.id), push = [];
+    Object.keys(local).forEach((k) => { if (local[k] && remote[k] === undefined) { remote[k] = true; push.push({ user_id: user.id, house_id: houseId, document_key: k, done: true, updated_at: new Date().toISOString() }); } });
     if (push.length) await client.from("document_progress").upsert(push, { onConflict: "user_id,house_id,document_key" });
-    done = remote; writeLocal();
+    done = remote; writeLocal(user.id);
   }
 
   function start() {
-    done = readLocal();
+    // Never read localStorage for logged-out visitors — their ticks are not saved anyway
+    done = user ? readLocal(user.id) : {};
     fetch("data/houses.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(async (D) => {
-      house = window.HouseModel.build(window.JOURNEY_DATA, D).houses.find((h) => h.id === id);
+      house = window.HouseModel.build(window.JOURNEY_DATA, D).houses.find((h) => h.id === houseId);
       if (!house) throw new Error("unknown");
       if (user && client) await loadRemote();
       $("docLoading").hidden = true; $("docBody").hidden = false; draw();

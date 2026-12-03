@@ -441,5 +441,6 @@
  "privacy.delete.t": "Puis-je supprimer mes données ?",
  "privacy.delete.d": "Pour demander la suppression de votre compte et de toutes vos données, contactez-nous via la page de contact.",
  "privacy.controller.t": "Qui est responsable de ces données ?",
- "privacy.controller.d": "La personne qui gère ce site. Voir la page de contact pour les coordonnées."
+ "privacy.controller.d": "La personne qui gère ce site. Voir la page de contact pour les coordonnées.",
+ "docs.gate": "Connectez-vous pour cocher les éléments et enregistrer votre progression."
 }
