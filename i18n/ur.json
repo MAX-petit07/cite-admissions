@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "قیمت کا دائرہ: {range}",
- "plans.cannotMatch": "ہمارے پاس ابھی خاموشی یا کمیونٹی ماحول کے بارے میں ڈیٹا نہیں ہے، اس لیے یہ ترجیحات آپ کے منصوبوں پر اثر نہیں ڈال سکیں۔"
+ "plans.cannotMatch": "ہمارے پاس ابھی خاموشی یا کمیونٹی ماحول کے بارے میں ڈیٹا نہیں ہے، اس لیے یہ ترجیحات آپ کے منصوبوں پر اثر نہیں ڈال سکیں۔",
+ "plans.lowPrio": "یہ گھر دوسری قومیتوں کو ترجیح دیتا ہے، اس لیے آپ کے امکانات کم ہو سکتے ہیں۔ ciup.fr دیکھیں۔"
 }

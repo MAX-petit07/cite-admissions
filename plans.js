@@ -35,8 +35,10 @@
     const cannot = prefs.filter((p) => p === "quiet" || p === "lively");
     const max = BUDGET_MAX[A.budget] === undefined ? null : BUDGET_MAX[A.budget];
 
-    // candidates: the national house for your country, plus houses with no country on the official list. Never school houses.
-    const pool = models.filter((m) => m.kind === "residence" && (m.route.type === "unknown" || (m.route.type === "national" && m.route.countries.includes(country))));
+    // All residences are candidates — national houses for other nationalities are included but ranked lower
+    const pool = models.filter((m) => m.kind === "residence");
+    // Lower priority: house gives priority to a nationality other than the student's
+    const lowerPriority = (m) => m.route.type === "national" && !m.route.countries.includes(country);
     // each house is judged room type by room type: a card never claims a bathroom or kitchen that belongs to another room type
     const offerOk = (m, o) => M.filter((p) => (p === "mycountry" ? tests.mycountry(m) : o.features.includes(p)));
     const rows = pool.map((m) => {
@@ -45,19 +47,24 @@
       const best = cands[0];
       const priced = cands.filter((c) => c.ok.length === best.ok.length && c.o && c.o.min != null).sort((x, y) => x.o.min - y.o.min)[0];
       const pick = priced || best;
-      return { m, ok: pick.ok, missing: M.filter((p) => !pick.ok.includes(p)), price: pick.o && pick.o.min != null ? pick.o.min : null, offer: pick.o && pick.o.min != null ? pick.o : (pick.o || null) };
+      const lp = lowerPriority(m);
+      return { m, ok: pick.ok, missing: M.filter((p) => !pick.ok.includes(p)), price: pick.o && pick.o.min != null ? pick.o.min : null, offer: pick.o && pick.o.min != null ? pick.o : (pick.o || null), lp };
     });
-    const byPrice = (a, b) => (a.price == null) - (b.price == null) || (a.price - b.price) || a.m.name.localeCompare(b.m.name);
+    // Sort: priority-1 (open/national match) before priority-2 (national for others), then price ascending
+    const byPriorityThenPrice = (a, b) => (a.lp ? 1 : 0) - (b.lp ? 1 : 0) || (a.price == null) - (b.price == null) || (a.price - b.price) || a.m.name.localeCompare(b.m.name);
     const within = (r) => max == null || max === Infinity || (r.price != null && r.price <= max);
 
-    const all = rows.filter((r) => r.missing.length === 0).sort(byPrice);
+    // Plan A: highest-priority, all prefs matched, lowest price
+    // Plan C: next candidate with all prefs matched
+    // Plan B: best within-budget option with partial match (or cheapest if no prefs)
+    const all = rows.filter((r) => r.missing.length === 0).sort(byPriorityThenPrice);
     const A_ = all[0] || null;
     const C_ = all.find((r) => r !== A_) || null;
     let B_ = null;
     if (M.length) {
-      B_ = rows.filter((r) => r !== A_ && r !== C_ && r.missing.length >= 1 && within(r)).sort((a, b) => b.ok.length - a.ok.length || byPrice(a, b))[0] || null;
+      B_ = rows.filter((r) => r !== A_ && r !== C_ && r.missing.length >= 1 && within(r)).sort((a, b) => (a.lp ? 1 : 0) - (b.lp ? 1 : 0) || b.ok.length - a.ok.length || byPriorityThenPrice(a, b))[0] || null;
     } else {
-      B_ = rows.filter((r) => r !== A_ && r !== C_ && within(r)).sort(byPrice)[0] || null;
+      B_ = rows.filter((r) => r !== A_ && r !== C_ && within(r)).sort(byPriorityThenPrice)[0] || null;
     }
     const flag = (r) => (r ? Object.assign({ aboveBudget: max != null && max !== Infinity && r.price != null && r.price > max }, r) : null);
     return { A: flag(A_), B: flag(B_), C: flag(C_), M, cannot, max, country, poolSize: pool.length };
@@ -114,6 +121,12 @@
     const ul = UI.el("ul");
     whyItems(r, plan, ctx).forEach(([kind, text]) => { const w = UI.el("li", "why why--" + kind); w.appendChild(J.icon(kind === "ok" ? "check" : "dash")); w.appendChild(UI.el("span", "", text)); ul.appendChild(w); });
     why.appendChild(ul); body.appendChild(why);
+    // Flag lower-priority houses (give priority to other nationalities)
+    if (r.lp) {
+      const warn = UI.el("p", "plan__lowprio");
+      warn.textContent = t("plans.lowPrio"); // TO CONFIRM wording
+      body.appendChild(warn);
+    }
     li.appendChild(body);
     const foot = UI.el("div", "plan__foot");
     const a = UI.link(t("plans.timeline"), "house.html?id=" + encodeURIComponent(r.m.id), "btn btn--mint btn--block", false);

@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "טווח מחירים: {range}",
- "plans.cannotMatch": "אין לנו עדיין נתונים על שקט או אווירת קהילה, ולכן העדפות אלה לא השפיעו על התוכניות שלך."
+ "plans.cannotMatch": "אין לנו עדיין נתונים על שקט או אווירת קהילה, ולכן העדפות אלה לא השפיעו על התוכניות שלך.",
+ "plans.lowPrio": "בית זה נותן עדיפות ללאומויות אחרות, ולכן הסיכויים שלך עשויים להיות נמוכים יותר. בדוק ב-ciup.fr."
 }

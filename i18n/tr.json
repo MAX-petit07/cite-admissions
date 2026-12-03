@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Fiyat aralığı: {range}",
- "plans.cannotMatch": "Henüz sessizlik veya topluluk atmosferi hakkında veriye sahip değiliz, bu nedenle bu tercihler planlarınızı etkilemedi."
+ "plans.cannotMatch": "Henüz sessizlik veya topluluk atmosferi hakkında veriye sahip değiliz, bu nedenle bu tercihler planlarınızı etkilemedi.",
+ "plans.lowPrio": "Bu bina diğer milliyetlere öncelik vermektedir, bu nedenle şansınız daha düşük olabilir. ciup.fr'yi kontrol edin."
 }

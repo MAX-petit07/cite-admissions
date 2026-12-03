@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Prijsbereik: {range}",
- "plans.cannotMatch": "We hebben nog geen gegevens over rust of gemeenschapssfeer, dus die voorkeuren hebben uw plannen niet beïnvloed."
+ "plans.cannotMatch": "We hebben nog geen gegevens over rust of gemeenschapssfeer, dus die voorkeuren hebben uw plannen niet beïnvloed.",
+ "plans.lowPrio": "Dit huis geeft prioriteit aan andere nationaliteiten, dus uw kansen kunnen lager zijn. Controleer ciup.fr."
 }

@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Kisaran harga: {range}",
- "plans.cannotMatch": "Kami belum memiliki data tentang ketenangan atau suasana komunitas, sehingga preferensi tersebut tidak mempengaruhi rencana Anda."
+ "plans.cannotMatch": "Kami belum memiliki data tentang ketenangan atau suasana komunitas, sehingga preferensi tersebut tidak mempengaruhi rencana Anda.",
+ "plans.lowPrio": "Rumah ini memprioritaskan kebangsaan lain, sehingga peluang Anda mungkin lebih rendah. Periksa ciup.fr."
 }

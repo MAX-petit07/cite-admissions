@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "मूल्य सीमा: {range}",
- "plans.cannotMatch": "हमारे पास अभी शांति या सामुदायिक वातावरण पर डेटा नहीं है, इसलिए ये प्राथमिकताएँ आपकी योजनाओं पर असर नहीं डाल सकीं।"
+ "plans.cannotMatch": "हमारे पास अभी शांति या सामुदायिक वातावरण पर डेटा नहीं है, इसलिए ये प्राथमिकताएँ आपकी योजनाओं पर असर नहीं डाल सकीं।",
+ "plans.lowPrio": "यह मकान अन्य राष्ट्रीयताओं को प्राथमिकता देता है, इसलिए आपकी संभावनाएँ कम हो सकती हैं। ciup.fr देखें।"
 }

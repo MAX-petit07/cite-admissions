@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Rango de precios: {range}",
- "plans.cannotMatch": "Aún no tenemos datos sobre la tranquilidad o el ambiente comunitario, por lo que esas preferencias no afectaron tus planes."
+ "plans.cannotMatch": "Aún no tenemos datos sobre la tranquilidad o el ambiente comunitario, por lo que esas preferencias no afectaron tus planes.",
+ "plans.lowPrio": "Esta casa da prioridad a otras nacionalidades, por lo que tus posibilidades pueden ser menores. Consulta ciup.fr."
 }

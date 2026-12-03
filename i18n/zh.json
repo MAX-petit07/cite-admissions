@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "价格区间：{range}",
- "plans.cannotMatch": "我们目前还没有关于安静程度或社区氛围的数据，因此这些偏好没有影响您的计划。"
+ "plans.cannotMatch": "我们目前还没有关于安静程度或社区氛围的数据，因此这些偏好没有影响您的计划。",
+ "plans.lowPrio": "该宿舍楼优先接受其他国籍申请者，因此您的录取机会可能较低。请查看 ciup.fr。"
 }

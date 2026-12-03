@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "Khoảng giá: {range}",
- "plans.cannotMatch": "Chúng tôi chưa có dữ liệu về sự yên tĩnh hay không khí cộng đồng, nên những sở thích đó không ảnh hưởng đến kế hoạch của bạn."
+ "plans.cannotMatch": "Chúng tôi chưa có dữ liệu về sự yên tĩnh hay không khí cộng đồng, nên những sở thích đó không ảnh hưởng đến kế hoạch của bạn.",
+ "plans.lowPrio": "Tòa nhà này ưu tiên các quốc tịch khác, vì vậy cơ hội của bạn có thể thấp hơn. Hãy kiểm tra ciup.fr."
 }

@@ -445,5 +445,6 @@
  "docs.gate": "Connectez-vous pour cocher les éléments et enregistrer votre progression.",
  "tl.cal.empty": "Choisissez une date ci-dessus pour générer vos événements de calendrier.",
  "detail.houseRange": "Fourchette de prix : {range}",
- "plans.cannotMatch": "Nous n'avons pas encore de données sur l'ambiance ou la vie communautaire, ces préférences n'ont donc pas influencé vos plans."
+ "plans.cannotMatch": "Nous n'avons pas encore de données sur l'ambiance ou la vie communautaire, ces préférences n'ont donc pas influencé vos plans.",
+ "plans.lowPrio": "Cette maison donne la priorité à d'autres nationalités, vos chances peuvent donc être plus faibles. Vérifiez sur ciup.fr."
 }

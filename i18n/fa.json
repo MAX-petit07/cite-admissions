@@ -445,5 +445,6 @@
  "docs.gate": "Sign in to tick items and save your progress.",
  "tl.cal.empty": "Choose a date above to generate your calendar events.",
  "detail.houseRange": "محدوده قیمت: {range}",
- "plans.cannotMatch": "ما هنوز داده‌ای درباره سکوت یا فضای جمعی نداریم، بنابراین این ترجیحات بر برنامه‌های شما تأثیر نگذاشت."
+ "plans.cannotMatch": "ما هنوز داده‌ای درباره سکوت یا فضای جمعی نداریم، بنابراین این ترجیحات بر برنامه‌های شما تأثیر نگذاشت.",
+ "plans.lowPrio": "این خوابگاه به سایر ملیت‌ها اولویت می‌دهد، بنابراین شانس شما ممکن است کمتر باشد. ciup.fr را بررسی کنید."
 }
