@@ -449,5 +449,6 @@
  "plans.lowPrio": "Tòa nhà này ưu tiên các quốc tịch khác, vì vậy cơ hội của bạn có thể thấp hơn. Hãy kiểm tra ciup.fr.",
  "na.title.price": "Giá chưa được công bố",
  "na.why.price.one": "Tòa nhà này không công bố giá, nên chúng tôi không thể biết liệu nó có phù hợp với bộ lọc giá của bạn không.",
- "na.why.price.other": "Các tòa nhà này không công bố giá, nên chúng tôi không thể biết liệu chúng có phù hợp với bộ lọc giá của bạn không."
+ "na.why.price.other": "Các tòa nhà này không công bố giá, nên chúng tôi không thể biết liệu chúng có phù hợp với bộ lọc giá của bạn không.",
+ "plans.natExplain": "Nhà quốc gia của bạn là tòa nhà CIUP gắn liền với quốc tịch của bạn. Các kế hoạch dưới đây là các tòa nhà khác phù hợp với câu trả lời của bạn. Hãy kiểm tra ciup.fr để xác nhận cách đăng ký từng tòa nhà."
 }

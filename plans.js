@@ -149,6 +149,7 @@
     // one small line when the nationality has a national house
     const mine = models.filter((m) => m.route.type === "national" && m.route.countries.includes(P.country));
     const nl = $("natLine"); nl.textContent = ""; nl.hidden = !mine.length;
+    const ne = $("natExplain"); if (ne) { ne.hidden = !mine.length; ne.textContent = J.t("plans.natExplain"); }
     if (mine.length) {
       const parts = t("plans.nationalLine", { house: "\u0000" }).split("\u0000");
       nl.append(parts[0]);

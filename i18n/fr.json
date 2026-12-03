@@ -449,5 +449,6 @@
  "plans.lowPrio": "Cette maison donne la priorité à d'autres nationalités, vos chances peuvent donc être plus faibles. Vérifiez sur ciup.fr.",
  "na.title.price": "Prix non publié",
  "na.why.price.one": "Cette maison ne publie pas de prix, nous ne pouvons donc pas savoir si elle correspond à votre filtre de prix.",
- "na.why.price.other": "Ces maisons ne publient pas de prix, nous ne pouvons donc pas savoir si elles correspondent à votre filtre de prix."
+ "na.why.price.other": "Ces maisons ne publient pas de prix, nous ne pouvons donc pas savoir si elles correspondent à votre filtre de prix.",
+ "plans.natExplain": "Votre maison nationale est la maison CIUP liée à votre nationalité. Les plans ci-dessous sont d'autres maisons adaptées à vos réponses. Vérifiez sur ciup.fr comment postuler à chacune."
 }

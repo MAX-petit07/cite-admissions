@@ -207,6 +207,7 @@
 .plans__head p { margin-top: var(--s2); font-size: 1.0625rem; color: var(--muted); }
 .plans__head a, .plans__nat a, .plans__all a { color: var(--green); text-decoration: underline; }
 .plans__nat { margin-top: var(--s4); font-size: 1rem; color: var(--heading); }
+.plans__nat-explain { margin-top: var(--s2); font-size: .9375rem; color: var(--muted); }
 .plans__cannot { margin-top: var(--s3); font-size: .9375rem; color: var(--muted); font-style: italic; }
 .plan__lowprio { font-size: .875rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: var(--s3); margin-top: var(--s1); }
 .plans__grid { list-style: none; display: grid; gap: var(--s5); grid-template-columns: 1fr; margin-top: var(--s5); align-items: stretch; }

@@ -449,5 +449,6 @@
  "plans.lowPrio": "Dieses Haus gibt anderen Nationalitäten Vorrang, daher könnten Ihre Chancen geringer sein. Prüfen Sie ciup.fr.",
  "na.title.price": "Preis nicht veröffentlicht",
  "na.why.price.one": "Dieses Haus veröffentlicht keinen Preis, daher können wir nicht feststellen, ob es Ihrem Preisfilter entspricht.",
- "na.why.price.other": "Diese Häuser veröffentlichen keinen Preis, daher können wir nicht feststellen, ob sie Ihrem Preisfilter entsprechen."
+ "na.why.price.other": "Diese Häuser veröffentlichen keinen Preis, daher können wir nicht feststellen, ob sie Ihrem Preisfilter entsprechen.",
+ "plans.natExplain": "Ihr Nationalhaus ist das CIUP-Haus, das mit Ihrer Nationalität verbunden ist. Die Pläne unten sind andere Häuser, die zu Ihren Antworten passen. Prüfen Sie auf ciup.fr, wie Sie sich bei jedem bewerben."
 }

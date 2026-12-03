@@ -449,5 +449,6 @@
  "plans.lowPrio": "Bu bina diğer milliyetlere öncelik vermektedir, bu nedenle şansınız daha düşük olabilir. ciup.fr'yi kontrol edin.",
  "na.title.price": "Fiyat yayınlanmamış",
  "na.why.price.one": "Bu bina bir fiyat yayınlamıyor, bu nedenle fiyat filtrenizle eşleşip eşleşmediğini söyleyemeyiz.",
- "na.why.price.other": "Bu binalar fiyat yayınlamıyor, bu nedenle fiyat filtrenizle eşleşip eşleşmediklerini söyleyemeyiz."
+ "na.why.price.other": "Bu binalar fiyat yayınlamıyor, bu nedenle fiyat filtrenizle eşleşip eşleşmediklerini söyleyemeyiz.",
+ "plans.natExplain": "Ulusal eviniz, milliyetinizle bağlantılı CIUP evidir. Aşağıdaki planlar, yanıtlarınıza uyan diğer evlerdir. Her birine nasıl başvuracağınızı doğrulamak için ciup.fr'yi kontrol edin."
 }
