@@ -65,7 +65,15 @@
       try { o.textContent = new Intl.DateTimeFormat(J.lang() === "zh" ? "zh-Hans" : J.lang(), { month: "long" }).format(new Date(2027, i - 1, 1)); } catch (e) { o.textContent = String(i); }
       month.appendChild(o);
     }
-    if (year.options.length < 2) [2026, 2027, 2028].forEach((y) => { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); year.appendChild(o); });
+    // Populate years from current year forward (never past years) (#14)
+    const nowY = new Date().getFullYear();
+    if (year.options.length < 2) {
+      for (let y = nowY; y <= nowY + 2; y++) { const o = document.createElement("option"); o.value = String(y); o.textContent = String(y); year.appendChild(o); }
+    }
+    // Filter months: if the selected year is the current year, hide past months
+    const selYear = Number(yv) || nowY;
+    const nowM = new Date().getMonth() + 1; // 1-12
+    [...month.options].forEach((o, idx) => { if (idx === 0) return; o.hidden = selYear === nowY && Number(o.value) < nowM; });
     month.value = mv; year.value = yv;
     filterCountries();
   }
@@ -137,7 +145,14 @@
   }
 
   // ---------- events ----------
-  form.addEventListener("change", () => { collect(); updateNotes(); save(); });
+  // Re-filter months when year changes so past months are hidden (#14)
+  year.addEventListener("change", () => { buildLists(); collect(); save(); });
+  form.addEventListener("change", () => {
+    collect(); updateNotes(); save();
+    // Clear the validation error for the current step as soon as an answer is selected (#12)
+    const err = $(`.qstep[data-q="${data.step}"] .qerror`);
+    if (err) err.hidden = true;
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     collect(); save();

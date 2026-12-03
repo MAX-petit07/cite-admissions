@@ -119,7 +119,9 @@ html { scroll-behavior: smooth; }
 .answer small { display: block; font-weight: 400; color: var(--muted); }
 .qnote { margin-top: 24px; padding: 16px 24px; border-radius: var(--radius); background: var(--mint-tint); }
 .qnote a { color: var(--green); font-weight: 700; text-decoration: underline; }
-.qerror { margin-top: 16px; font-weight: 700; color: var(--heading); display: flex; gap: 8px; align-items: center; }
+.qerror { margin-top: 16px; font-weight: 700; color: var(--heading); display: flex; gap: 8px; align-items: center; min-height: 32px; }
+/* Keep the space reserved so the layout doesn't jump when the error appears/disappears */
+.qerror[hidden] { display: flex !important; visibility: hidden; }
 .qerror::before { content: "!"; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--midnight); color: var(--on-dark); display: grid; place-items: center; font-size: .875rem; }
 .qnav { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .qfield { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
