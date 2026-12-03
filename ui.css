@@ -129,7 +129,8 @@
 .orig__date { font-size: .875rem; color: var(--muted); }
 
 @media (min-width: 700px) {
-  .hbar__row { grid-template-columns: 2fr 1fr; }
+  .hbar__row { grid-template-columns: 2fr 1fr auto; }
+  .select--sort { width: auto; }
   .hgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more__body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet { width: min(560px, 100%); box-shadow: var(--shadow-2); }

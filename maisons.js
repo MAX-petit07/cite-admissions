@@ -12,7 +12,7 @@
   const clean = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   let M = null, models = [], cards = [];
-  const st = { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false };
+  const st = { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false, sort: "price-asc" };
   let filterDefs = [];   // which "More filters" exist (only those with enough data)
 
   // ---- which filters have enough data? (>= 25% of the houses)
@@ -65,6 +65,7 @@
     const num = (id) => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
     st.name = clean($("#fName").value.trim());
     st.country = $("#fCountry").value;
+    st.sort = $("#fSort") ? $("#fSort").value : "price-asc";
     if ($("#fRoomsMin")) { st.rMin = num("#fRoomsMin"); st.rMax = num("#fRoomsMax"); }
     if ($("#fPriceMin")) { st.pMin = num("#fPriceMin"); st.pMax = num("#fPriceMax"); }
     st.feats = [...document.querySelectorAll("#featList input:checked")].map((i) => i.value);
@@ -72,18 +73,34 @@
     st.dl = !!($("#fDl") && $("#fDl").checked);
   }
 
+  function sortComparator() {
+    const lo = (m) => (m.s && m.s.lowestPrice != null) ? m.s.lowestPrice : null;
+    if (st.sort === "price-desc") return (a, b) => { const pa = lo(a), pb = lo(b); return (pa == null) - (pb == null) || (pb - pa) || a.name.localeCompare(b.name); };
+    if (st.sort === "alpha") return (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+    return (a, b) => { const pa = lo(a), pb = lo(b); return (pa == null) - (pb == null) || (pa - pb) || a.name.localeCompare(b.name); }; // price-asc default
+  }
+
   let shownN = 0;
   function applyFilters() {
     readForm();
     let shown = 0, naPrice = 0, naOther = 0;
+    const visibleMain = [], visibleNaPrice = [], visibleNaOther = [];
     models.forEach((m, i) => {
       const j = judge(m), c = cards[i];
       c.main.hidden = true; c.naPrice.hidden = true; c.naOther.hidden = true;
       if (j.no) return;
-      if (j.naPrice) { c.naPrice.hidden = false; naPrice++; }
-      else if (j.naOther) { c.naOther.hidden = false; naOther++; }
-      else { c.main.hidden = false; shown++; }
+      if (j.naPrice) { visibleNaPrice.push(i); naPrice++; }
+      else if (j.naOther) { visibleNaOther.push(i); naOther++; }
+      else { visibleMain.push(i); shown++; }
     });
+    // Sort visible main cards and re-append in sorted order
+    const cmp = sortComparator();
+    visibleMain.sort((a, b) => cmp(models[a], models[b]));
+    visibleMain.forEach((i) => { cards[i].main.hidden = false; grid.appendChild(cards[i].main); });
+    visibleNaPrice.sort((a, b) => cmp(models[a], models[b]));
+    visibleNaPrice.forEach((i) => { cards[i].naPrice.hidden = false; naGridPrice.appendChild(cards[i].naPrice); });
+    visibleNaOther.sort((a, b) => cmp(models[a], models[b]));
+    visibleNaOther.forEach((i) => { cards[i].naOther.hidden = false; naGridOther.appendChild(cards[i].naOther); });
     const na = naPrice + naOther;
     shownN = shown;
     naBoxPrice.hidden = naPrice === 0;
@@ -141,13 +158,20 @@
     M.countries.map((c) => ({ c, n: J.countryName(c) })).sort((a, b) => a.n.localeCompare(b.n, J.lang())).forEach((x) => sel.appendChild(el("option", "", x.n, { value: x.c })));
     sel.value = keep || "";
   }
+  function buildSort() {
+    const sel = $("#fSort"); if (!sel) return;
+    const keep = st.sort;
+    sel.textContent = "";
+    [["price-asc", t("f.sort.priceLow")], ["price-desc", t("f.sort.priceHigh")], ["alpha", t("f.sort.alpha")]].forEach(([v, label]) => sel.appendChild(el("option", "", label, { value: v })));
+    sel.value = keep || "price-asc";
+  }
   function draw() {
     if (!M) return;
     grid.textContent = ""; naGridPrice.textContent = ""; naGridOther.textContent = "";
     cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), naPrice: UI.card(m, UI.openDetail), naOther: UI.card(m, UI.openDetail) }));
     cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.naPrice.hidden = true; c.naOther.hidden = true; grid.appendChild(c.main); naGridPrice.appendChild(c.naPrice); naGridOther.appendChild(c.naOther); });
     $("#hSub").textContent = t("houses.sub", { count: models.length });
-    buildCountries(); buildMore(); applyFilters();
+    buildCountries(); buildSort(); buildMore(); applyFilters();
   }
 
   function jumpToHash() {
@@ -176,7 +200,7 @@
     form.addEventListener("input", applyFilters);
     form.addEventListener("change", applyFilters);
     form.addEventListener("submit", (e) => e.preventDefault());
-    form.addEventListener("reset", () => { Object.assign(st, { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false }); setTimeout(applyFilters, 0); });
+    form.addEventListener("reset", () => { Object.assign(st, { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false, sort: "price-asc" }); setTimeout(() => { buildSort(); applyFilters(); }, 0); });
     $("#moreBtn").addEventListener("click", () => setMore($("#morePanel").hidden));
     $("#moreX").appendChild(J.icon("close"));
     $("#moreX").addEventListener("click", () => { setMore(false); $("#moreBtn").focus(); });
@@ -199,5 +223,5 @@
   }
 
   let started = false;
-  J.init(() => { if (!started) { started = true; load(); } else { draw(); const mb = $("#moreBtn"); if (mb) mb.firstElementChild.textContent = t($("#morePanel").hidden ? "f.more" : "f.less"); } });
+  J.init(() => { if (!started) { started = true; load(); } else { draw(); buildSort(); const mb = $("#moreBtn"); if (mb) mb.firstElementChild.textContent = t($("#morePanel").hidden ? "f.more" : "f.less"); } });
 })();

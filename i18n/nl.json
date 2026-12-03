@@ -40,8 +40,8 @@
  "f.more": "Meer filters",
  "f.less": "Minder filters",
  "f.reset": "Filters wissen",
- "f.rooms": "Aantal kamers",
- "f.price": "Prijs vanaf (€)",
+ "f.rooms": "Kamers in het hele huis",
+ "f.price": "Prijsbereik (€)",
  "f.min": "Min.",
  "f.max": "Max.",
  "f.features": "Kamerkenmerken",
@@ -450,5 +450,9 @@
  "na.title.price": "Prijs niet gepubliceerd",
  "na.why.price.one": "Dit huis publiceert geen prijs, dus we kunnen niet zeggen of het overeenkomt met uw prijsfilter.",
  "na.why.price.other": "Deze huizen publiceren geen prijs, dus we kunnen niet zeggen of ze overeenkomen met uw prijsfilter.",
- "plans.natExplain": "Uw nationaal huis is het CIUP-huis dat aan uw nationaliteit is gekoppeld. De onderstaande plannen zijn andere huizen die bij uw antwoorden passen. Controleer op ciup.fr hoe u bij elk solliciteert."
+ "plans.natExplain": "Uw nationaal huis is het CIUP-huis dat aan uw nationaliteit is gekoppeld. De onderstaande plannen zijn andere huizen die bij uw antwoorden passen. Controleer op ciup.fr hoe u bij elk solliciteert.",
+ "f.sort.label": "Sorteren",
+ "f.sort.priceLow": "Prijs: oplopend",
+ "f.sort.priceHigh": "Prijs: aflopend",
+ "f.sort.alpha": "A–Z"
 }

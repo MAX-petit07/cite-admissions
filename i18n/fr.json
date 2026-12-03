@@ -40,8 +40,8 @@
  "f.more": "Plus de filtres",
  "f.less": "Moins de filtres",
  "f.reset": "Réinitialiser les filtres",
- "f.rooms": "Nombre de chambres",
- "f.price": "Prix à partir de (€)",
+ "f.rooms": "Chambres dans toute la maison",
+ "f.price": "Fourchette de prix (€)",
  "f.min": "Min",
  "f.max": "Max",
  "f.features": "Équipements des chambres",
@@ -450,5 +450,9 @@
  "na.title.price": "Prix non publié",
  "na.why.price.one": "Cette maison ne publie pas de prix, nous ne pouvons donc pas savoir si elle correspond à votre filtre de prix.",
  "na.why.price.other": "Ces maisons ne publient pas de prix, nous ne pouvons donc pas savoir si elles correspondent à votre filtre de prix.",
- "plans.natExplain": "Votre maison nationale est la maison CIUP liée à votre nationalité. Les plans ci-dessous sont d'autres maisons adaptées à vos réponses. Vérifiez sur ciup.fr comment postuler à chacune."
+ "plans.natExplain": "Votre maison nationale est la maison CIUP liée à votre nationalité. Les plans ci-dessous sont d'autres maisons adaptées à vos réponses. Vérifiez sur ciup.fr comment postuler à chacune.",
+ "f.sort.label": "Trier",
+ "f.sort.priceLow": "Prix : croissant",
+ "f.sort.priceHigh": "Prix : décroissant",
+ "f.sort.alpha": "A–Z"
 }

@@ -40,8 +40,8 @@
  "f.more": "更多筛选",
  "f.less": "收起筛选",
  "f.reset": "重置筛选",
- "f.rooms": "房间数量",
- "f.price": "价格起（€）",
+ "f.rooms": "整栋楼的房间数",
+ "f.price": "价格范围（€）",
  "f.min": "最小",
  "f.max": "最大",
  "f.features": "房间设施",
@@ -450,5 +450,9 @@
  "na.title.price": "价格未公布",
  "na.why.price.one": "该宿舍楼未公布价格，因此我们无法判断它是否符合您的价格筛选条件。",
  "na.why.price.other": "这些宿舍楼未公布价格，因此我们无法判断它们是否符合您的价格筛选条件。",
- "plans.natExplain": "您的国家馆是与您国籍相关联的CIUP宿舍楼。以下计划是其他符合您答案的宿舍楼。请在 ciup.fr 上确认如何向每个宿舍楼申请。"
+ "plans.natExplain": "您的国家馆是与您国籍相关联的CIUP宿舍楼。以下计划是其他符合您答案的宿舍楼。请在 ciup.fr 上确认如何向每个宿舍楼申请。",
+ "f.sort.label": "排序",
+ "f.sort.priceLow": "价格：从低到高",
+ "f.sort.priceHigh": "价格：从高到低",
+ "f.sort.alpha": "A–Z"
 }

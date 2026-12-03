@@ -40,8 +40,8 @@
  "f.more": "Vichujio zaidi",
  "f.less": "Vichujio vichache",
  "f.reset": "Weka upya vichujio",
- "f.rooms": "Idadi ya vyumba",
- "f.price": "Bei kuanzia (€)",
+ "f.rooms": "Vyumba katika nyumba nzima",
+ "f.price": "Masafa ya bei (€)",
  "f.min": "Chini",
  "f.max": "Juu",
  "f.features": "Vifaa vya chumba",
@@ -450,5 +450,9 @@
  "na.title.price": "Bei haijachapishwa",
  "na.why.price.one": "Nyumba hii haichapishi bei, kwa hivyo hatuwezi kujua kama inaendana na kichujio chako cha bei.",
  "na.why.price.other": "Nyumba hizi hazicharachapishi bei, kwa hivyo hatuwezi kujua kama zinaendana na kichujio chako cha bei.",
- "plans.natExplain": "Nyumba yako ya kitaifa ni nyumba ya CIUP iliyounganishwa na utaifa wako. Mipango iliyo chini ni nyumba nyingine zinazolingana na majibu yako. Angalia ciup.fr kuthibitisha jinsi ya kuomba kwa kila moja."
+ "plans.natExplain": "Nyumba yako ya kitaifa ni nyumba ya CIUP iliyounganishwa na utaifa wako. Mipango iliyo chini ni nyumba nyingine zinazolingana na majibu yako. Angalia ciup.fr kuthibitisha jinsi ya kuomba kwa kila moja.",
+ "f.sort.label": "Panga",
+ "f.sort.priceLow": "Bei: chini hadi juu",
+ "f.sort.priceHigh": "Bei: juu hadi chini",
+ "f.sort.alpha": "A–Z"
 }
