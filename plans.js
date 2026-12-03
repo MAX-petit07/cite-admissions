@@ -55,11 +55,11 @@
     const within = (r) => max == null || max === Infinity || (r.price != null && r.price <= max);
 
     // Plan A: highest-priority, all prefs matched, lowest price
-    // Plan C: next candidate with all prefs matched
-    // Plan B: best within-budget option with partial match (or cheapest if no prefs)
+    // Plan C: next candidate with all prefs matched AND equal chances (lp=false) — never a lower-priority house
+    // Plan B: best within-budget option with partial match (or cheapest if no prefs); may be lp
     const all = rows.filter((r) => r.missing.length === 0).sort(byPriorityThenPrice);
     const A_ = all[0] || null;
-    const C_ = all.find((r) => r !== A_) || null;
+    const C_ = all.find((r) => r !== A_ && !r.lp) || null;
     let B_ = null;
     if (M.length) {
       B_ = rows.filter((r) => r !== A_ && r !== C_ && r.missing.length >= 1 && within(r)).sort((a, b) => (a.lp ? 1 : 0) - (b.lp ? 1 : 0) || b.ok.length - a.ok.length || byPriorityThenPrice(a, b))[0] || null;
