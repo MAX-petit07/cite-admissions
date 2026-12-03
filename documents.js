@@ -21,7 +21,7 @@
     if (!house) return;
     const back = $("docBack"); back.textContent = ""; back.appendChild(J.icon("back", "icon icon--dir")); back.appendChild(el("span", "", t("hs.back")));
     back.href = "house.html?id=" + encodeURIComponent(houseId);
-    const prev = $("docPrev"); if (prev) { prev.textContent = ""; prev.appendChild(J.icon("back", "icon icon--dir")); prev.appendChild(el("span", "", t("hs.back"))); prev.href = "house.html?id=" + encodeURIComponent(houseId); }
+    const prev = $("docPrev"); if (prev) { prev.textContent = "← " + t("hs.back"); prev.href = "house.html?id=" + encodeURIComponent(houseId); }
     $("docHouse").textContent = house.name;
     const g = $("docGroups"); g.textContent = "";
     GROUPS.forEach((grp) => {
@@ -42,7 +42,7 @@
     more.hidden = false; more.textContent = "";
     more.append(t("docs.more") + " ");
     const a = el("a", "", t("detail.seeOfficial") + " ↗", { href: house.ciupUrl, target: "_blank", rel: "noopener" }); more.appendChild(a);
-    const f = $("docForm"); f.textContent = ""; f.appendChild(el("span", "", t("docs.nextApply"))); f.appendChild(J.icon("arrow", "icon icon--dir"));
+    const f = $("docForm"); f.textContent = t("docs.nextApply") + " →";
     // Show a sign-in prompt for logged-out visitors
     const gate = $("docGate");
     if (gate) gate.hidden = !!user;
