@@ -19,8 +19,6 @@
 
   function draw() {
     if (!house) return;
-    const back = $("docBack"); back.textContent = ""; back.appendChild(J.icon("back", "icon icon--dir")); back.appendChild(el("span", "", t("hs.back")));
-    back.href = "house.html?id=" + encodeURIComponent(houseId);
     const prev = $("docPrev"); if (prev) { prev.textContent = "← " + t("hs.back"); prev.href = "house.html?id=" + encodeURIComponent(houseId); }
     $("docHouse").textContent = house.name;
     const g = $("docGroups"); g.textContent = "";
