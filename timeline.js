@@ -52,8 +52,8 @@
       const answerBy = shift(arrival, -15);
       return [
         { date: now,      title: "Start CIUP application – Steps 1–3",        desc: "Check eligibility, choose your route and prepare your ID copy and photo.", url: "https://www.ciup.fr/en/apply-for-accommodation/" },
-        { date: applyBy,  title: isSep ? "Complete CIUP application (→ April)" : "Complete CIUP application", desc: "Submit at bienvenue.ciup.fr/questionnaire. September arrivals: complete in April.", url: "https://bienvenue.ciup.fr/questionnaire/" },
-        { date: answerBy, title: "CIUP answer expected",                       desc: "No offer ~15 days around your arrival date likely means your application was not accepted.", url: "https://www.ciup.fr/contact/" },
+        { date: applyBy,  title: "Complete CIUP application", desc: "Submit at bienvenue.ciup.fr/questionnaire." + (isSep ? " September arrivals: check the April deadline on ciup.fr." : ""), url: "https://bienvenue.ciup.fr/questionnaire/" },
+        { date: answerBy, title: "Last day to receive an offer",               desc: "If no offer arrives by 15 days before your arrival date, the application was likely not accepted. Check ciup.fr/contact.", url: "https://www.ciup.fr/contact/" },
         { date: arrival,  title: "Target arrival at CIUP – Paris",             desc: "Target move-in at the Cite internationale universitaire de Paris, 17 boulevard Jourdan, 75014 Paris.", url: "https://www.ciup.fr" },
       ];
     }
