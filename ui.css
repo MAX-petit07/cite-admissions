@@ -119,6 +119,7 @@
 .rt__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
 .rt__name { font-size: 1rem; font-weight: 800; color: var(--heading); }
 .rt__price { font-size: 1rem; font-weight: 800; color: var(--heading); }
+.rt__house-range { font-size: .9375rem; font-weight: 600; color: var(--heading); }
 .rt__size { font-size: .9375rem; color: var(--muted); }
 .orig { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .orig summary { cursor: pointer; padding: var(--s4); min-height: 48px; font-weight: 700; color: var(--heading); list-style-position: inside; }

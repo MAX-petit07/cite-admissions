@@ -139,18 +139,29 @@
     const rp = el("section", "dsec"); rp.appendChild(el("h3", "", t("detail.roomsPrices")));
     const types = s.roomTypes || [];
     if (!types.length) { const p = el("p", "dl__na"); p.append(t("detail.na") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p); }
-    let missing = false;
+    // House-level price range shown once — CIUP publishes one range per house, not per room type
+    const pricedOffers = m.offers.filter((o) => o.min != null);
+    if (pricedOffers.length && types.length) {
+      const lo = Math.min(...pricedOffers.map((o) => o.min));
+      const hi = Math.max(...pricedOffers.map((o) => o.min));
+      const ps = [...new Set(pricedOffers.map((o) => o.period).filter(Boolean))];
+      const period = ps.length === 1 ? ps[0] : null;
+      const nums = lo === hi ? J.fmtPrice(lo) : J.fmtPrice(lo) + "–" + J.fmtPrice(hi);
+      const range = period ? nums + "/" + period : nums;
+      rp.appendChild(el("p", "rt__house-range", t("detail.houseRange", { range })));
+    } else if (!pricedOffers.length && types.length) {
+      const p = el("p", "dl__na"); p.append(t("detail.priceNa") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p);
+    }
     types.forEach((r) => {
       const box = el("div", "rt");
       const head = el("div", "rt__head");
       head.appendChild(el("span", "rt__name", roomName(r.key)));
-      if (r.priceFrom != null) head.appendChild(el("span", "rt__price", priceText(r.priceFrom, r.pricePeriod))); else missing = true;
+      // Price is shown at house level above, not per room type
       box.appendChild(head);
       const sz = sizeText(r.sizeM2); if (sz) box.appendChild(el("span", "rt__size", sz));
       if (r.equipment.length) box.appendChild(chips(r.equipment, 8));
       rp.appendChild(box);
     });
-    if (missing) { const p = el("p", "dl__na"); p.append(t("detail.priceNa") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p); }
     frag.appendChild(rp);
 
     // original text: the only place raw French appears. Closed by default.
