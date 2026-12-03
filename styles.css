@@ -256,6 +256,11 @@ body.noscroll { overflow: hidden; }
   .langpanel--first { max-height: none; height: 100%; border-radius: 0; }
 }
 .footer__translated { width: 100%; font-size: .9rem; color: var(--on-dark-muted); }
+.footer__links { width: 100%; font-size: .9rem; color: var(--on-dark-muted); }
+.prose { max-width: 44em; padding-top: var(--s6); padding-bottom: var(--s7); }
+.prose h1 { font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem); font-weight: 800; margin-bottom: var(--s5); }
+.prose h2 { font-size: 1.1875rem; font-weight: 700; margin-top: var(--s5); margin-bottom: var(--s2); }
+.prose p { color: var(--body); margin-bottom: var(--s3); line-height: 1.65; }
 .linkbtn--footer { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; color: var(--mint); text-decoration: underline; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
 html[data-script] body, html[data-script] button, html[data-script] input { font-family: "Plus Jakarta Sans", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Thai", system-ui, sans-serif; }

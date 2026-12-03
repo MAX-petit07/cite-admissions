@@ -369,6 +369,13 @@
     const d = el("p", "footer__disclaimer"); d.appendChild(document.createTextNode(t("footer.disclaimer") + " "));
     d.appendChild(el("a", "", "ciup.fr", { href: "https://www.ciup.fr", target: "_blank", rel: "noopener" })); d.appendChild(document.createTextNode("."));
     inner.appendChild(d);
+    const links = el("p", "footer__links");
+    links.appendChild(el("a", "", t("nav.about"), { href: "about.html" }));
+    links.appendChild(document.createTextNode(" · "));
+    links.appendChild(el("a", "", t("nav.contact"), { href: "contact.html" }));
+    links.appendChild(document.createTextNode(" · "));
+    links.appendChild(el("a", "", t("nav.privacy"), { href: "privacy.html" }));
+    inner.appendChild(links);
     if (lang !== "en") {
       const tr = el("p", "footer__translated"); tr.appendChild(document.createTextNode(t("footer.translated") + " "));
       const b = el("button", "linkbtn linkbtn--footer", t("footer.switchEn"), { type: "button", lang: "en", dir: "ltr" });
