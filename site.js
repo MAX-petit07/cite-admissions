@@ -366,11 +366,6 @@
     const p = el("p"); p.appendChild(document.createTextNode(t("footer.tagline"))); p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(t("footer.project")));
     brand.appendChild(p);
     inner.appendChild(brand);
-    const off = el("div", "official");
-    const a = el("a", "official__logo", null, { href: "https://www.ciup.fr", target: "_blank", rel: "noopener", "aria-label": t("footer.ciupLink") });
-    const img = el("img", "", null, { src: "images/ciup-logo.png", alt: "Cité internationale universitaire de Paris", loading: "lazy" });
-    img.addEventListener("error", () => img.replaceWith(document.createTextNode("ciup.fr")));
-    a.appendChild(img); off.appendChild(a); inner.appendChild(off);
     const d = el("p", "footer__disclaimer"); d.appendChild(document.createTextNode(t("footer.disclaimer") + " "));
     d.appendChild(el("a", "", "ciup.fr", { href: "https://www.ciup.fr", target: "_blank", rel: "noopener" })); d.appendChild(document.createTextNode("."));
     inner.appendChild(d);
