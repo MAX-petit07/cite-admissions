@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Preis: aufsteigend",
  "f.sort.priceHigh": "Preis: absteigend",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Einige Details sind nicht veröffentlicht."
+ "detail.someNa": "Einige Details sind nicht veröffentlicht.",
+ "docs.formNote": "Das offizielle Formular kann weitere Dokumente verlangen. Prüfen Sie es vor der Bewerbung."
 }

@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Price: low to high",
  "f.sort.priceHigh": "Price: high to low",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Some details are not published."
+ "detail.someNa": "Some details are not published.",
+ "docs.formNote": "The official form may ask for other documents. Check it before you apply."
 }

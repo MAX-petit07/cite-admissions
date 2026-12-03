@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Fiyat: artan",
  "f.sort.priceHigh": "Fiyat: azalan",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Bazı ayrıntılar yayınlanmamıştır."
+ "detail.someNa": "Bazı ayrıntılar yayınlanmamıştır.",
+ "docs.formNote": "Resmi form başka belgeler isteyebilir. Başvurmadan önce kontrol edin."
 }

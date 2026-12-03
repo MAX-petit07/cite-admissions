@@ -455,5 +455,6 @@
  "f.sort.priceLow": "价格：从低到高",
  "f.sort.priceHigh": "价格：从高到低",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "部分详情未公布。"
+ "detail.someNa": "部分详情未公布。",
+ "docs.formNote": "官方表格可能要求提供其他文件。申请前请仔细查看。"
 }

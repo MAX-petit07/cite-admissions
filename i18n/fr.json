@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Prix : croissant",
  "f.sort.priceHigh": "Prix : décroissant",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Certaines informations ne sont pas publiées."
+ "detail.someNa": "Certaines informations ne sont pas publiées.",
+ "docs.formNote": "Le formulaire officiel peut demander d'autres documents. Vérifiez-le avant de postuler."
 }

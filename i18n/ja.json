@@ -455,5 +455,6 @@
  "f.sort.priceLow": "料金：安い順",
  "f.sort.priceHigh": "料金：高い順",
  "f.sort.alpha": "あ–ん",
- "detail.someNa": "一部の情報は公開されていません。"
+ "detail.someNa": "一部の情報は公開されていません。",
+ "docs.formNote": "公式フォームには他の書類が必要な場合があります。申請前に確認してください。"
 }

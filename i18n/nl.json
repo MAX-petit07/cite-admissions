@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Prijs: oplopend",
  "f.sort.priceHigh": "Prijs: aflopend",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Sommige details zijn niet gepubliceerd."
+ "detail.someNa": "Sommige details zijn niet gepubliceerd.",
+ "docs.formNote": "Het officiële formulier kan om andere documenten vragen. Controleer het voordat u solliciteert."
 }

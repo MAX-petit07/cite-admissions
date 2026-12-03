@@ -290,6 +290,7 @@
 .dcheck { display: flex; align-items: center; gap: var(--s3); min-height: 52px; font-size: 1rem; color: var(--heading); font-weight: 600; cursor: pointer; }
 .dcheck input { width: 24px; height: 24px; accent-color: var(--green); flex-shrink: 0; }
 .dcheck input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.docs__formNote { margin-top: var(--s4); font-size: .9375rem; color: var(--muted); }
 .docs__how { margin-top: var(--s5); display: grid; gap: var(--s1); }
 .docs__how h2 { font-size: 1.0625rem; font-weight: 800; }
 .docs__more { margin-top: var(--s4); font-size: .9375rem; color: var(--muted); }

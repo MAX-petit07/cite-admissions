@@ -455,5 +455,6 @@
  "f.sort.priceLow": "Cena: rosnąco",
  "f.sort.priceHigh": "Cena: malejąco",
  "f.sort.alpha": "A–Z",
- "detail.someNa": "Niektóre szczegóły nie są opublikowane."
+ "detail.someNa": "Niektóre szczegóły nie są opublikowane.",
+ "docs.formNote": "Oficjalny formularz może wymagać innych dokumentów. Sprawdź go przed aplikowaniem."
 }
