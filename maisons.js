@@ -37,12 +37,11 @@
   }
 
   function judge(m) {
-    let no = false, naPrice = false, naOther = false;
+    let no = false, naPrice = false, naOther = false, natMatch = false;
     if (st.name && !clean(m.name).includes(st.name)) { no = true; }
-    // unknown route = open to all nationalities → always a match for nationality filter
+    // nationality filter: exact national-house match sorts to top; all other houses still shown
     if (!no && st.country) {
-      const isMatch = m.route.type === "unknown" || (m.route.type === "national" && m.route.countries.includes(st.country));
-      if (!isMatch) no = true;
+      natMatch = m.route.type === "national" && m.route.countries.includes(st.country);
     }
     const inR = (v, lo, hi) => (lo == null || v >= lo) && (hi == null || v <= hi);
     if (!no && (st.rMin != null || st.rMax != null)) {
@@ -57,7 +56,7 @@
     if (!no && st.proc && !(m.s && m.s.hasApplicationProcess)) no = true;
     if (!no && st.dl && !(m.s && m.s.deadline)) no = true;
     if (naPrice) naOther = false; // price na takes priority in display
-    return { no, naPrice, naOther };
+    return { no, naPrice, naOther, natMatch };
   }
   const activeNames = () => { const n = []; if (st.country) n.push(t("f.nat")); if (st.rMin != null || st.rMax != null) n.push(t("f.rooms")); if (st.pMin != null || st.pMax != null) n.push(t("f.price")); if (st.feats.length) n.push(t("f.features")); return n; };
 
@@ -85,17 +84,19 @@
     readForm();
     let shown = 0, naPrice = 0, naOther = 0;
     const visibleMain = [], visibleNaPrice = [], visibleNaOther = [];
+    const natMatchSet = new Set();
     models.forEach((m, i) => {
       const j = judge(m), c = cards[i];
       c.main.hidden = true; c.naPrice.hidden = true; c.naOther.hidden = true;
       if (j.no) return;
+      if (j.natMatch) natMatchSet.add(i);
       if (j.naPrice) { visibleNaPrice.push(i); naPrice++; }
       else if (j.naOther) { visibleNaOther.push(i); naOther++; }
       else { visibleMain.push(i); shown++; }
     });
-    // Sort visible main cards and re-append in sorted order
+    // Nationality-matched houses first; within each group sort by the chosen comparator
     const cmp = sortComparator();
-    visibleMain.sort((a, b) => cmp(models[a], models[b]));
+    visibleMain.sort((a, b) => (natMatchSet.has(a) ? 0 : 1) - (natMatchSet.has(b) ? 0 : 1) || cmp(models[a], models[b]));
     visibleMain.forEach((i) => { cards[i].main.hidden = false; grid.appendChild(cards[i].main); });
     visibleNaPrice.sort((a, b) => cmp(models[a], models[b]));
     visibleNaPrice.forEach((i) => { cards[i].naPrice.hidden = false; naGridPrice.appendChild(cards[i].naPrice); });
