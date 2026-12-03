@@ -4,13 +4,15 @@
   "use strict";
   const J = window.Jourdan, UI = window.HouseUI;
   const $ = (s, r = document) => r.querySelector(s);
-  const grid = $("#hGrid"), naGrid = $("#naGrid"), naBox = $("#naBox"), empty = $("#hEmpty"), form = $("#filters");
+  const grid = $("#hGrid"), empty = $("#hEmpty"), form = $("#filters");
+  const naBoxPrice = $("#naBoxPrice"), naGridPrice = $("#naGridPrice");
+  const naBoxOther = $("#naBoxOther"), naGridOther = $("#naGridOther");
   if (!grid || !window.HouseModel) return;
   const el = UI.el, t = (k, v) => J.t(k, v);
   const clean = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   let M = null, models = [], cards = [];
-  const st = { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false };
+  const st = { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false, sort: "price-asc" };
   let filterDefs = [];   // which "More filters" exist (only those with enough data)
 
   // ---- which filters have enough data? (>= 25% of the houses)
@@ -35,16 +37,26 @@
   }
 
   function judge(m) {
-    const res = [];
-    if (st.name) res.push(clean(m.name).includes(st.name) ? "yes" : "no");
-    if (st.country) res.push(m.route.type === "unknown" ? "na" : (m.route.type === "national" && m.route.countries.includes(st.country)) ? "yes" : "no");
+    let no = false, naPrice = false, naOther = false, natMatch = false;
+    if (st.name && !clean(m.name).includes(st.name)) { no = true; }
+    // nationality filter: exact national-house match sorts to top; all other houses still shown
+    if (!no && st.country) {
+      natMatch = m.route.type === "national" && m.route.countries.includes(st.country);
+    }
     const inR = (v, lo, hi) => (lo == null || v >= lo) && (hi == null || v <= hi);
-    if (st.rMin != null || st.rMax != null) res.push(!m.rooms ? "na" : inR(m.rooms.value, st.rMin, st.rMax) ? "yes" : "no");
-    if (st.pMin != null || st.pMax != null) res.push(!m.s || m.s.lowestPrice == null ? "na" : inR(m.s.lowestPrice, st.pMin, st.pMax) ? "yes" : "no");
-    if (st.feats.length) res.push(!m.s || !m.s.roomTypes.length ? "na" : st.feats.every((k) => m.s.featureChips.includes(k)) ? "yes" : "no");
-    if (st.proc) res.push(m.s && m.s.hasApplicationProcess ? "yes" : "no");
-    if (st.dl) res.push(m.s && m.s.deadline ? "yes" : "no");
-    return { no: res.includes("no"), na: res.includes("na") };
+    if (!no && (st.rMin != null || st.rMax != null)) {
+      if (!m.rooms) naOther = true; else if (!inR(m.rooms.value, st.rMin, st.rMax)) no = true;
+    }
+    if (!no && (st.pMin != null || st.pMax != null)) {
+      if (!m.s || m.s.lowestPrice == null) naPrice = true; else if (!inR(m.s.lowestPrice, st.pMin, st.pMax)) no = true;
+    }
+    if (!no && st.feats.length) {
+      if (!m.s || !m.s.roomTypes.length) naOther = true; else if (!st.feats.every((k) => m.s.featureChips.includes(k))) no = true;
+    }
+    if (!no && st.proc && !(m.s && m.s.hasApplicationProcess)) no = true;
+    if (!no && st.dl && !(m.s && m.s.deadline)) no = true;
+    if (naPrice) naOther = false; // price na takes priority in display
+    return { no, naPrice, naOther, natMatch };
   }
   const activeNames = () => { const n = []; if (st.country) n.push(t("f.nat")); if (st.rMin != null || st.rMax != null) n.push(t("f.rooms")); if (st.pMin != null || st.pMax != null) n.push(t("f.price")); if (st.feats.length) n.push(t("f.features")); return n; };
 
@@ -52,6 +64,7 @@
     const num = (id) => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
     st.name = clean($("#fName").value.trim());
     st.country = $("#fCountry").value;
+    st.sort = $("#fSort") ? $("#fSort").value : "price-asc";
     if ($("#fRoomsMin")) { st.rMin = num("#fRoomsMin"); st.rMax = num("#fRoomsMax"); }
     if ($("#fPriceMin")) { st.pMin = num("#fPriceMin"); st.pMax = num("#fPriceMax"); }
     st.feats = [...document.querySelectorAll("#featList input:checked")].map((i) => i.value);
@@ -59,19 +72,42 @@
     st.dl = !!($("#fDl") && $("#fDl").checked);
   }
 
+  function sortComparator() {
+    const lo = (m) => (m.s && m.s.lowestPrice != null) ? m.s.lowestPrice : null;
+    if (st.sort === "price-desc") return (a, b) => { const pa = lo(a), pb = lo(b); return (pa == null) - (pb == null) || (pb - pa) || a.name.localeCompare(b.name); };
+    if (st.sort === "alpha") return (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+    return (a, b) => { const pa = lo(a), pb = lo(b); return (pa == null) - (pb == null) || (pa - pb) || a.name.localeCompare(b.name); }; // price-asc default
+  }
+
   let shownN = 0;
   function applyFilters() {
     readForm();
-    let shown = 0, na = 0;
+    let shown = 0, naPrice = 0, naOther = 0;
+    const visibleMain = [], visibleNaPrice = [], visibleNaOther = [];
+    const natMatchSet = new Set();
     models.forEach((m, i) => {
       const j = judge(m), c = cards[i];
-      c.main.hidden = true; c.na.hidden = true;
+      c.main.hidden = true; c.naPrice.hidden = true; c.naOther.hidden = true;
       if (j.no) return;
-      if (j.na) { c.na.hidden = false; na++; } else { c.main.hidden = false; shown++; }
+      if (j.natMatch) natMatchSet.add(i);
+      if (j.naPrice) { visibleNaPrice.push(i); naPrice++; }
+      else if (j.naOther) { visibleNaOther.push(i); naOther++; }
+      else { visibleMain.push(i); shown++; }
     });
+    // Nationality-matched houses first; within each group sort by the chosen comparator
+    const cmp = sortComparator();
+    visibleMain.sort((a, b) => (natMatchSet.has(a) ? 0 : 1) - (natMatchSet.has(b) ? 0 : 1) || cmp(models[a], models[b]));
+    visibleMain.forEach((i) => { cards[i].main.hidden = false; grid.appendChild(cards[i].main); });
+    visibleNaPrice.sort((a, b) => cmp(models[a], models[b]));
+    visibleNaPrice.forEach((i) => { cards[i].naPrice.hidden = false; naGridPrice.appendChild(cards[i].naPrice); });
+    visibleNaOther.sort((a, b) => cmp(models[a], models[b]));
+    visibleNaOther.forEach((i) => { cards[i].naOther.hidden = false; naGridOther.appendChild(cards[i].naOther); });
+    const na = naPrice + naOther;
     shownN = shown;
-    naBox.hidden = na === 0;
-    $("#naWhy").textContent = na ? t("na.why", { count: na }) : "";
+    naBoxPrice.hidden = naPrice === 0;
+    naBoxOther.hidden = naOther === 0;
+    if (naPrice) $("#naWhyPrice").textContent = t("na.why.price", { count: naPrice });
+    if (naOther) $("#naWhyOther").textContent = t("na.why", { count: naOther });
     empty.hidden = shown + na !== 0;
     grid.hidden = shown === 0;
     $("#hCount").textContent = t("f.result", { count: shown }) + (na ? " · " + t("f.resultNa", { count: na }) : "");
@@ -123,13 +159,20 @@
     M.countries.map((c) => ({ c, n: J.countryName(c) })).sort((a, b) => a.n.localeCompare(b.n, J.lang())).forEach((x) => sel.appendChild(el("option", "", x.n, { value: x.c })));
     sel.value = keep || "";
   }
+  function buildSort() {
+    const sel = $("#fSort"); if (!sel) return;
+    const keep = st.sort;
+    sel.textContent = "";
+    [["price-asc", t("f.sort.priceLow")], ["price-desc", t("f.sort.priceHigh")], ["alpha", t("f.sort.alpha")]].forEach(([v, label]) => sel.appendChild(el("option", "", label, { value: v })));
+    sel.value = keep || "price-asc";
+  }
   function draw() {
     if (!M) return;
-    grid.textContent = ""; naGrid.textContent = "";
-    cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), na: UI.card(m, UI.openDetail) }));
-    cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.na.hidden = true; grid.appendChild(c.main); naGrid.appendChild(c.na); });
+    grid.textContent = ""; naGridPrice.textContent = ""; naGridOther.textContent = "";
+    cards = models.map((m) => ({ main: UI.card(m, UI.openDetail), naPrice: UI.card(m, UI.openDetail), naOther: UI.card(m, UI.openDetail) }));
+    cards.forEach((c, i) => { c.main.id = "h-" + models[i].id; c.naPrice.hidden = true; c.naOther.hidden = true; grid.appendChild(c.main); naGridPrice.appendChild(c.naPrice); naGridOther.appendChild(c.naOther); });
     $("#hSub").textContent = t("houses.sub", { count: models.length });
-    buildCountries(); buildMore(); applyFilters();
+    buildCountries(); buildSort(); buildMore(); applyFilters();
   }
 
   function jumpToHash() {
@@ -158,7 +201,7 @@
     form.addEventListener("input", applyFilters);
     form.addEventListener("change", applyFilters);
     form.addEventListener("submit", (e) => e.preventDefault());
-    form.addEventListener("reset", () => { Object.assign(st, { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false }); setTimeout(applyFilters, 0); });
+    form.addEventListener("reset", () => { Object.assign(st, { name: "", country: "", rMin: null, rMax: null, pMin: null, pMax: null, feats: [], proc: false, dl: false, sort: "price-asc" }); setTimeout(() => { buildSort(); applyFilters(); }, 0); });
     $("#moreBtn").addEventListener("click", () => setMore($("#morePanel").hidden));
     $("#moreX").appendChild(J.icon("close"));
     $("#moreX").addEventListener("click", () => { setMore(false); $("#moreBtn").focus(); });
@@ -181,5 +224,5 @@
   }
 
   let started = false;
-  J.init(() => { if (!started) { started = true; load(); } else { draw(); const mb = $("#moreBtn"); if (mb) mb.firstElementChild.textContent = t($("#morePanel").hidden ? "f.more" : "f.less"); } });
+  J.init(() => { if (!started) { started = true; load(); } else { draw(); buildSort(); const mb = $("#moreBtn"); if (mb) mb.firstElementChild.textContent = t($("#morePanel").hidden ? "f.more" : "f.less"); } });
 })();

@@ -124,46 +124,65 @@
     top.appendChild(links);
     frag.appendChild(top);
 
-    // at a glance: five rows, each shown only with its value, otherwise "Not published. See the official page"
+    // at a glance: five rows — when 2+ are unpublished, merge into one note instead of repeating "Not published"
     const g = el("section", "dsec"); g.appendChild(el("h3", "", t("detail.glance")));
     const dl = el("div", "dl");
-    dl.appendChild(row(t("detail.rooms"), m.rooms ? J.fmtNum(m.rooms.value) : naLine(m)));
-    dl.appendChild(row(t("detail.nationalities"), m.nationalities ? J.fmtNum(m.nationalities.value) : naLine(m)));
-    dl.appendChild(row(t("detail.deadline"), s.deadline ? J.fmtDayMonth(s.deadline.day, s.deadline.month, s.deadline.year) : naLine(m)));
-    const proc = s.hasApplicationProcess ? (() => { const sp = el("span"); sp.appendChild(link(t("detail.processYes") + " ↗", ((m.apply[0] || m.applyAll[0] || {}).sourceUrl) || m.ciupUrl)); return sp; })() : naLine(m);
-    dl.appendChild(row(t("detail.process"), proc));
-    dl.appendChild(row(t("detail.contact"), m.email ? link(m.email.value, "mailto:" + m.email.value, "", false) : naLine(m)));
+    const procLink = s.hasApplicationProcess ? (() => { const sp = el("span"); sp.appendChild(link(t("detail.processYes") + " ↗", ((m.apply[0] || m.applyAll[0] || {}).sourceUrl) || m.ciupUrl)); return sp; })() : null;
+    const rowDefs = [
+      { label: t("detail.rooms"),        val: m.rooms      ? J.fmtNum(m.rooms.value)                                                            : null },
+      { label: t("detail.nationalities"),val: m.nationalities ? J.fmtNum(m.nationalities.value)                                                 : null },
+      { label: t("detail.deadline"),     val: s.deadline   ? J.fmtDayMonth(s.deadline.day, s.deadline.month, s.deadline.year)                   : null },
+      { label: t("detail.process"),      val: procLink },
+      { label: t("detail.contact"),      val: m.email      ? link(m.email.value, "mailto:" + m.email.value, "", false)                           : null },
+    ];
+    const naCount = rowDefs.filter((r) => r.val === null).length;
+    rowDefs.forEach((r) => {
+      if (r.val !== null) dl.appendChild(row(r.label, r.val));
+      else if (naCount < 2) dl.appendChild(row(r.label, naLine(m)));
+    });
+    if (naCount >= 2) { const p = el("p", "dl__na"); p.append(t("detail.someNa") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); dl.appendChild(p); }
     g.appendChild(dl); frag.appendChild(g);
 
     // rooms and prices
     const rp = el("section", "dsec"); rp.appendChild(el("h3", "", t("detail.roomsPrices")));
     const types = s.roomTypes || [];
     if (!types.length) { const p = el("p", "dl__na"); p.append(t("detail.na") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p); }
-    let missing = false;
+    // House-level price range shown once — CIUP publishes one range per house, not per room type
+    const pricedOffers = m.offers.filter((o) => o.min != null);
+    if (pricedOffers.length && types.length) {
+      const lo = Math.min(...pricedOffers.map((o) => o.min));
+      const hi = Math.max(...pricedOffers.map((o) => o.min));
+      const ps = [...new Set(pricedOffers.map((o) => o.period).filter(Boolean))];
+      const period = ps.length === 1 ? ps[0] : null;
+      const nums = lo === hi ? J.fmtPrice(lo) : J.fmtPrice(lo) + "–" + J.fmtPrice(hi);
+      const range = period ? nums + "/" + period : nums;
+      rp.appendChild(el("p", "rt__house-range", t("detail.houseRange", { range })));
+    } else if (!pricedOffers.length && types.length) {
+      const p = el("p", "dl__na"); p.append(t("detail.priceNa") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p);
+    }
     types.forEach((r) => {
       const box = el("div", "rt");
       const head = el("div", "rt__head");
       head.appendChild(el("span", "rt__name", roomName(r.key)));
-      if (r.priceFrom != null) head.appendChild(el("span", "rt__price", priceText(r.priceFrom, r.pricePeriod))); else missing = true;
+      // Price is shown at house level above, not per room type
       box.appendChild(head);
       const sz = sizeText(r.sizeM2); if (sz) box.appendChild(el("span", "rt__size", sz));
       if (r.equipment.length) box.appendChild(chips(r.equipment, 8));
       rp.appendChild(box);
     });
-    if (missing) { const p = el("p", "dl__na"); p.append(t("detail.priceNa") + " "); p.appendChild(link(t("detail.seeOfficial") + " ↗", m.ciupUrl)); rp.appendChild(p); }
     frag.appendChild(rp);
 
-    // original text: the only place raw French appears. Closed by default.
-    const o = el("section", "dsec");
-    const det = el("details", "orig");
-    det.appendChild(el("summary", "", t("detail.orig")));
-    const body = el("div", "orig__body", null, { lang: "fr", dir: "ltr" });
+    // original text: only show when there is real French text to display
     const F = (m.raw && m.raw.fields) || {};
-    [F.roomsCount, F.nationalitiesCount].forEach((f) => { if (f && f.sentence) body.appendChild(el("p", "", f.sentence)); });
-    types.forEach((r) => { const p = el("p"); if (r.rawName) { p.appendChild(el("strong", "", r.rawName)); p.append(" · "); } const raw = m.offers.find((x) => x.type === r.rawName); p.append(raw ? raw.line : ""); body.appendChild(p); });
-    (m.extraPrice || []).forEach((x) => { const p = el("p", "", x.sentence); body.appendChild(p); });
-    body.appendChild(el("p", "orig__date", t("detail.checked", { date: J.fmtDate(m.checked) }), { lang: J.lang() }));
-    det.appendChild(body); o.appendChild(det); frag.appendChild(o);
+    const origBody = el("div", "orig__body", null, { lang: "fr", dir: "ltr" });
+    let origHasContent = false;
+    [F.roomsCount, F.nationalitiesCount].forEach((f) => { if (f && f.sentence) { origBody.appendChild(el("p", "", f.sentence)); origHasContent = true; } });
+    types.forEach((r) => { const raw = m.offers.find((x) => x.type === r.rawName); const line = raw ? raw.line : ""; if (r.rawName || line) { const p = el("p"); if (r.rawName) { p.appendChild(el("strong", "", r.rawName)); p.append(" · "); } p.append(line); origBody.appendChild(p); if (line) origHasContent = true; } });
+    (m.extraPrice || []).forEach((x) => { const p = el("p", "", x.sentence); origBody.appendChild(p); origHasContent = true; });
+    if (origHasContent) {
+      origBody.appendChild(el("p", "orig__date", t("detail.checked", { date: J.fmtDate(m.checked) }), { lang: J.lang() }));
+      const o = el("section", "dsec"); const det = el("details", "orig"); det.appendChild(el("summary", "", t("detail.orig"))); det.appendChild(origBody); o.appendChild(det); frag.appendChild(o);
+    }
     return frag;
   }
 

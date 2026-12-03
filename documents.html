@@ -20,7 +20,6 @@
     <div class="state" id="docLoading" role="status"><span class="spinner" aria-hidden="true"></span><span data-i18n="common.loading">Loading…</span></div>
     <div class="state state--error" id="docError" role="alert" hidden><h2 data-i18n="house.error">The house data could not be loaded.</h2><a class="btn btn--light" href="maisons.html" data-i18n="plans.all">See all houses</a></div>
     <div id="docBody" hidden>
-      <a class="hhead__back" id="docBack" href="plans.html"></a>
       <h1 data-i18n="docs.title">Your documents</h1>
       <p class="docs__house" id="docHouse"></p>
       <div class="progress" aria-live="polite">
@@ -33,9 +32,13 @@
         <a class="btn btn--mint" href="account.html" data-i18n="nav.signup">Sign up / Log in</a>
       </div>
       <section class="dgroup" id="docGroups"></section>
+      <p class="docs__formNote" data-i18n="docs.formNote">The official form may ask for other documents. Check it before you apply.</p>
       <section class="docs__how"><h2 data-i18n="docs.how">How to submit</h2><p data-i18n="docs.howText">Applications are online only. Fill in the official form for your profile.</p></section>
       <p class="docs__more" id="docMore" hidden></p>
-      <a class="btn btn--mint btn--lg btn--block" id="docForm" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener"></a>
+      <div class="docs__stepnav">
+        <a class="btn btn--light docs__stepnav-prev" id="docPrev" href="plans.html">← Back to timeline</a>
+        <a class="btn btn--mint btn--lg docs__stepnav-next" id="docForm" href="https://bienvenue.ciup.fr/questionnaire/" target="_blank" rel="noopener">Next: Apply →</a>
+      </div>
     </div>
   </main>
   <div id="siteFooter"></div>
